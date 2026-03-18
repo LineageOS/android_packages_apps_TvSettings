@@ -17,6 +17,7 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:settings="http://schemas.android.com/apk/res-auto"
+                  xmlns:custom="http://schemas.android.com/apk/res-auto"
                   android:title="@string/development_settings_title">
     <com.android.tv.settings.widget.SwitchWithSoundPreference
         android:key="development_settings_enable"
@@ -77,6 +78,12 @@
         android:title="@string/picture_color_mode"
         android:summary="@string/picture_color_mode_desc"
         android:persistent="true" />
+
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_advanced_options"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:uri="@string/vendor_advanced_options_slice_uri"
+        custom:isPreferenceVisible="false" />
 
     <PreferenceCategory android:key="debug_debugging_category"
                         android:title="@string/debug_debugging_category">
