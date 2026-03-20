@@ -18,6 +18,7 @@ package com.android.tv.settings.connectivity.security;
 
 import android.content.Context;
 import android.net.wifi.WifiConfiguration;
+import android.net.wifi.WifiEnterpriseConfig;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 
@@ -30,7 +31,6 @@ import com.android.tv.settings.connectivity.WifiConfigHelper;
 import com.android.tv.settings.connectivity.setup.AdvancedOptionsFlowInfo;
 import com.android.tv.settings.connectivity.setup.UserChoiceInfo;
 import com.android.tv.settings.library.network.AccessPoint;
-import com.android.wifitrackerlib.WifiEntry;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -119,8 +119,20 @@ public class WifiSecurityHelper {
                 case WifiInfo.SECURITY_TYPE_SAE:
                     config.preSharedKey = '"' + password + '"';
                     break;
+                case WifiInfo.SECURITY_TYPE_EAP:
+                    if (config.enterpriseConfig == null) {
+                        config.enterpriseConfig = new WifiEnterpriseConfig();
+                    }
+                    config.enterpriseConfig.setEapMethod(WifiEnterpriseConfig.Eap.PEAP);
+                    config.enterpriseConfig.setPhase2Method(WifiEnterpriseConfig.Phase2.MSCHAPV2);
+                    config.enterpriseConfig.setIdentity(
+                            userChoiceInfo.getPageSummary(UserChoiceInfo.IDENTITY));
+                    config.enterpriseConfig.setPassword(password);
+                    config.enterpriseConfig.enableTrustOnFirstUse(true);
+                    break;
             }
         }
+
 
         if (advancedOptionsFlowInfo.getIpConfiguration() != null) {
             config.setIpConfiguration(advancedOptionsFlowInfo.getIpConfiguration());

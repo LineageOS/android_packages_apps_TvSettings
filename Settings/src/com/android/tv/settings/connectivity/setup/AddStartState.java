@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProviders;
 
 import com.android.tv.settings.connectivity.util.State;
 import com.android.tv.settings.connectivity.util.StateMachine;
+import com.android.tv.settings.library.network.AccessPoint;
 
 /**
  * State responsible for starting the network configuration.
@@ -41,10 +42,14 @@ public class AddStartState implements State {
     @Override
     public void processForward() {
         mFragment = null;
-        mStateMachine.getListener().onComplete(
-                this, mUserChoiceInfo.getWifiEntry().shouldEditBeforeConnect()
-                        || mUserChoiceInfo.getWifiEntry().needsWifiConfiguration()
-                ? StateMachine.PASSWORD : StateMachine.CONNECT);
+        if (mUserChoiceInfo.getWifiSecurity() == AccessPoint.SECURITY_EAP) {
+            mStateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
+        } else {
+            mStateMachine.getListener().onComplete(
+                    this, mUserChoiceInfo.getWifiEntry().shouldEditBeforeConnect()
+                            || mUserChoiceInfo.getWifiEntry().needsWifiConfiguration()
+                    ? StateMachine.PASSWORD : StateMachine.CONNECT);
+        }
     }
 
     @Override
