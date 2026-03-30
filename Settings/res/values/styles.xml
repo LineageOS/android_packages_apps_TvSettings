@@ -547,4 +547,16 @@
         <item name="android:textColor">#FF959EA7</item>
         <item name="android:fontFamily">@font/brand_font_medium</item>
     </style>
+
+    <style name="adb_wireless_item_label">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.Material.Body1</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="adb_wireless_item_content">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.Material.Body1</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
 </resources>
