@@ -228,8 +228,6 @@ public class ConnectState implements State {
                 if (accessPoint.getConfig() != null
                         && accessPoint.getConfig().networkId == networkId) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
@@ -244,8 +242,6 @@ public class ConnectState implements State {
                         && accessPoint.getWifiEntry().getSecurityTypes()
                         .contains(WifiSecurityHelper.getSecurity(getActivity()))) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
