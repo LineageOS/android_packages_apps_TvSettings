@@ -518,7 +518,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     }
 
     private void onPreferenceFocusedImpl(Preference pref, boolean forceRefresh, int panelIndex) {
-        if (pref == null) {
+        if (pref == null || panelIndex != mPrefPanelIdx) {
             return;
         }
         if (DEBUG) {
