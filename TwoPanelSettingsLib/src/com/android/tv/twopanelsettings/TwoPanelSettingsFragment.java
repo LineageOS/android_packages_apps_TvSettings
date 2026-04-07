@@ -208,6 +208,9 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         mScrollView = v.findViewById(R.id.scrollview);
         if (savedInstanceState != null) {
             mPrefPanelIdx = savedInstanceState.getInt(EXTRA_PREF_PANEL_IDX, mPrefPanelIdx);
+        }
+
+        if (savedInstanceState != null || isRTL()) {
             // Move to correct panel once global layout finishes.
             v.getViewTreeObserver().addOnGlobalLayoutListener(mOnGlobalLayoutListener);
         }
