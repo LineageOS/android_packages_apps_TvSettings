@@ -1235,7 +1235,9 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                     appendErrorToContentDescription(prefFragment, errorMessage);
                 }
                 updatePreferenceWithErrorMessage(preference, errorMessage, getContext());
-                onPreferenceFocused(preference, mPrefPanelIdx);
+                if (preference == getChosenPreference(prefFragment)) {
+                    onPreferenceFocused(preference, mPrefPanelIdx);
+                }
             }
         }
     }
