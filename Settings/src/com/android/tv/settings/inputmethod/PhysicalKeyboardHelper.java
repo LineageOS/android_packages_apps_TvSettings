@@ -27,6 +27,7 @@ import android.view.InputDevice;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
+import com.android.tv.settings.Flags;
 import com.android.tv.settings.R;
 
 import java.text.Collator;
@@ -127,7 +128,11 @@ public class PhysicalKeyboardHelper {
         }
 
         public String getSummary() {
-            return mDeviceName + ": " + mCurrentLayoutLabel;
+            if (Flags.enablePhysicalKeyboardLayoutsPerImeSubtype()) {
+                return mDeviceName;
+            } else {
+                return mDeviceName + ": " + mCurrentLayoutLabel;
+            }
         }
 
         @Override

@@ -2659,6 +2659,14 @@
 
     <!-- Title for the 'physical keyboard' settings screen. [CHAR LIMIT=35] -->
     <string name="physical_keyboard_title">Physical keyboard</string>
+    <!-- Title for the category grouping of layouts for a specific IME [CHAR LIMIT=50] -->
+    <string name="keyboard_ime_category_title"><xliff:g id="ime_name" example="Gboard">%1$s</xliff:g> layout</string>
+    <!-- The default keyboard layout name to display when the system cannot find a specific physical keyboard layout for the user's selected language. [CHAR LIMIT=35] -->
+    <string name="default_keyboard_layout">English (US)</string>
+    <!-- Label indicating a user specifically chose this physical keyboard layout overriding the default selection [CHAR LIMIT=100] -->
+    <string name="keyboard_layout_user_selected">User selected: <xliff:g id="layout_name" example="English (US)">%1$s</xliff:g></string>
+    <!-- Label indicating the system automatically chose this physical keyboard layout by default [CHAR LIMIT=100] -->
+    <string name="keyboard_layout_automatic">Automatic: <xliff:g id="layout_name" example="English (US)">%1$s</xliff:g></string>
     <!-- Title for the keyboard layout preference dialog. [CHAR LIMIT=35] -->
     <string name="keyboard_layout_dialog_title">Choose keyboard layout</string>
     <!-- Label of the default keyboard layout.  [CHAR LIMIT=35] -->
