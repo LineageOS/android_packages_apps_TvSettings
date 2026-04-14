@@ -346,7 +346,9 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
     public void onGuidedActionClicked(GuidedAction action) {
       if (action.getId() == GuidedAction.ACTION_ID_OK) {
         WifiManager wifiManager = (WifiManager) getContext().getSystemService(Context.WIFI_SERVICE);
-        wifiManager.forget(mAccessPoint.getConfig().networkId, null);
+        if (mAccessPoint != null && mAccessPoint.getConfig() != null) {
+          wifiManager.forget(mAccessPoint.getConfig().networkId, null);
+        }
       }
       getFragmentManager().popBackStack();
     }
