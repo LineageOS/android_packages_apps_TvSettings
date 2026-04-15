@@ -333,6 +333,22 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
                     }
                     return false;
                 });
+                vh.itemView.setOnHoverListener((v, e) -> {
+                    // Only request focus for hovered in touch mode.
+                    if (!vh.itemView.isInTouchMode()) {
+                        return false;
+                    }
+                    if (e.getActionMasked() == MotionEvent.ACTION_HOVER_ENTER
+                            && isPrimaryKey(e.getButtonState())) {
+                        vh.itemView.requestFocus();
+                        return true;
+                    } else if (e.getActionMasked() == MotionEvent.ACTION_HOVER_EXIT
+                            && isPrimaryKey(e.getButtonState())) {
+                        vh.itemView.clearFocus();
+                        return true;
+                    }
+                    return false;
+                });
                 vh.itemView.setFocusable(true);
                 vh.itemView.setFocusableInTouchMode(true);
                 return vh;
