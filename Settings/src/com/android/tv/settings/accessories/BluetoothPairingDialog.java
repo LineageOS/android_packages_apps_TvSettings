@@ -455,9 +455,7 @@ public class BluetoothPairingDialog extends DialogActivity {
 
             if (AccessibilityHelper.forceFocusableViews(getActivity())) {
                 titleText.setFocusable(true);
-                titleText.setFocusableInTouchMode(true);
                 instructionText.setFocusable(true);
-                instructionText.setFocusableInTouchMode(true);
             }
 
             final String instructions;

@@ -189,6 +189,41 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
     }
 
+    private class OnChildViewHolderHoveredListenerTwoPanel implements View.OnHoverListener {
+        private final int mPanelIndex;
+
+        OnChildViewHolderHoveredListenerTwoPanel(int panelIndex) {
+            mPanelIndex = panelIndex;
+        }
+
+        @Override
+        public boolean onHover(View v, MotionEvent event) {
+            if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER
+                    || event.getAction() == MotionEvent.ACTION_HOVER_MOVE) {
+                if (v instanceof RecyclerView) {
+                    RecyclerView rv = (RecyclerView) v;
+                    View child = rv.findChildViewUnder(event.getX(), event.getY());
+                    if (child != null && child.hasFocusable()) {
+                        RecyclerView.ViewHolder holder = rv.getChildViewHolder(child);
+                        PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) rv.getAdapter();
+                        if (adapter != null) {
+                            int position = holder.getAdapterPosition();
+                            if (position != RecyclerView.NO_POSITION) {
+                                Preference preference = adapter.getItem(position);
+                                // Only trigger if the hovered preference is different from the
+                                // currently focused one
+                                if (preference != null && preference != mFocusedPreference) {
+                                    onPreferenceFocused(preference, mPanelIndex);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -414,6 +449,12 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             listView.setOnChildViewHolderSelectedListener(
                     isAddingListener
                             ? new OnChildViewHolderSelectedListenerTwoPanel(mPrefPanelIdx)
+                            : null);
+
+            // Add or remove the hover listener
+            listView.setOnHoverListener(
+                    isAddingListener
+                            ? new OnChildViewHolderHoveredListenerTwoPanel(mPrefPanelIdx)
                             : null);
         }
     }
@@ -854,11 +895,23 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
 
         final TwoPanelSettingsRootView rootView = (TwoPanelSettingsRootView) getView();
-        if (shouldPerformClick()) {
-            rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
-                    KeyEvent.KEYCODE_DPAD_CENTER));
-            rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,
-                    KeyEvent.KEYCODE_DPAD_CENTER));
+        // Prioritize the focused/hovered preference over the selected one
+        final Fragment prefFragment =
+                getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx]);
+        final Preference preference = mFocusedPreference != null
+                ? mFocusedPreference
+                : getChosenPreference(prefFragment);
+        if (shouldPerformClick(preference)) {
+            // If it's the actually selected one, keep using DPAD_CENTER for compatibility
+            if (preference == getChosenPreference(prefFragment)) {
+                rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
+                        KeyEvent.KEYCODE_DPAD_CENTER));
+                rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,
+                        KeyEvent.KEYCODE_DPAD_CENTER));
+            } else {
+                // Manually trigger the hovered preference without moving focus
+                performManualClick(preference);
+            }
         } else {
             Fragment previewFragment = getChildFragmentManager()
                     .findFragmentById(frameResIds[mPrefPanelIdx + 1]);
@@ -869,10 +922,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
     }
 
-    private boolean shouldPerformClick() {
-        Fragment prefFragment =
-                getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx]);
-        Preference preference = getChosenPreference(prefFragment);
+    private boolean shouldPerformClick(Preference preference) {
         if (preference == null) {
             return false;
         }
@@ -884,6 +934,15 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         return preference instanceof SlicePreference
                 && ((SlicePreference) preference).getSliceAction() != null
                 && ((SlicePreference) preference).getUri() != null;
+    }
+
+    private void performManualClick(Preference preference) {
+        if (preference instanceof SlicePreference) {
+            // Trigger the slice action directly
+            ((SlicePreference) preference).performClick();
+        } else if (preference.getIntent() != null) {
+            startActivity(preference.getIntent());
+        }
     }
 
     private boolean back(boolean isKeyBackPressed) {

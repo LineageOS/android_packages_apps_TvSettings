@@ -514,7 +514,6 @@ public class SelectFromListWizardFragment extends Fragment {
             titleText.setVisibility(View.VISIBLE);
             if (forceFocusable) {
                 titleText.setFocusable(true);
-                titleText.setFocusableInTouchMode(true);
             }
         } else {
             titleText.setVisibility(View.GONE);
@@ -525,7 +524,6 @@ public class SelectFromListWizardFragment extends Fragment {
             descriptionText.setVisibility(View.VISIBLE);
             if (forceFocusable) {
                 descriptionText.setFocusable(true);
-                descriptionText.setFocusableInTouchMode(true);
             }
         } else {
             descriptionText.setVisibility(View.GONE);

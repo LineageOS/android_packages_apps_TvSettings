@@ -18,5 +18,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/compound_icon_background_focused"
           android:state_focused="true"/>
+    <item android:drawable="@drawable/compound_icon_background_focused"
+          android:state_hovered="true" android:state_enabled="true"/>
     <item android:drawable="@drawable/compound_icon_background_unfocused"/>
 </selector>
