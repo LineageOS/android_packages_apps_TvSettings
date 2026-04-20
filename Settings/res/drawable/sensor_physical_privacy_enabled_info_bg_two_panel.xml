@@ -22,6 +22,13 @@
             <corners android:radius="@dimen/sensor_physical_privacy_enabled_info_radius"/>
         </shape>
     </item>
+    <item android:state_hovered="true" android:state_enabled="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2BD93025"/>
+            <stroke android:width="2dp" android:color="#FFE4F3FF" />
+            <corners android:radius="@dimen/sensor_physical_privacy_enabled_info_radius"/>
+        </shape>
+    </item>
     <item>
         <shape android:shape="rectangle">
             <solid android:color="#2BD93025"/>
