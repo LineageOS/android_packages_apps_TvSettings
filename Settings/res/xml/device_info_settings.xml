@@ -126,4 +126,11 @@
         android:key="general_info"
         custom:uri="@string/general_info_slice_uri"
         custom:isPreferenceVisible="false" />
+
+    <!-- vendor device info -->
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_more_device_info"
+        custom:uri="@string/vendor_more_device_info_slice_uri"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:isPreferenceVisible="false" />
 </PreferenceScreen>

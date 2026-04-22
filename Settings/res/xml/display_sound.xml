@@ -32,7 +32,18 @@
         android:fragment="com.android.tv.settings.device.displaysound.ResolutionSelectionFragment"
         android:key="resolution_selection"
         android:persistent="true"
-        android:title="@string/resolution_selection_title"/>
+        android:title="@string/resolution_selection_title"
+        custom:isPreferenceVisible="@bool/config_custom_show_native_resolution_fragment"/>
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_resolution"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:uri="@string/vendor_resolution_slice_uri"
+        custom:isPreferenceVisible="false" />
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_display_settings"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:uri="@string/vendor_display_settings_slice_uri"
+        custom:isPreferenceVisible="false" />
     <Preference
         android:key="font_scale"
         android:title="@string/font_scale_settings_title"
@@ -61,6 +72,11 @@
         android:title="@string/default_audio_output_settings_title"
         android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
         custom:uri="@string/default_audio_output_settings_slice_uri"
+        custom:isPreferenceVisible="false" />
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="audio_ext"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:uri="@string/audio_ext_uri"
         custom:isPreferenceVisible="false" />
     <Preference
         android:key="volume_change"
