@@ -61,6 +61,7 @@ public class TvWatchdogDisabledAppsFragmentTest {
 
     private static final String KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE =
             "android.tv.KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE";
+    private static final String KEY_TV_WATCHDOG_ENABLED = "android.tv.KEY_TV_WATCHDOG_ENABLED";
     private static final String DISABLED_APP_PKG = "com.some.disabled.app";
     private static final String DISABLED_APP_PKG_2 = "com.another.disabled.app";
     private static final String APP_LABEL = "Disabled App";
@@ -154,13 +155,15 @@ public class TvWatchdogDisabledAppsFragmentTest {
         TvWatchdogDisabledAppsFragment fragment = createFragment(null);
 
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(1);
+        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(3);
 
-        Preference messagePref = preferenceScreen.getPreference(0);
+        Preference descriptionPref = preferenceScreen.getPreference(1);
+        assertThat(descriptionPref.getTitle().toString())
+                .isEqualTo(mContext.getString(R.string.tv_watchdog_disabled_apps_description));
+
+        Preference messagePref = preferenceScreen.getPreference(2);
         assertThat(messagePref.getTitle().toString())
                 .isEqualTo(mContext.getString(R.string.tv_watchdog_no_disabled_apps_title));
-        assertThat(messagePref.getSummary().toString())
-                .isEqualTo(mContext.getString(R.string.tv_watchdog_no_disabled_apps_summary));
         assertThat(messagePref.isSelectable()).isFalse();
     }
 
@@ -169,13 +172,15 @@ public class TvWatchdogDisabledAppsFragmentTest {
         TvWatchdogDisabledAppsFragment fragment = createFragment("");
 
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(1);
+        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(3);
 
-        Preference messagePref = preferenceScreen.getPreference(0);
+        Preference descriptionPref = preferenceScreen.getPreference(1);
+        assertThat(descriptionPref.getTitle().toString())
+                .isEqualTo(mContext.getString(R.string.tv_watchdog_disabled_apps_description));
+
+        Preference messagePref = preferenceScreen.getPreference(2);
         assertThat(messagePref.getTitle().toString())
                 .isEqualTo(mContext.getString(R.string.tv_watchdog_no_disabled_apps_title));
-        assertThat(messagePref.getSummary().toString())
-                .isEqualTo(mContext.getString(R.string.tv_watchdog_no_disabled_apps_summary));
         assertThat(messagePref.isSelectable()).isFalse();
     }
 
@@ -184,13 +189,14 @@ public class TvWatchdogDisabledAppsFragmentTest {
         TvWatchdogDisabledAppsFragment fragment = createFragment(DISABLED_APP_PKG);
 
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(2); // Description + 1 app
+        assertThat(preferenceScreen.getPreferenceCount())
+                .isEqualTo(3); // Master toggle + Description + 1 app
 
-        Preference descriptionPref = preferenceScreen.getPreference(0);
+        Preference descriptionPref = preferenceScreen.getPreference(1);
         assertThat(descriptionPref.getTitle().toString())
                 .isEqualTo(mContext.getString(R.string.tv_watchdog_disabled_apps_description));
 
-        Preference appPref = preferenceScreen.getPreference(1);
+        Preference appPref = preferenceScreen.getPreference(2);
         assertThat(appPref).isInstanceOf(SwitchPreference.class);
         assertThat(appPref.getKey()).isEqualTo(DISABLED_APP_PKG);
         assertThat(appPref.getTitle().toString()).isEqualTo(APP_LABEL);
@@ -201,25 +207,18 @@ public class TvWatchdogDisabledAppsFragmentTest {
     }
 
     @Test
-    public void testToggleReEnablesAppAndRemovesFromList() {
+    public void testToggleReEnablesAppAndDisablesPreference() {
         String setting = DISABLED_APP_PKG + ";" + DISABLED_APP_PKG_2;
         TvWatchdogDisabledAppsFragment fragment = createFragment(setting);
 
-        // Initial state should verify both apps are present (3 items)
+        // Initial state should verify both apps are present (4 items)
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(3);
+        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(4);
 
         // Find the switch for the first app
         SwitchPreference appPref =
                 (SwitchPreference) preferenceScreen.findPreference(DISABLED_APP_PKG);
         assertThat(appPref).isNotNull();
-
-        // Pre-emptively set the app to enabled in the REAL PackageManager (FIX: Removed shadowOf).
-        // We set it to DEFAULT because that is what the Fragment does.
-        // Since we installed the package as "enabled=true" in setUp(), DEFAULT resolves to ENABLED.
-        mContext.getPackageManager()
-                .setApplicationEnabledSetting(
-                        DISABLED_APP_PKG, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, 0);
 
         // Simulate user toggling the switch ON (true)
         appPref.getOnPreferenceChangeListener().onPreferenceChange(appPref, true);
@@ -228,20 +227,11 @@ public class TvWatchdogDisabledAppsFragmentTest {
         assertThat(mContext.getPackageManager().getApplicationEnabledSetting(DISABLED_APP_PKG))
                 .isEqualTo(PackageManager.COMPONENT_ENABLED_STATE_DEFAULT);
 
-        // 2. Verify the preference was removed immediately
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(2);
-        assertThat((Preference) preferenceScreen.findPreference(DISABLED_APP_PKG)).isNull();
+        // 2. Verify the preference was grayed out (disabled) to await the OS broadcast
+        assertThat(appPref.isEnabled()).isFalse();
 
         // 3. Wait for the background refresh to complete
         waitForBackgroundTasksToFinish();
-
-        // 4. Verify Secure Setting updated
-        String updatedSetting =
-                Settings.Secure.getStringForUser(
-                        mContext.getContentResolver(),
-                        KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE,
-                        ActivityManager.getCurrentUser());
-        assertThat(updatedSetting).isEqualTo(DISABLED_APP_PKG_2);
     }
 
     @Test
@@ -252,22 +242,13 @@ public class TvWatchdogDisabledAppsFragmentTest {
         // Create fragment with the setting still pointing to the "uninstalled" app
         TvWatchdogDisabledAppsFragment fragment = createFragment(DISABLED_APP_PKG);
 
-        // The screen should filter out the uninstalled app.
+        // The screen should successfully filter out the uninstalled app.
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
         assertThat(preferenceScreen.getPreferenceCount())
-                .isEqualTo(1); // Just the "no apps" message
-
-        Preference messagePref = preferenceScreen.getPreference(0);
+                .isEqualTo(3); // Master toggle + Description + "no apps" message
+        Preference messagePref = preferenceScreen.getPreference(2);
         assertThat(messagePref.getTitle().toString())
                 .isEqualTo(mContext.getString(R.string.tv_watchdog_no_disabled_apps_title));
-
-        // The underlying setting should also be cleaned up
-        String updatedSetting =
-                Settings.Secure.getStringForUser(
-                        mContext.getContentResolver(),
-                        KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE,
-                        ActivityManager.getCurrentUser());
-        assertThat(updatedSetting).isEmpty();
     }
 
     @Test
@@ -280,13 +261,48 @@ public class TvWatchdogDisabledAppsFragmentTest {
 
         PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
 
-        // If the .trim() fix is working, both apps will be found (3 items: Header + App1 + App2).
-        // If the fix is broken, the second app will fail lookup, and count will be 2.
-        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(3);
+        // If the .trim() fix is working, both apps will be found (4 items: Toggle + Header + App1 +
+        // App2).
+        // If the fix is broken, the second app will fail lookup, and count will be 3.
+        assertThat(preferenceScreen.getPreferenceCount()).isEqualTo(4);
 
         // Verify the second app (the one with the space) was correctly identified
         Preference appPref2 = preferenceScreen.findPreference(DISABLED_APP_PKG_2);
         assertThat(appPref2).isNotNull();
         assertThat(appPref2.getTitle().toString()).isEqualTo(APP_LABEL_2);
+    }
+
+    @Test
+    public void testMasterToggle_bootsUpCheckedByDefault() {
+        TvWatchdogDisabledAppsFragment fragment = createFragment(null);
+        PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
+
+        SwitchPreference masterToggle = (SwitchPreference) preferenceScreen.getPreference(0);
+        assertThat(masterToggle.getTitle().toString())
+                .isEqualTo(mContext.getString(R.string.tv_watchdog_master_toggle_title));
+        assertThat(masterToggle.isChecked()).isTrue();
+    }
+
+    @Test
+    public void testMasterToggle_bootsUpUncheckedIfDatabaseIsZero() {
+        Settings.Global.putInt(mContext.getContentResolver(), KEY_TV_WATCHDOG_ENABLED, 0);
+        TvWatchdogDisabledAppsFragment fragment = createFragment(null);
+        PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
+
+        SwitchPreference masterToggle = (SwitchPreference) preferenceScreen.getPreference(0);
+        assertThat(masterToggle.isChecked()).isFalse();
+    }
+
+    @Test
+    public void testMasterToggle_clickUpdatesDatabase() {
+        TvWatchdogDisabledAppsFragment fragment = createFragment(null);
+        PreferenceScreen preferenceScreen = fragment.getPreferenceScreen();
+
+        SwitchPreference masterToggle = (SwitchPreference) preferenceScreen.getPreference(0);
+        masterToggle.getOnPreferenceChangeListener().onPreferenceChange(masterToggle, false);
+
+        int newValue =
+                Settings.Global.getInt(mContext.getContentResolver(), KEY_TV_WATCHDOG_ENABLED, 1);
+        assertThat(newValue).isEqualTo(0);
     }
 }

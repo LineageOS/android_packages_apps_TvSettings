@@ -2010,10 +2010,13 @@
 
     <!-- TvWatchdog Disabled Apps Screen -->
     <string name="tv_watchdog_disabled_apps_title">Apps disabled by system</string>
-    <string name="tv_watchdog_disabled_apps_description">The following apps were disabled because they were putting excessive strain on the system\'s internal memory, which may cause unnecessary wear on your TV. You can re-enable apps here, but the issue may occur again.</string>
+    <string name="tv_watchdog_disabled_apps_description">The following apps were disabled because they were putting excessive strain on the system\'s internal memory:</string>
     <string name="tv_watchdog_no_disabled_apps_title">No apps currently disabled</string>
-    <string name="tv_watchdog_no_disabled_apps_summary">Some apps can be disabled to protect the TV\'s internal memory from excessive wear.</string>
     <string name="tv_watchdog_disabled_app_summary">"Currently disabled. Turn on to use this app again.</string>
+    <!-- Title for the TvWatchdog master toggle switch. [CHAR LIMIT=50] -->
+    <string name="tv_watchdog_master_toggle_title">Allow system to disable apps</string>
+    <!-- Summary for the TvWatchdog master toggle switch. [CHAR LIMIT=100] -->
+    <string name="tv_watchdog_master_toggle_summary">Automatically disable apps to protect the TV\'s internal memory from excessive wear.</string>
     <!-- Title for Set Preferred engine in System Settings Accessibility [CHAR LIMIT=50] -->
     <string name="system_preferred_engine">Preferred engine</string>
     <!-- Title for Set Speech rate in System Settings Accessibility [CHAR LIMIT=50] -->

@@ -21,8 +21,11 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.database.ContentObserver;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.View;
@@ -44,9 +47,18 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
     private static final String TAG = "TvWatchdogDisabledAppsFragment";
     private static final String KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE =
             "android.tv.KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE";
+    private static final String KEY_TV_WATCHDOG_ENABLED = "android.tv.KEY_TV_WATCHDOG_ENABLED";
     private static final String PACKAGES_DISABLED_ON_RESOURCE_OVERUSE_SEPARATOR = ";";
 
     private PackageManager mPm;
+
+    private final ContentObserver mSettingsObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    refreshDisabledApps();
+                }
+            };
 
     private static class AppEntry {
         String mPackageName;
@@ -72,7 +84,24 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (getContext() != null) {
+            getContext()
+                    .getContentResolver()
+                    .registerContentObserver(
+                            Settings.Secure.getUriFor(KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE),
+                            false,
+                            mSettingsObserver,
+                            ActivityManager.getCurrentUser());
+        }
         refreshDisabledApps();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        if (getContext() != null) {
+            getContext().getContentResolver().unregisterContentObserver(mSettingsObserver);
+        }
     }
 
     private void refreshDisabledApps() {
@@ -85,27 +114,54 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
     }
 
     private void populateDisabledApps(List<AppEntry> disabledApps) {
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
         PreferenceScreen preferenceScreen = getPreferenceScreen();
+        if (preferenceScreen == null) {
+            return;
+        }
         preferenceScreen.removeAll(); // Clear any existing preferences.
+
+        SwitchPreference masterToggle = new SwitchPreference(context);
+        masterToggle.setTitle(R.string.tv_watchdog_master_toggle_title);
+        masterToggle.setSummary(R.string.tv_watchdog_master_toggle_summary);
+        masterToggle.setPersistent(false);
+
+        boolean isWatchdogEnabled =
+                Settings.Global.getInt(context.getContentResolver(), KEY_TV_WATCHDOG_ENABLED, 1)
+                        == 1;
+        masterToggle.setChecked(isWatchdogEnabled);
+
+        masterToggle.setOnPreferenceChangeListener(
+                (preference, newValue) -> {
+                    boolean enable = (Boolean) newValue;
+                    Settings.Global.putInt(
+                            context.getContentResolver(), KEY_TV_WATCHDOG_ENABLED, enable ? 1 : 0);
+                    return true;
+                });
+
+        preferenceScreen.addPreference(masterToggle);
+
+        // Add a description at the top.
+        Preference description = new Preference(context);
+        description.setTitle(R.string.tv_watchdog_disabled_apps_description);
+        description.setSelectable(false);
+        preferenceScreen.addPreference(description);
 
         if (disabledApps == null || disabledApps.isEmpty()) {
             // Show a message indicating no apps are currently disabled.
-            Preference message = new Preference(getContext());
+            Preference message = new Preference(context);
             message.setTitle(R.string.tv_watchdog_no_disabled_apps_title);
-            message.setSummary(R.string.tv_watchdog_no_disabled_apps_summary);
             message.setSelectable(false);
             preferenceScreen.addPreference(message);
             return;
         }
 
-        // Add a description at the top.
-        Preference description = new Preference(getContext());
-        description.setTitle(R.string.tv_watchdog_disabled_apps_description);
-        description.setSelectable(false);
-        preferenceScreen.addPreference(description);
-
         for (AppEntry entry : disabledApps) {
-            SwitchPreference pref = new SwitchPreference(getContext());
+            SwitchPreference pref = new SwitchPreference(context);
 
             // Use the pre-loaded data
             pref.setTitle(entry.mLabel);
@@ -125,17 +181,12 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
                     (preference, newValue) -> {
                         boolean enabled = (Boolean) newValue;
                         if (enabled && mPm != null) {
-                            // Re-enable the app
+                            preference.setEnabled(false);
+
                             mPm.setApplicationEnabledSetting(
                                     entry.mPackageName,
                                     PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
                                     0);
-
-                            // Remove this item from the list immediately
-                            preferenceScreen.removePreference(preference);
-
-                            // Trigger a refresh to clean up the Secure Setting in the background
-                            refreshDisabledApps();
                             return true;
                         }
                         return false;
@@ -168,9 +219,7 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
             }
 
             String[] packages = setting.split(PACKAGES_DISABLED_ON_RESOURCE_OVERUSE_SEPARATOR);
-            List<String> validDisabledPackageNames = new ArrayList<>();
             List<AppEntry> resultEntries = new ArrayList<>();
-            boolean needsUpdate = false;
 
             for (String rawPkg : packages) {
                 if (isCancelled()) {
@@ -190,33 +239,16 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
                     // Check !enabled to catch all disabled states (DISABLED, DISABLED_USER,
                     // DISABLED_UNTIL_USED)
                     if (!appInfo.enabled) {
-                        validDisabledPackageNames.add(pkg);
-
                         // Load Label and Icon HERE (Background Thread)
                         AppEntry entry = new AppEntry();
                         entry.mPackageName = pkg;
                         entry.mLabel = appInfo.loadLabel(mPm);
                         entry.mIcon = appInfo.loadIcon(mPm);
                         resultEntries.add(entry);
-                    } else {
-                        // App was re-enabled elsewhere, so our list is stale.
-                        needsUpdate = true;
                     }
                 } catch (PackageManager.NameNotFoundException e) {
-                    // App was uninstalled, so our list is stale.
-                    needsUpdate = true;
+                    // Do not self heal, the backend handles this
                 }
-            }
-
-            // Self-healing logic: If any app was re-enabled or uninstalled, clean up our settings
-            // string.
-            if (needsUpdate && !isCancelled()) {
-                String newSetting =
-                        TextUtils.join(
-                                PACKAGES_DISABLED_ON_RESOURCE_OVERUSE_SEPARATOR,
-                                validDisabledPackageNames);
-                Settings.Secure.putString(
-                        mContentResolver, KEY_PACKAGES_DISABLED_ON_RESOURCE_OVERUSE, newSetting);
             }
 
             return resultEntries;
@@ -224,7 +256,9 @@ public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
 
         @Override
         public void onPostExecute(List<AppEntry> disabledApps) {
-            populateDisabledApps(disabledApps);
+            if (isAdded() && !isDetached()) {
+                populateDisabledApps(disabledApps);
+            }
         }
     }
 }
