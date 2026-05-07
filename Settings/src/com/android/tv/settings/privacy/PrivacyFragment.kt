@@ -31,6 +31,7 @@ import com.android.tv.settings.R
 import com.android.tv.settings.SettingsPreferenceFragment
 import com.android.tv.settings.overlay.FlavorUtils
 import com.android.tv.settings.util.InstrumentationUtils
+import com.android.tv.settings.util.SafeIntents
 import com.android.tv.settings.util.SliceUtils
 import com.android.tv.settings.util.SliceUtilsKt
 import com.android.tv.twopanelsettings.slices.CustomContentDescriptionPreference
@@ -99,7 +100,7 @@ class PrivacyFragment : SettingsPreferenceFragment(), SliceShard.Callbacks {
             findPreference(KEY_CAMERA), SensorFragment.TOGGLE_EXTRA)
         adsPreference?.onPreferenceClickListener = Preference.OnPreferenceClickListener {
             val intent = Intent().setAction("com.google.android.gms.settings.ADS_PRIVACY")
-            startActivity(intent)
+            SafeIntents.launchIfSystemApp(requireContext(), intent)
             true
         }
         if (adsPreference is CustomContentDescriptionPreference) {
