@@ -49,7 +49,7 @@ public final class Partner {
             final PackageManager packageManager = context.getPackageManager();
             final Intent intent = new Intent(CUSTOMIZATION_ACTION);
             final List<ResolveInfo> resolveInfoList = packageManager
-                    .queryBroadcastReceivers(intent, 0);
+                    .queryBroadcastReceivers(intent, PackageManager.MATCH_SYSTEM_ONLY);
             if (resolveInfoList == null || resolveInfoList.isEmpty()) {
                 Log.i(TAG, "Partner customization apk not found");
             } else {
