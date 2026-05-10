@@ -45,11 +45,11 @@
         android:title="@string/device_name"
         android:selectable="false" />
 
-    <!-- IP address & port -->
+    <!-- Device address & port -->
     <Preference
-        android:key="adb_ip_addr_pref"
-        android:title="@string/adb_wireless_ip_addr_preference_title"
-        android:selectable="false" />
+        android:key="adb_addr_pref"
+        android:title="@string/adb_wireless_device_addresses_title"
+        android:fragment="com.android.tv.settings.system.development.AdbWirelessDebuggingFragment$AdbDeviceAddressListFragment" />
 
     <!-- Paired devices list -->
     <PreferenceCategory

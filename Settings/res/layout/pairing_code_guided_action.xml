@@ -14,10 +14,17 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.android.tv.settings.widget.MaxHeightScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical" >
+    android:layout_height="wrap_content"
+    android:maxHeight="350dp"
+    android:scrollbars="vertical"
+    android:focusable="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="48dp"
+        android:orientation="vertical" >
     <TextView
         android:id="@+id/pairing_code_title"
         android:layout_height="wrap_content"
@@ -31,15 +38,16 @@
         android:textColor="?android:attr/textColorPrimary"
         android:textSize="@dimen/lb_content_fragment_title_text_size" />
     <TextView
-        android:id="@+id/ip_address_port_title"
+        android:id="@+id/device_address_port_title"
         android:layout_height="wrap_content"
         android:layout_width="wrap_content"
+        android:layout_marginTop="24dp"
         android:textColor="?android:attr/textColorPrimary"
         android:textSize="@dimen/guided_action_text_size" />
-    <TextView
-        android:id="@+id/ip_address_port"
+    <LinearLayout
+        android:id="@+id/device_addresses_container"
         android:layout_height="wrap_content"
         android:layout_width="wrap_content"
-        android:textColor="?android:attr/textColorPrimary"
-        android:textSize="@dimen/guided_action_text_size" />
-</LinearLayout>
+        android:orientation="vertical" />
+    </LinearLayout>
+</com.android.tv.settings.widget.MaxHeightScrollView>
