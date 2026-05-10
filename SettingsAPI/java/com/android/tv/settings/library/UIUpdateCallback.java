@@ -21,13 +21,12 @@ import android.annotation.SystemApi;
 import java.util.List;
 
 /**
- * @hide
  * Callback for updating UI.
  */
 @SystemApi
 public interface UIUpdateCallback {
+
     /**
-     *  @hide
      *  Notify to update preferenceCompat in a fragment.
      * @param state state identifier of the fragment
      * @param preferenceCompat the updated preferenceCompat
@@ -36,7 +35,6 @@ public interface UIUpdateCallback {
     void notifyUpdate(int state, PreferenceCompat preferenceCompat);
 
     /**
-     * @hide
      * Notify to update a list of preferenceCompats.
      * @param state state identifier of the fragment
      * @param preferences the updated list of preferenceCompats
@@ -45,7 +43,6 @@ public interface UIUpdateCallback {
     void notifyUpdateAll(int state, List<PreferenceCompat> preferences);
 
     /**
-     * @hide
      * Notify to update title of a fragment.
      * @param state state identifier of the fragment
      * @param title the updated title
@@ -54,7 +51,6 @@ public interface UIUpdateCallback {
     void notifyUpdateScreenTitle(int state, String title);
 
     /**
-     * @hide
      * Notify to navigate backward
      */
     @SystemApi
@@ -62,7 +58,6 @@ public interface UIUpdateCallback {
 
 
     /**
-     * @hide
      * Notify to navigate forward
      */
     @SystemApi
