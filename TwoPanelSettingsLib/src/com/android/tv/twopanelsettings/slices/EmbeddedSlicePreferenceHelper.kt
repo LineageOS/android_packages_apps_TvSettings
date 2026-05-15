@@ -94,7 +94,7 @@ class EmbeddedSlicePreferenceHelper @VisibleForTesting constructor(
             return
         }
         updateVisibility(true)
-        if (mPreference is EmbeddedSlicePreference) {
+        if (mPreference is SlicePreference) {
             mPreference.update()
         } else if (mPreference is EmbeddedSliceSwitchPreference) {
             mPreference.update()
