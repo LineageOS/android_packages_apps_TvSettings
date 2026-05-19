@@ -151,6 +151,11 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
                 StateMachine.RESTART,
                 mEnterPasswordState);
 
+        mStateMachine.addState(
+                mOptionsOrConnectState,
+                StateMachine.IDENTITY,
+                mEnterIdentityState);
+
         /* Connect */
         mStateMachine.addState(
                 mConnectState,
@@ -190,7 +195,14 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
         userChoiceInfo.setWifiSecurity(AccessPoint.getSecurity(wifiEntry));
 
         if (wifiEntry.shouldEditBeforeConnect()) {
-            mStateMachine.setStartState(mEnterPasswordState);
+            // For EAP (enterprise) WiFi, we need to start from identity input,
+            // not password. Route to AddStartState which will determine the
+            // correct starting step based on the security type.
+            if (AccessPoint.SECURITY_EAP == userChoiceInfo.getWifiSecurity()) {
+                mStateMachine.setStartState(mAddStartState);
+            } else {
+                mStateMachine.setStartState(mEnterPasswordState);
+            }
         } else if (wifiEntry.isSaved()) {
             mStateMachine.setStartState(mKnownNetworkState);
         } else {

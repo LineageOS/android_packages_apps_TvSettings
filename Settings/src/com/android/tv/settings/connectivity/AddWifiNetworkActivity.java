@@ -43,6 +43,7 @@ import com.android.tv.settings.connectivity.setup.EnterSsidState;
 import com.android.tv.settings.connectivity.setup.OptionsOrConnectState;
 import com.android.tv.settings.connectivity.setup.SuccessState;
 import com.android.tv.settings.connectivity.setup.UserChoiceInfo;
+import com.android.tv.settings.connectivity.setup.EnterIdentityState;
 import com.android.tv.settings.connectivity.util.State;
 import com.android.tv.settings.connectivity.util.StateMachine;
 import com.android.tv.settings.connectivity.util.StateMachineActivity;
@@ -73,6 +74,7 @@ public class AddWifiNetworkActivity extends StateMachineActivity {
     private State mEasyConnectQrState;
     private State mSuccessState;
     private State mOptionsOrConnectState;
+    private State mEnterIdentityState;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,6 +104,7 @@ public class AddWifiNetworkActivity extends StateMachineActivity {
         mConnectFailedState = new ConnectFailedState(this);
         mSuccessState = new SuccessState(this);
         mOptionsOrConnectState = new OptionsOrConnectState(this);
+        mEnterIdentityState = new EnterIdentityState(this);
         AdvancedWifiOptionsFlow.createFlow(
                 this, true, true, null, mOptionsOrConnectState,
                 mConnectState, AdvancedWifiOptionsFlow.START_DEFAULT_PAGE);
@@ -124,6 +127,17 @@ public class AddWifiNetworkActivity extends StateMachineActivity {
                 StateMachine.CONTINUE,
                 mEnterPasswordState
         );
+
+        mStateMachine.addState(
+                mChooseSecurityState,
+                StateMachine.IDENTITY,
+                mEnterIdentityState);
+
+        /* Enter Identity */
+        mStateMachine.addState(
+                mEnterIdentityState,
+                StateMachine.CONTINUE,
+                mEnterPasswordState);
 
         /* Enter Password */
         mStateMachine.addState(

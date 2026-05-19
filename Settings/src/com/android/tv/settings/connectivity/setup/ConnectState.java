@@ -341,6 +341,7 @@ public class ConnectState implements State {
         }
 
         private void notifyListener(int result) {
+            Log.d(TAG, "notifyListener, result: " + result);
             if (mStateMachine.getCurrentState() instanceof ConnectState) {
                 mStateMachine.getListener().onComplete(this, result);
             }

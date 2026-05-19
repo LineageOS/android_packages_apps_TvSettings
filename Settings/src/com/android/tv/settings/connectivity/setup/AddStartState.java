@@ -20,14 +20,20 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProviders;
 
+import com.android.tv.settings.connectivity.security.WifiSecurityHelper;
 import com.android.tv.settings.connectivity.util.State;
 import com.android.tv.settings.connectivity.util.StateMachine;
 import com.android.tv.settings.library.network.AccessPoint;
+import com.android.tv.settings.connectivity.util.WifiSecurityUtil;
+import android.util.Log;
+import android.net.wifi.WifiConfiguration;
+import android.text.TextUtils;
 
 /**
  * State responsible for starting the network configuration.
  */
 public class AddStartState implements State {
+    private static String TAG = AddStartState.class.getSimpleName();
     private final FragmentActivity mActivity;
     private final StateMachine mStateMachine;
     private final UserChoiceInfo mUserChoiceInfo;
@@ -39,16 +45,47 @@ public class AddStartState implements State {
         mStateMachine = ViewModelProviders.of(mActivity).get(StateMachine.class);
     }
 
-    @Override
     public void processForward() {
         mFragment = null;
-        if (mUserChoiceInfo.getWifiSecurity() == AccessPoint.SECURITY_EAP) {
-            mStateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
+
+        int wifiSecurity = mUserChoiceInfo.getWifiSecurity();
+        Log.d(TAG, "wifiSecurity: " + wifiSecurity);
+        Log.d(TAG, "needs Wifi Configuration: "
+            + mUserChoiceInfo.getWifiEntry().needsWifiConfiguration());
+        WifiConfiguration configuration = mUserChoiceInfo.getWifiConfiguration();
+
+        if (mUserChoiceInfo.getWifiEntry().needsWifiConfiguration()
+                && ((wifiSecurity == AccessPoint.SECURITY_WEP
+                && TextUtils.isEmpty(configuration.wepKeys[0]))
+                || (!WifiSecurityUtil.isOpen(wifiSecurity)
+                && wifiSecurity != AccessPoint.SECURITY_WEP
+                && TextUtils.isEmpty(configuration.preSharedKey)))) {
+            Log.d(TAG, "processForward StateMachine.PASSWORD");
+            if (AccessPoint.SECURITY_EAP == wifiSecurity) {
+                if (TextUtils.isEmpty(configuration.enterpriseConfig.getPassword())) {
+                    Log.d(TAG, "processForward enterpriseConfig");
+                    mStateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
+                } else {
+                    mStateMachine.getListener().onComplete(this, StateMachine.CONNECT);
+                }
+            } else {
+                mStateMachine.getListener().onComplete(this, StateMachine.PASSWORD);
+            }
         } else {
-            mStateMachine.getListener().onComplete(
-                    this, mUserChoiceInfo.getWifiEntry().shouldEditBeforeConnect()
-                            || mUserChoiceInfo.getWifiEntry().needsWifiConfiguration()
-                    ? StateMachine.PASSWORD : StateMachine.CONNECT);
+            // For saved EAP (enterprise) networks that need credential re-entry
+            // (shouldEditBeforeConnect is true after connection failure), route to
+            // IDENTITY first so the user can re-enter both identity and password.
+            // For other cases, use the original logic (PASSWORD or CONNECT).
+            if (AccessPoint.SECURITY_EAP == wifiSecurity
+                    && mUserChoiceInfo.getWifiEntry().shouldEditBeforeConnect()) {
+                Log.d(TAG, "processForward else branch, saved EAP needs edit, go to IDENTITY");
+                mStateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
+            } else {
+                mStateMachine.getListener().onComplete(
+                        this, mUserChoiceInfo.getWifiEntry().shouldEditBeforeConnect()
+                                || mUserChoiceInfo.getWifiEntry().needsWifiConfiguration()
+                                ? StateMachine.PASSWORD : StateMachine.CONNECT);
+            }
         }
     }
 

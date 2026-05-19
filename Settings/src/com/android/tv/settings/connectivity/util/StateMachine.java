@@ -193,6 +193,7 @@ public class StateMachine extends ViewModel {
             throw new IllegalArgumentException("Start state not set");
         }
         State currentState = getCurrentState();
+        Log.d(TAG, "stateMachine currentState " + currentState);
         if (movingForward) {
             currentState.processForward();
         } else {
@@ -235,6 +236,7 @@ public class StateMachine extends ViewModel {
     }
 
     private void updateState(@Event int event) {
+        Log.d(TAG, "stateMachine event " + event);
         // Handle early exits first.
         if (event == EARLY_EXIT) {
             finish(Activity.RESULT_OK);
