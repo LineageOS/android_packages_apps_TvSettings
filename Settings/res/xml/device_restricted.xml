@@ -16,6 +16,7 @@
 -->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                  xmlns:custom="http://schemas.android.com/apk/res-auto"
                   android:title="@string/device_pref_category_title">
     <Preference
         android:fragment="com.android.tv.settings.about.AboutFragment"
@@ -32,6 +33,13 @@
         android:icon="@drawable/ic_access_time"
         android:key="date_time"
         android:title="@string/system_date_time"/>
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        android:icon="@drawable/ic_access_time"
+        android:key="date_time_slice"
+        android:title="@string/system_date_time"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/date_time_slice_uri" />
     <Preference
         android:fragment="com.android.tv.settings.inputmethod.KeyboardFragment"
         android:icon="@drawable/ic_keyboard"

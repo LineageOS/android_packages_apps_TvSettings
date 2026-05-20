@@ -21,11 +21,18 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.robolectric.shadow.api.Shadow.extract;
 
+import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.content.pm.ProviderInfo;
 import androidx.preference.Preference;
+import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.settings.testutils.shadow.ShadowUserManager;
 import com.android.settingslib.development.DevelopmentSettingsEnabler;
 import com.android.tv.settings.R;
@@ -113,5 +120,53 @@ public class DevicePrefFragmentTest {
 
         verify(autofillPref, never()).setSummary("com.test.AutofillPackage.MyService");
         verify(autofillPref, atLeastOnce()).setSummary("");
+    }
+
+    @Test
+    public void testUpdateDateTimeSettings_sliceValid_showsSliceHidesDateTime() {
+        final Preference dateTimePref = mock(Preference.class);
+        final SlicePreference dateTimeSlicePref = mock(SlicePreference.class);
+        doReturn(dateTimePref).when(mDevicePrefFragment)
+                .findPreference("date_time");
+        doReturn(dateTimeSlicePref).when(mDevicePrefFragment)
+                .findPreference("date_time_slice");
+        doReturn("content://my.slice.provider/date_time").when(dateTimeSlicePref).getUri();
+
+        final Context mockContext = mock(Context.class);
+        final PackageManager mockPackageManager = mock(PackageManager.class);
+        doReturn(mockPackageManager).when(mockContext).getPackageManager();
+        doReturn(mockContext).when(mDevicePrefFragment).getContext();
+
+        doReturn(new ProviderInfo()).when(mockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mDevicePrefFragment.updateDateTimeSettings();
+
+        verify(dateTimeSlicePref, atLeastOnce()).setVisible(true);
+        verify(dateTimePref, atLeastOnce()).setVisible(false);
+    }
+
+    @Test
+    public void testUpdateDateTimeSettings_sliceInvalid_hidesSliceShowsDateTime() {
+        final Preference dateTimePref = mock(Preference.class);
+        final SlicePreference dateTimeSlicePref = mock(SlicePreference.class);
+        doReturn(dateTimePref).when(mDevicePrefFragment)
+                .findPreference("date_time");
+        doReturn(dateTimeSlicePref).when(mDevicePrefFragment)
+                .findPreference("date_time_slice");
+        doReturn("content://my.slice.provider/date_time").when(dateTimeSlicePref).getUri();
+
+        final Context mockContext = mock(Context.class);
+        final PackageManager mockPackageManager = mock(PackageManager.class);
+        doReturn(mockPackageManager).when(mockContext).getPackageManager();
+        doReturn(mockContext).when(mDevicePrefFragment).getContext();
+
+        doReturn(null).when(mockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mDevicePrefFragment.updateDateTimeSettings();
+
+        verify(dateTimeSlicePref, atLeastOnce()).setVisible(false);
+        verify(dateTimePref, atLeastOnce()).setVisible(true);
     }
 }

@@ -39,6 +39,13 @@
         android:icon="@drawable/ic_access_time"
         android:key="date_time"
         android:title="@string/system_date_time"/>
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        android:icon="@drawable/ic_access_time"
+        android:key="date_time_slice"
+        android:title="@string/system_date_time"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/date_time_slice_uri" />
     <Preference
         android:fragment="com.android.tv.settings.system.locale.LanguagePickerFragment"
         android:icon="@drawable/ic_language"
