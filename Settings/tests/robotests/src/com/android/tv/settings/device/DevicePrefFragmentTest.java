@@ -169,4 +169,52 @@ public class DevicePrefFragmentTest {
         verify(dateTimeSlicePref, atLeastOnce()).setVisible(false);
         verify(dateTimePref, atLeastOnce()).setVisible(true);
     }
+
+    @Test
+    public void testUpdateSoundEffectsSettings_sliceValid_showsSliceHidesSoundEffects() {
+        final Preference soundsSwitchPref = mock(Preference.class);
+        final SlicePreference soundsSwitchSlicePref = mock(SlicePreference.class);
+        doReturn(soundsSwitchPref).when(mDevicePrefFragment)
+                .findPreference("sound_effects_switch");
+        doReturn(soundsSwitchSlicePref).when(mDevicePrefFragment)
+                .findPreference("sound_effects_switch_slice");
+        doReturn("content://my.slice.provider/sound_effects").when(soundsSwitchSlicePref).getUri();
+
+        final Context mockContext = mock(Context.class);
+        final PackageManager mockPackageManager = mock(PackageManager.class);
+        doReturn(mockPackageManager).when(mockContext).getPackageManager();
+        doReturn(mockContext).when(mDevicePrefFragment).getContext();
+
+        doReturn(new ProviderInfo()).when(mockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mDevicePrefFragment.updateSoundEffectsSettings();
+
+        verify(soundsSwitchSlicePref, atLeastOnce()).setVisible(true);
+        verify(soundsSwitchPref, atLeastOnce()).setVisible(false);
+    }
+
+    @Test
+    public void testUpdateSoundEffectsSettings_sliceInvalid_hidesSliceShowsSoundEffects() {
+        final Preference soundsSwitchPref = mock(Preference.class);
+        final SlicePreference soundsSwitchSlicePref = mock(SlicePreference.class);
+        doReturn(soundsSwitchPref).when(mDevicePrefFragment)
+                .findPreference("sound_effects_switch");
+        doReturn(soundsSwitchSlicePref).when(mDevicePrefFragment)
+                .findPreference("sound_effects_switch_slice");
+        doReturn("content://my.slice.provider/sound_effects").when(soundsSwitchSlicePref).getUri();
+
+        final Context mockContext = mock(Context.class);
+        final PackageManager mockPackageManager = mock(PackageManager.class);
+        doReturn(mockPackageManager).when(mockContext).getPackageManager();
+        doReturn(mockContext).when(mDevicePrefFragment).getContext();
+
+        doReturn(null).when(mockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mDevicePrefFragment.updateSoundEffectsSettings();
+
+        verify(soundsSwitchSlicePref, atLeastOnce()).setVisible(false);
+        verify(soundsSwitchPref, atLeastOnce()).setVisible(true);
+    }
 }
