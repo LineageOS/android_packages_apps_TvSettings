@@ -139,6 +139,7 @@ open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreferenc
             )
         }
         updateDateTimeSettings()
+        updateSoundEffectsSettings()
 
         mSoundsSwitchPref = findPreference(KEY_SOUNDS_SWITCH)
         mSoundsSwitchPref?.isChecked = soundEffectsEnabled
@@ -176,6 +177,17 @@ open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreferenc
             val isSliceValid = SliceUtils.isSliceProviderValid(context, dateTimeSlicePref.uri)
             dateTimeSlicePref.isVisible = isSliceValid
             dateTimePref?.isVisible = !isSliceValid
+        }
+    }
+
+    @VisibleForTesting
+    fun updateSoundEffectsSettings() {
+        val soundsSwitchPref = findPreference<Preference>(KEY_SOUNDS_SWITCH)
+        val soundsSwitchSlicePref = findPreference<SlicePreference>(KEY_SOUNDS_SWITCH_SLICE)
+        if (soundsSwitchSlicePref != null) {
+            val isSliceValid = SliceUtils.isSliceProviderValid(context, soundsSwitchSlicePref.uri)
+            soundsSwitchSlicePref.isVisible = isSliceValid
+            soundsSwitchPref?.isVisible = !isSliceValid
         }
     }
 
@@ -388,6 +400,7 @@ open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreferenc
         private const val KEY_INPUTS = "inputs"
         private const val KEY_SOUNDS = "sound_effects"
         private const val KEY_SOUNDS_SWITCH = "sound_effects_switch"
+        private const val KEY_SOUNDS_SWITCH_SLICE = "sound_effects_switch_slice"
         private const val KEY_GOOGLE_SETTINGS = "google_settings"
         private const val KEY_HOME_SETTINGS = "home"
         private const val KEY_REBOOT = "reboot"
