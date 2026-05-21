@@ -170,6 +170,7 @@ public abstract class TvSettingsSliceProvider extends SliceProvider {
     @Override
     public PendingIntent onCreatePermissionRequest(Uri sliceUri, String callingPackage) {
         final Intent settingsIntent = new Intent(Settings.ACTION_SETTINGS);
+        settingsIntent.setPackage(TV_SETTINGS_PACKAGE);
         final PendingIntent noOpIntent = PendingIntent.getActivity(
                 getContext(), 0, settingsIntent, PendingIntent.FLAG_IMMUTABLE);
         return noOpIntent;
