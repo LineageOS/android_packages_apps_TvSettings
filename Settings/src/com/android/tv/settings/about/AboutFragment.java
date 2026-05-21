@@ -46,6 +46,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
@@ -66,6 +67,7 @@ import com.android.tv.settings.name.DeviceManager;
 import com.android.tv.settings.overlay.FlavorUtils;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.CustomContentDescriptionPreference;
+import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
 
@@ -84,6 +86,7 @@ public class AboutFragment extends SettingsPreferenceFragment implements SliceSh
     private static final String KEY_MANUAL = "manual";
     private static final String KEY_REGULATORY_INFO = "regulatory_info";
     private static final String KEY_SYSTEM_UPDATE_SETTINGS = "system_update_settings";
+    private static final String KEY_SYSTEM_UPDATE_SETTINGS_SLICE = "system_update_settings_slice";
     private static final String PROPERTY_URL_SAFETYLEGAL = "ro.url.safetylegal";
     private static final String PROPERTY_SELINUX_STATUS = "ro.build.selinux";
     private static final String KEY_KERNEL_VERSION = "kernel_version";
@@ -260,25 +263,7 @@ public class AboutFragment extends SettingsPreferenceFragment implements SliceSh
             resetOptionsPreference.setFragment(null);
         }
 
-        final Preference updateSettingsPref = findPreference(KEY_SYSTEM_UPDATE_SETTINGS);
-        if (updateSettingsPref instanceof CustomContentDescriptionPreference) {
-            ((CustomContentDescriptionPreference) updateSettingsPref).setContentDescription(
-                    getResources().getString(R.string.system_update_content_description));
-        }
-
-        if (mUm.isAdminUser()) {
-            final Intent systemUpdateIntent = new Intent(Settings.ACTION_SYSTEM_UPDATE_SETTINGS);
-            final ResolveInfo info =
-                    MainFragment.systemIntentIsHandled(getContext(), systemUpdateIntent);
-            if (info == null) {
-                removePreference(updateSettingsPref);
-            } else {
-                updateSettingsPref.setTitle(info.loadLabel(getContext().getPackageManager()));
-            }
-        } else if (updateSettingsPref != null) {
-            // Remove for secondary users
-            removePreference(updateSettingsPref);
-        }
+        updateSystemUpdateSettings();
 
         // Read platform settings for additional system update setting
         if (!getResources().getBoolean(R.bool.config_additional_system_update_setting_enable)) {
@@ -301,6 +286,52 @@ public class AboutFragment extends SettingsPreferenceFragment implements SliceSh
         PreferenceUtils.resolveSystemActivityOrRemove(getActivity(), screen, regulatoryPref, 0);
 
         updateTutorials();
+    }
+
+    @VisibleForTesting
+    void updateSystemUpdateSettings() {
+        final Preference updateSettingsPref = findPreference(KEY_SYSTEM_UPDATE_SETTINGS);
+        final SlicePreference updateSettingsSlicePref =
+                findPreference(KEY_SYSTEM_UPDATE_SETTINGS_SLICE);
+
+        // 1. If not admin, remove both preferences and return immediately.
+        if (!mUm.isAdminUser()) {
+            removePreference(updateSettingsPref);
+            removePreference(updateSettingsSlicePref);
+            return;
+        }
+
+        // 2. If slice is valid, show slice preference, remove non-slice, and return.
+        if (updateSettingsSlicePref != null) {
+            boolean isSliceValid = SliceUtils.isSliceProviderValid(
+                    getContext(), updateSettingsSlicePref.getUri());
+            if (isSliceValid) {
+                updateSettingsSlicePref.setContentDescription(
+                        getResources().getString(R.string.system_update_content_description));
+                updateSettingsSlicePref.setVisible(true);
+                removePreference(updateSettingsPref);
+                return;
+            } else {
+                removePreference(updateSettingsSlicePref);
+            }
+        }
+
+        // 3. Handle standard non-slice logic.
+        final Intent systemUpdateIntent = new Intent(Settings.ACTION_SYSTEM_UPDATE_SETTINGS);
+        final ResolveInfo info =
+                MainFragment.systemIntentIsHandled(getContext(), systemUpdateIntent);
+        if (info != null) {
+            if (updateSettingsPref != null) {
+                updateSettingsPref.setTitle(info.loadLabel(getContext().getPackageManager()));
+                if (updateSettingsPref instanceof CustomContentDescriptionPreference) {
+                    ((CustomContentDescriptionPreference) updateSettingsPref).setContentDescription(
+                            getResources().getString(R.string.system_update_content_description));
+                }
+                updateSettingsPref.setVisible(true);
+            }
+        } else {
+            removePreference(updateSettingsPref);
+        }
     }
 
     private void removePreference(@Nullable Preference preference) {
