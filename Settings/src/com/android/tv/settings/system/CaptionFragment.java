@@ -25,7 +25,11 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.accessibility.Flags;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 
+import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -36,6 +40,10 @@ import com.android.internal.app.LocalePicker;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.SliceUtils;
+import com.android.tv.twopanelsettings.slices.SliceShard;
+import com.android.tv.twopanelsettings.slices.compat.Slice;
 
 import java.util.List;
 
@@ -43,7 +51,7 @@ import java.util.List;
  * The "Captions" screen in TV settings.
  */
 public class CaptionFragment extends SettingsPreferenceFragment implements
-        Preference.OnPreferenceChangeListener {
+        Preference.OnPreferenceChangeListener, SliceShard.Callbacks {
 
     private static final String KEY_CAPTIONS_DISPLAY = "captions_display";
 
@@ -69,6 +77,7 @@ public class CaptionFragment extends SettingsPreferenceFragment implements
     private RadioPreference mCaptionsStyle2Pref;
     private RadioPreference mCaptionsStyle3Pref;
     private RadioPreference mCaptionsStyleCustomPref;
+    private SliceShard mSliceShard;
 
     public static CaptionFragment newInstance() {
         return new CaptionFragment();
@@ -77,13 +86,65 @@ public class CaptionFragment extends SettingsPreferenceFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        refresh();
+        if (!isSliceLoading()) {
+            refresh();
+        }
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        setPreferencesFromResource(R.xml.caption, null);
+        final boolean isTwoPanel = FlavorUtils.isTwoPanel(getContext());
+        final String sliceUri = SliceShard.Companion.getSliceUri(getResources(),
+                isTwoPanel
+                        ? R.string.caption_fragment_slice_uri_two_panel
+                        : R.string.caption_fragment_slice_uri,
+                R.string.main_fragment_slice_uri,
+                isTwoPanel ? "caption_two_panel" : "caption");
 
+        if (!SliceUtils.isSliceProviderValid(requireContext(), sliceUri)) {
+            setPreferencesResource();
+            configurePreferences();
+            return;
+        }
+
+        setPreferencesFromResource(R.xml.settings_loading, null);
+        mSliceShard = new SliceShard(this, sliceUri, this,
+                getString(R.string.accessibility_captions),
+                SliceShard.Companion.getPrefContext(requireContext()), true);
+    }
+
+    private void setPreferencesResource() {
+        setPreferencesFromResource(R.xml.caption, null);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+            Bundle savedInstanceState) {
+        if (mSliceShard == null) {
+            configurePreferences();
+        }
+        return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onSlice(@Nullable Slice slice) {
+        mSliceShard = null;
+        if (slice == null) {
+            setPreferencesResource();
+        }
+        if (getView() != null) {
+            configurePreferences();
+        }
+    }
+
+    private boolean isSliceLoading() {
+        return mSliceShard != null;
+    }
+
+    private void configurePreferences() {
+        if (!isAdded() || isSliceLoading()) {
+            return;
+        }
         mCaptionsDisplayPref = (TwoStatePreference) findPreference(KEY_CAPTIONS_DISPLAY);
 
         final List<LocalePicker.LocaleInfo> localeInfoList =
@@ -119,6 +180,8 @@ public class CaptionFragment extends SettingsPreferenceFragment implements
         mCaptionsStyle2Pref = (RadioPreference) findPreference(KEY_CAPTIONS_STYLE_2);
         mCaptionsStyle3Pref = (RadioPreference) findPreference(KEY_CAPTIONS_STYLE_3);
         mCaptionsStyleCustomPref = (RadioPreference) findPreference(KEY_CAPTIONS_STYLE_CUSTOM);
+
+        refresh();
     }
 
     @Override
@@ -200,6 +263,9 @@ public class CaptionFragment extends SettingsPreferenceFragment implements
     }
 
     private void refresh() {
+        if (isSliceLoading()) {
+            return;
+        }
         mCaptionsDisplayPref.setChecked(getCaptionsEnabled());
         mCaptionsLanguagePref.setValue(getCaptionsLocale());
         mCaptionsTextSizePref.setValue(getCaptionsTextSize());
