@@ -116,6 +116,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             "com.android.tv.settings.network.NETWORK_DIAGNOSTICS";
     private static final String NETWORK_HOOK_RESTRICT_WIFI_ACTION =
             "com.android.tv.settings.HOOK_RESTRICT_WIFI_FOR_ERP";
+    private static final String NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION =
+            "com.android.tv.settings.HOOK_UNCONNECTED_WIFI_CLICK";
 
     private final Preference.OnPreferenceChangeListener mThreadNetworkPreferenceChangeListener =
             new Preference.OnPreferenceChangeListener() {
@@ -229,6 +231,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private final List<AccessPoint> mCurrentAccessPoints = new ArrayList<>();
 
     private ActivityResultLauncher<Intent> mRestrictWifiHookLauncher;
+    private ActivityResultLauncher<Intent> mUnconnectedWifiClickHookLauncher;
+    private AccessPoint mPendingAccessPointToConnect;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -256,6 +260,16 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 updateWifiEnable();
             }
         });
+        mUnconnectedWifiClickHookLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        if (mPendingAccessPointToConnect != null) {
+                            connectToAccessPoint(mPendingAccessPointToConnect);
+                        }
+                    }
+                    mPendingAccessPointToConnect = null;
+                });
         super.onCreate(savedInstanceState);
     }
 
@@ -432,6 +446,33 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
 
         intent.setPackage(resolveInfo.activityInfo.packageName);
         return intent;
+    }
+
+    private Intent getUnconnectedWifiClickHookIntent(AccessPoint accessPoint) {
+        Intent intent = new Intent();
+        intent.setAction(NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION);
+        if (accessPoint != null) {
+            Bundle networkDetails = new Bundle();
+            networkDetails.putString("ssid", accessPoint.getSsidStr());
+            networkDetails.putInt("security", accessPoint.getSecurity());
+            networkDetails.putInt("level", accessPoint.getLevel());
+            networkDetails.putString("key", accessPoint.getKey());
+            networkDetails.putBoolean("is_saved", accessPoint.isSaved());
+            networkDetails.putBoolean("is_passpoint", accessPoint.isPasspoint());
+            intent.putExtra("network_details", networkDetails);
+        }
+
+        ResolveInfo resolveInfo = MainFragment.systemIntentIsHandled(getContext(), intent);
+        if (resolveInfo == null || resolveInfo.activityInfo == null) {
+            return null;
+        }
+
+        intent.setPackage(resolveInfo.activityInfo.packageName);
+        return intent;
+    }
+
+    private void connectToAccessPoint(AccessPoint accessPoint) {
+        startActivity(WifiConnectionActivity.createIntent(getContext(), accessPoint));
     }
 
     private void updateWifiEnable(){
@@ -644,11 +685,18 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 pref.setIntent(null);
             } else {
                 pref.setFragment(null);
-                pref.setIntent(WifiConnectionActivity.createIntent(getContext(), accessPoint));
+                pref.setIntent(null);
                 pref.setOnPreferenceClickListener(
                         preference -> {
                             logEntrySelected(TvSettingsEnums.NETWORK_NOT_CONNECTED_AP);
-                            return false;
+                            Intent hookIntent = getUnconnectedWifiClickHookIntent(accessPoint);
+                            if (hookIntent != null) {
+                                mPendingAccessPointToConnect = accessPoint;
+                                mUnconnectedWifiClickHookLauncher.launch(hookIntent);
+                            } else {
+                                connectToAccessPoint(accessPoint);
+                            }
+                            return true;
                         });
             }
             pref.setVisible(!restrictedPref.isRestricted() || accessPoint.isSaved());
