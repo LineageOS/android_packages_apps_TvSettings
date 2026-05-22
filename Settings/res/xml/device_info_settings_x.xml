@@ -50,6 +50,14 @@
         android:fragment="com.android.tv.settings.about.FactoryResetInfoFragment"
         settings:userRestriction="no_factory_reset" />
 
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="reset_slice"
+        android:title="@string/device_reset"
+        custom:uri="@string/device_reset_slice_uri"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:isPreferenceVisible="false"
+        settings:userRestriction="no_factory_reset" />
+
     <!-- Device status - launches as activity, must run in separate process -->
     <Preference android:key="status_info"
         android:title="@string/device_status"
