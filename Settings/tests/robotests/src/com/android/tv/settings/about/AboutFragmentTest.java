@@ -36,6 +36,7 @@ import android.content.pm.ResolveInfo;
 import android.os.UserManager;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
+import com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference;
 import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.settings.testutils.shadow.ShadowUserManager;
 import com.android.tv.settings.R;
@@ -70,6 +71,7 @@ public class AboutFragmentTest {
         mMockPackageManager = mock(PackageManager.class);
         doReturn(mMockPackageManager).when(mMockContext).getPackageManager();
         doReturn(mMockContext).when(mAboutFragment).getContext();
+        doReturn(RuntimeEnvironment.application.getResources()).when(mAboutFragment).getResources();
 
         java.lang.reflect.Field umField = AboutFragment.class.getDeclaredField("mUm");
         umField.setAccessible(true);
@@ -130,7 +132,7 @@ public class AboutFragmentTest {
 
         mAboutFragment.updateSystemUpdateSettings();
 
-        verify(updateSettingsSlicePref, atLeastOnce()).setVisible(false);
+        verify(mockPreferenceScreen, atLeastOnce()).removePreference(updateSettingsSlicePref);
         verify(updateSettingsPref, atLeastOnce()).setVisible(true);
     }
 
@@ -157,7 +159,7 @@ public class AboutFragmentTest {
 
         mAboutFragment.updateSystemUpdateSettings();
 
-        verify(updateSettingsSlicePref, atLeastOnce()).setVisible(false);
+        verify(mockPreferenceScreen, atLeastOnce()).removePreference(updateSettingsSlicePref);
         verify(mockPreferenceScreen, atLeastOnce()).removePreference(updateSettingsPref);
     }
 
@@ -179,5 +181,47 @@ public class AboutFragmentTest {
 
         verify(mockPreferenceScreen, atLeastOnce()).removePreference(updateSettingsPref);
         verify(mockPreferenceScreen, atLeastOnce()).removePreference(updateSettingsSlicePref);
+    }
+
+    @Test
+    public void testUpdateResetSettings_sliceValid_showsSliceHidesStandard() {
+        final Preference resetPref = mock(Preference.class);
+        final Preference resetOptionsPref = mock(Preference.class);
+        final EmbeddedSlicePreference resetSlicePref = mock(EmbeddedSlicePreference.class);
+
+        doReturn(resetPref).when(mAboutFragment).findPreference("reset");
+        doReturn(resetOptionsPref).when(mAboutFragment).findPreference("reset_options");
+        doReturn(resetSlicePref).when(mAboutFragment).findPreference("reset_slice");
+        doReturn("content://my.slice.provider/reset").when(resetSlicePref).getUri();
+
+        doReturn(new ProviderInfo()).when(mMockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mAboutFragment.updateResetSettings();
+
+        verify(resetSlicePref, atLeastOnce()).setVisible(true);
+        verify(resetPref, atLeastOnce()).setVisible(false);
+        verify(resetOptionsPref, atLeastOnce()).setVisible(false);
+    }
+
+    @Test
+    public void testUpdateResetSettings_sliceInvalid_hidesSliceShowsStandard() {
+        final Preference resetPref = mock(Preference.class);
+        final Preference resetOptionsPref = mock(Preference.class);
+        final EmbeddedSlicePreference resetSlicePref = mock(EmbeddedSlicePreference.class);
+
+        doReturn(resetPref).when(mAboutFragment).findPreference("reset");
+        doReturn(resetOptionsPref).when(mAboutFragment).findPreference("reset_options");
+        doReturn(resetSlicePref).when(mAboutFragment).findPreference("reset_slice");
+        doReturn("content://my.slice.provider/reset").when(resetSlicePref).getUri();
+
+        doReturn(null).when(mMockPackageManager)
+                .resolveContentProvider(eq("my.slice.provider"), anyInt());
+
+        mAboutFragment.updateResetSettings();
+
+        verify(resetSlicePref, atLeastOnce()).setVisible(false);
+        verify(resetPref, atLeastOnce()).setVisible(true);
+        verify(resetOptionsPref, atLeastOnce()).setVisible(true);
     }
 }
