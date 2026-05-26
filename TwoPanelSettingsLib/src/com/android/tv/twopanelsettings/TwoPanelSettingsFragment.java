@@ -509,6 +509,14 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             removeFragmentAndAddToBackStack(mPrefPanelIdx - 1);
             return true;
         }
+        if ((preview == null || preview instanceof DummyFragment)
+                && (pref instanceof ListPreference || pref instanceof MultiSelectListPreference)) {
+            if (DEBUG) {
+                Log.d(TAG, "Ignore click on preference " + pref.getKey()
+                        + " because preview is null or DummyFragment");
+            }
+            return true;
+        }
         return false;
     }
 
