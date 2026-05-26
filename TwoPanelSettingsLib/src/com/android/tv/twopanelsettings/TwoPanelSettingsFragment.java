@@ -572,7 +572,11 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
         mFocusedPreference = pref;
 
+        boolean finalForceRefresh = forceRefresh;
         if (mPostShowPreviewRunnable != null) {
+            if (mPostShowPreviewRunnable.mPref == pref && mPostShowPreviewRunnable.mForceFresh) {
+                finalForceRefresh = true;
+            }
             mPostShowPreviewRunnable.cancel();
         }
 
@@ -580,10 +584,10 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             VerticalGridView listView = (VerticalGridView)
                     ((LeanbackPreferenceFragmentCompat) prefFragment).getListView();
             mPostShowPreviewRunnable = new PostShowPreviewRunnable(
-                    listView, pref, forceRefresh, panelIndex);
+                    listView, pref, finalForceRefresh, panelIndex);
             mHandler.postDelayed(mPostShowPreviewRunnable, mPreviewPanelCreationDelay);
         } else {
-            handleFragmentTransactionWhenFocused(pref, forceRefresh, panelIndex);
+            handleFragmentTransactionWhenFocused(pref, finalForceRefresh, panelIndex);
         }
     }
 
