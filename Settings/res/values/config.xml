@@ -274,4 +274,20 @@
 
     <!-- Show native resolution fragment -->
     <bool name="config_custom_show_native_resolution_fragment">true</bool>
+
+    <!-- A string array representing slices hosted by LauncherX that should have extra setting
+         slices appended or prepended to them.
+         This configuration allows OEMs/vendors to append or prepend their custom settings to
+         LauncherX slices independently of the Android OS version.
+
+         Syntax:
+         - To prepend: "original_slice_uri<addition_slice_uri"
+         - To append: "original_slice_uri|addition_slice_uri"
+
+         Example:
+         <string-array name="slice_additions" translatable="false">
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/help_and_feedback_slice_uri&lt;content://com.vendor.slices/custom_help_slice_uri</item>
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/about_device_slice_uri|content://com.vendor.slices/custom_about_slice_uri</item>
+         </string-array>
+    -->
 </resources>
