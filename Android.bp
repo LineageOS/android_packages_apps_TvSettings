@@ -155,6 +155,10 @@ android_app {
     },
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
@@ -203,6 +207,10 @@ android_app {
     ],
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
