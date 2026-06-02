@@ -217,6 +217,7 @@ public class EnableDisablePreference extends AppActionPreference {
                       : R.string.device_apps_app_management_disable_desc))
           .setPositiveButton(getString(R.string.settings_confirm))
           .setNegativeButton(getString(R.string.settings_cancel))
+          .setInitialFocusOnNegativeButton(true)
           .build();
     }
 
