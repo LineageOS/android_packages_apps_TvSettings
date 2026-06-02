@@ -588,7 +588,8 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             mPostShowPreviewRunnable.cancel();
         }
 
-        if (mCheckVerticalGridViewScrollState || mPreviewPanelCreationDelay > 0) {
+        if ((mCheckVerticalGridViewScrollState || mPreviewPanelCreationDelay > 0)
+                && prefFragment instanceof LeanbackPreferenceFragmentCompat) {
             VerticalGridView listView = (VerticalGridView)
                     ((LeanbackPreferenceFragmentCompat) prefFragment).getListView();
             mPostShowPreviewRunnable = new PostShowPreviewRunnable(
