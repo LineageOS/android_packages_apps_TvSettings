@@ -43,6 +43,9 @@ public class WifiUtils {
 
   /** Truncates IP address to 32 characters with ellipse or first whitespace if it is too long */
   public static CharSequence truncateIpAddress(CharSequence input) {
+    if (input == null) {
+      return null;
+    }
     final int MAX_LENGTH = 28;
     final String ELLIPSIS = " ...";
 
