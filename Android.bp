@@ -169,7 +169,10 @@ android_app {
         "Settings/res",
         "Settings/res-twopanel",
     ],
-    overrides: ["TvSettings"],
+    overrides: [
+        "TvSettings",
+        "SettingsIntelligence",
+    ],
     defaults: ["SettingsLibDefaults"],
     platform_apis: true,
     certificate: "platform",
