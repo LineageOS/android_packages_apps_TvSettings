@@ -83,6 +83,7 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
                     .setHintText(context.getString(energyMode.ecoHintRes))
                     .setPositiveButton(context.getString(R.string.settings_confirm))
                     .setNegativeButton(context.getString(R.string.settings_cancel))
+                    .setInitialFocusOnNegativeButton(true)
                     .build();
 
             args.putString(EXTRA_ENERGY_MODE_ID, context.getString(energyMode.identifierRes));

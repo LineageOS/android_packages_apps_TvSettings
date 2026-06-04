@@ -211,7 +211,19 @@ public class FullScreenDialogFragment extends Fragment {
               new ViewTreeObserver.OnGlobalLayoutListener() {
                 @Override
                 public void onGlobalLayout() {
-                  positiveButton.requestFocus();
+                  final Bundle args = getArguments();
+                  final boolean focusOnNegativeButton = args != null
+                      && args.getBoolean(ARGUMENT_INITIAL_FOCUS_ON_NEGATIVE_BUTTON, false);
+                  if (focusOnNegativeButton) {
+                    Button negativeButton = view.findViewById(R.id.negative_button);
+                    if (negativeButton != null && negativeButton.getVisibility() == View.VISIBLE) {
+                      negativeButton.requestFocus();
+                    } else {
+                      positiveButton.requestFocus();
+                    }
+                  } else {
+                    positiveButton.requestFocus();
+                  }
 
                   // ScrollView is focusable by default (regardless of XML
                   // value), so we have to set Scrollview to not be focusable

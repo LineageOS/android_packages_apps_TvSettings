@@ -364,6 +364,7 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
           .setMessage(getString(R.string.wifi_forget_network_description))
           .setPositiveButton(getString(R.string.settings_confirm))
           .setNegativeButton(getString(R.string.settings_cancel))
+          .setInitialFocusOnNegativeButton(true)
           .build();
     }
 

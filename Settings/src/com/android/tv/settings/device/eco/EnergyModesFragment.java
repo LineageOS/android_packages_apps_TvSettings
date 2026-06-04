@@ -277,6 +277,7 @@ public class EnergyModesFragment extends SettingsPreferenceFragment
                         .getString(
                                 R.string.wifi_settings_thread_network_confirmation_button_confirm))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }

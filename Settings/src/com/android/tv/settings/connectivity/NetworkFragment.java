@@ -804,6 +804,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                         .getString(
                                 R.string.wifi_settings_thread_network_confirmation_button_confirm))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }
@@ -818,6 +819,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 .setPositiveButton(getContext()
                         .getString(R.string.wifi_settings_thread_network_button_change_energy_mode))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }

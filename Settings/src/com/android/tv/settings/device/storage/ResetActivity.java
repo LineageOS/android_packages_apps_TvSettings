@@ -66,6 +66,7 @@ public class ResetActivity extends FragmentActivity {
               .setTitle(context.getString(R.string.device_reset))
               .setPositiveButton(context.getString(R.string.device_reset))
               .setNegativeButton(context.getString(R.string.settings_cancel))
+              .setInitialFocusOnNegativeButton(true)
               .build();
 
       FactoryResetDialogFragment fragment = new FactoryResetDialogFragment();
@@ -106,6 +107,7 @@ public class ResetActivity extends FragmentActivity {
               .setTitle(context.getString(R.string.device_reset))
               .setPositiveButton(context.getString(R.string.device_reset))
               .setNegativeButton(context.getString(R.string.settings_cancel))
+              .setInitialFocusOnNegativeButton(true)
               .build();
       ResetConfirmDialogFragment fragment = new ResetConfirmDialogFragment();
       fragment.setArguments(args);
@@ -117,12 +119,7 @@ public class ResetActivity extends FragmentActivity {
       super.onCreate(savedInstanceState);
     }
 
-    @Override
-    public void onViewCreated(View view, Bundle savedInstanceState) {
-      super.onViewCreated(view, savedInstanceState);
-      View positiveButton = view.findViewById(R.id.positive_button);
-      positiveButton.requestFocus();
-    }
+
 
     @Override
     public CharSequence getMessage() {
