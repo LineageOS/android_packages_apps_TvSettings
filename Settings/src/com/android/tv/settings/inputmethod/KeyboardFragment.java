@@ -40,6 +40,7 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settingslib.applications.DefaultAppInfo;
+import com.android.tv.settings.Flags;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.autofill.AutofillHelper;
@@ -89,9 +90,9 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
 
     private static final String KEY_AUTOFILL_SETTINGS_PREFIX = "autofillSettings:";
 
-    private PackageManager mPm;
+    private PackageManager mPackageManager;
 
-    private InputManager mIm;
+    private InputManager mInputManager;
 
     private SliceShard mSliceShard;
 
@@ -105,8 +106,8 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
-        mPm = context.getPackageManager();
-        mIm = Objects.requireNonNull(context.getSystemService(InputManager.class));
+        mPackageManager = context.getPackageManager();
+        mInputManager = Objects.requireNonNull(context.getSystemService(InputManager.class));
     }
 
     @Override
@@ -139,13 +140,13 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
         if (mSliceShard == null) {
             updateUi();
         }
-        mIm.registerInputDeviceListener(this, null);
+        mInputManager.registerInputDeviceListener(this, null);
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        mIm.unregisterInputDeviceListener(this);
+        mInputManager.unregisterInputDeviceListener(this);
     }
 
     private void configurePreferences() {
@@ -181,7 +182,7 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
         final String defaultId = InputMethodHelper.getDefaultInputMethodId(getContext());
 
         for (final InputMethodInfo info : enabledInputMethodInfos) {
-            entries.add(info.loadLabel(mPm));
+            entries.add(info.loadLabel(mPackageManager));
             final String id = info.getId();
             values.add(id);
             if (TextUtils.equals(id, defaultId)) {
@@ -228,7 +229,7 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
                 preferenceScreen.addPreference(preference);
             }
             preference.setTitle(getContext().getString(R.string.title_settings,
-                    info.loadLabel(mPm)));
+                    info.loadLabel(mPackageManager)));
             preference.setKey(key);
             if (useSlice) {
                 ((SlicePreference) preference).setUri(uri);
@@ -273,12 +274,20 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
             pref.setKey(key);
             pref.setTitle(getPreferenceContext().getString(R.string.physical_keyboard_title));
             pref.setSummary(deviceInfo.getSummary());
-            KeyboardLayoutSelectionFragment.prepareArgs(pref.getExtras(),
-                    deviceInfo.mDeviceIdentifier,
-                    deviceInfo.mDeviceName,
-                    deviceInfo.mDeviceId,
-                    deviceInfo.mCurrentLayoutDescriptor);
-            pref.setFragment(KeyboardLayoutSelectionFragment.class.getName());
+            if (Flags.enablePhysicalKeyboardLayoutsPerImeSubtype()) {
+                PhysicalKeyboardImeListFragment.prepareArgs(pref.getExtras(),
+                        deviceInfo.mDeviceIdentifier,
+                        deviceInfo.mDeviceName,
+                        deviceInfo.mDeviceId);
+                pref.setFragment(PhysicalKeyboardImeListFragment.class.getName());
+            } else {
+                KeyboardLayoutSelectionFragment.prepareArgs(pref.getExtras(),
+                        deviceInfo.mDeviceIdentifier,
+                        deviceInfo.mDeviceName,
+                        deviceInfo.mDeviceId,
+                        deviceInfo.mCurrentLayoutDescriptor);
+                pref.setFragment(KeyboardLayoutSelectionFragment.class.getName());
+            }
             enabledPhysicalKeyboardKeys.add(key);
         }
         removeDisabledPreferencesFromScreen(preferenceScreen, enabledPhysicalKeyboardKeys,
@@ -333,7 +342,7 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
 
     private List<DefaultAppInfo> getAutofillCandidates() {
         return AutofillHelper.getAutofillCandidates(getContext(),
-                mPm, UserHandle.myUserId());
+                mPackageManager, UserHandle.myUserId());
     }
 
     private void updateCurrentAutofillPreference(Preference currentAutofillPref,
@@ -354,7 +363,7 @@ public class KeyboardFragment extends SettingsPreferenceFragment implements
         final Set<String> autofillServicesKeys = new ArraySet<>(candidates.size());
         for (final DefaultAppInfo info : candidates) {
             final Intent settingsIntent = AutofillHelper.getAutofillSettingsIntent(getContext(),
-                    mPm, info);
+                    mPackageManager, info);
             if (settingsIntent == null) {
                 continue;
             }
