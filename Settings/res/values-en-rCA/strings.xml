@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Scanning always available, Let Google\'s location service and other apps scan for networks, even when Wi-Fi is off"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread network"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread network locally connects Thread-enabled smart home devices, boosting efficiency and performance.\n\nWhen turned on, this device will create or join your Thread network. Credentials will be privately uploaded to the cloud for easier setup of your future smart home devices.\n\nWhen turned off, this device will no longer be able to communicate with other devices on your Thread network. Certain smart home devices and services may not work as expected.\n\nLearn more at g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Share Thread network credentials"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Share Thread network credentials with new devices so they can join your <xliff:g id="DEVICE">%1$s</xliff:g> Thread network"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Get new code"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Code will refresh in &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g>m <xliff:g id="SECONDS">%2$02d</xliff:g>s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Can’t share Thread credentials"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Scan the new QR code or enter the new sharing code in the device app"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread credentials shared"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Code expired before any device was added to thread network"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Turn off Thread Network?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"If turned off, certain smart home devices and services may not work as expected. Would you like to proceed?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Change energy mode to enable Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos with Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"To enable surround sound, go to Settings &gt; Remotes &amp; Accessories &gt; Set up remote buttons &gt; Volume control and then select an option other than this device."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Note: The Automatic option may not work if your device does not report its supported formats correctly."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatic"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Enable all supported formats"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Disconnected"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"You don’t have permission to change Bluetooth settings."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Use for TV audio"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Set up customizable button"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Assign or re-assign a feature to the button"</string>
     <string name="send_feedback" msgid="936698637869795473">"Send feedback"</string>
     <string name="launch_help" msgid="2607478763131952469">"Help Center"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Forget"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Forget <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"This clears information used to connect to this network, including a saved password"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Join a Wi-Fi by scanning the QR code from a mobile phone and follow the instructions.\n \n From an "<b>"Android Phone"</b>" go to Settings -&gt; Network and Internet -&gt; Wi-Fi -&gt; Select a Wi-Fi -&gt; Advanced -&gt; Add device and then scan the QR code."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Join a Wi-Fi by scanning the QR code from a mobile phone and follow the instructions.\n \n From an "<b>"Android Phone"</b>" go to Settings -&gt; Network &amp; internet -&gt; Internet -&gt; Select a Wi-Fi -&gt; Add device and then scan the QR code."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Press the back button to cancel"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR code for connecting to Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Share Thread credentials with device"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"To add a device to your <xliff:g id="DEVICE">%1$s</xliff:g> Thread network, use the device app to scan this QR code or enter the sharing code.\n \nNote: Using these codes allows the device app to administer, manage, and add devices to this Thread network. Do not share codes with apps you do not trust.\n \nLearn more at g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Continue"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Change network"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Configure"</string>
     <string name="captions_language" msgid="5905918439449912646">"Language"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Default"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Easy Reader"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Simpler captions for easier understanding"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Text size"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Caption style"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Custom options"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Text to speech"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Engine configuration"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Speak passwords"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps disabled by system"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"The following apps were disabled because they were putting excessive strain on the system\'s internal memory:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"No apps currently disabled"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Currently disabled. Turn on to use this app again."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Allow system to disable apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automatically disable apps to protect the TV\'s internal memory from excessive wear."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Preferred engine"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Speech rate"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Play sample"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Capturing bug report"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Available virtual keyboards"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Manage keyboards"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Physical keyboard"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Choose keyboard layout"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Default"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Allowed"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Not allowed"</string>
     <string name="usage_access" msgid="3555037254084707746">"App usage data"</string>
@@ -1184,7 +1209,7 @@
     <string name="system_tv_title" msgid="2800695543185187197">"Television"</string>
     <string name="menu_monitor" msgid="1132156256141628466">"Monitor"</string>
     <string name="adb_pairing_device_dialog_ethernet_pairing_code_label" msgid="7551782499828944838">"Ethernet pairing code"</string>
-    <string name="energy_modes" msgid="1331693860386361744">"Energy Modes"</string>
+    <string name="energy_modes" msgid="1331693860386361744">"Energy modes"</string>
     <string name="energy_modes_summary" msgid="2324906343309484649">"These settings affect the device when not in use"</string>
     <string name="energy_mode_enables" msgid="357960364751477627">"Enables:"</string>
     <string name="energy_mode_eco_hint" msgid="5280058011809503514">"Power consumption may increase with the number of TV features you enable."</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Enable ANGLE as default OpenGL ES driver"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimental, requires reboot."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"A reboot is required to change the system OpenGL ES driver"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

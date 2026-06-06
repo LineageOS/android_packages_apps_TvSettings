@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Skeniranje je uvijek dostupno, Omogućavanje Googleovoj usluzi lokacije i drugim aplikacijama da skeniraju mreže, čak i kada je WiFi isključen"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread mreža"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread mreža lokalno povezuje pametne kućne uređaje s omogućenim Threadom i povećava efikasnost i performanse.\n\nKada je ovo uključeno, uređaj će kreirati Thread mrežu ili joj se pridružiti. Akreditivi će se otpremiti privatno u oblak radi lakšeg postavljanja budućih pametnih kućnih uređaja.\n\nKada je ovo isključeno, uređaj više neće moći komunicirati s drugim uređajima na Thread mreži. Određeni pametni kućni uređaji i usluge možda neće raditi kako se očekuje.\n\nSaznajte više na g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Dijeli akreditiv za Thread mrežu"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Dijelite akreditiv za Thread mrežu s novim uređajima da se mogu pridružiti vašoj Thread mreži uređaja <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Preuzmite novi kȏd"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kôd će se osvježiti za &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min i <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Nije moguće dijeliti akreditiv za Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Skenirajte novi QR kôd ili unesite novi kôd za dijeljenje u aplikaciji uređaja"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Akreditiv za Thread je podijeljen"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Kôd je istekao prije nego što je ijedan uređaj dodan na Thread mrežu"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Isključiti Thread mrežu?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Ako isključite, određeni pametni kućni uređaji i usluge možda neće raditi kako se očekuje. Želite li nastaviti?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Promijenite način rada za energiju da omogućite Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos s tehnologijom Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"Dinamičko prilagođavanje rezolucije (DRA)"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Da omogućite okružujući zvuk, idite u Postavke &gt; Daljinski upravljači i dodaci &gt; Postavite dugmad daljinskog upravljača &gt; Upravljajte jačinom zvuka, a zatim odaberite opciju koja nije ovaj uređaj."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Napomena: opcija Automatski možda neće raditi ako uređaj ne prijavi podržane formate ispravno."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatski"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Omogućavanje svih podržanih formata"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Veza je prekinuta"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Nemate odobrenje da mijenjate postavke za Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Koristi za zvuk TV-a"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Postavite prilagodljivo dugme"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Dodijelite ili ponovo dodijelite funkciju dugmetu"</string>
     <string name="send_feedback" msgid="936698637869795473">"Slanje povratnih informacija"</string>
     <string name="launch_help" msgid="2607478763131952469">"Centar za pomoć"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Zaboravi"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Zaboraviti mrežu <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Ovim se brišu informacije koje su korištene za povezivanje na ovu mrežu, uključujući i sačuvanu lozinku."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Pridružite se WiFi mreži skeniranjem QR koda s mobilnog telefona i slijedite upute.\n \n Na "<b>"Android telefonu"</b>" idite u Postavke -&gt; Mreža i internet -&gt; WiFi -&gt; Odaberi WiFi -&gt; Napredno -&gt; Dodaj uređaj, a zatim skenirajte QR kôd."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Pridružite se WiFi-ju skeniranjem QR koda s mobilnog telefona i slijedite uputstva.\n \n Na "<b>"Android telefonu"</b>" idite u Postavke -&gt; Mreža i internet -&gt; Internet -&gt; Odaberite WiFi -&gt; Dodajte uređaj, a zatim skenirajte QR kôd."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Pritisnite dugme za nazad da otkažete"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR kôd za povezivanje s WiFi-jem"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Dijelite akreditiv za Thread s uređajem"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Da dodate uređaj na Thread mrežu uređaja <xliff:g id="DEVICE">%1$s</xliff:g>, koristite aplikaciju uređaja da skenirate ovaj QR kôd ili unesite kôd za dijeljenje.\n \nNapomena: korištenje ovih kodova omogućava aplikaciji uređaja da administrira, upravlja uređajima i dodaje ih na ovu Thread mrežu. Nemojte dijeliti kodove s aplikacijama kojima ne vjerujete.\n \nSaznajte više na g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"Uredu"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Nastavi"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Promijeni mrežu"</string>
@@ -702,7 +716,7 @@
     <string name="accessibility_screen_reader_flattened_component_name" msgid="6834614827111101213">"com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService"</string>
     <string name="accessibility_toggle_high_text_contrast_preference_title" msgid="9200419191468995574">"Tekst visokog kontrasta"</string>
     <string name="accessibility_toggle_bold_text_preference_title" msgid="3328992531170432669">"Podebljani tekst"</string>
-    <string name="bounce_key_title" msgid="8334672581038914983">"Zanemari slučajne pritiske tipki"</string>
+    <string name="bounce_key_title" msgid="8334672581038914983">"Zanemarivanje slučajnih pritisaka tipki"</string>
     <string name="bounce_key_description" msgid="8742025495500915588">"Odabir željenog vremena"</string>
     <string name="bounce_key_detailed" msgid="2422246064036507844">"Daljinski upravljač zanemaruje ponovljene pritiske na tipke"</string>
     <string name="bounce_key_description_summary" msgid="6753146496890170215">"Omogućite zanemarivanje slučajnih brzih ponovljenih pritisaka na dugmad. Možete podesiti vremenski interval u kojem će se pritisci zanemarivati"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfiguriraj"</string>
     <string name="captions_language" msgid="5905918439449912646">"Jezik"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Zadano"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Pojednostavljeni jezik"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Jednostavniji titlovi za lakše razumijevanje"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Veličina teksta"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Stil titlova"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Prilagođene opcije"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Pretvaranje teksta u govor"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfiguracija programa"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Izgovor lozinki"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplikacije koje je sistem onemogućio"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Sljedeće aplikacije su onemogućene jer su prekomjerno opterećivale internu memoriju sistema:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Trenutno nije onemogućena nijedna aplikacija"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Trenutno je onemogućeno. Uključite je da ponovo koristite ovu aplikaciju."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Dozvoli sistemu da onemogući aplikacije"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automatski onemogućite aplikacije da zaštitite internu memoriju TV-a od prekomjernog korištenja."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Željeni alat"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Brzina govora"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproduciraj uzorak"</string>
@@ -838,8 +860,8 @@
     <string name="system_show_hardware_layer" msgid="5833664339844452290">"Prikaži sloj hardvera"</string>
     <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"Prikaz GPU prekoračenja"</string>
     <string name="system_show_surface_updates" msgid="7680759813613585278">"Prikaz ažuriranja površine"</string>
-    <string name="system_window_animation_scale" msgid="685477540250939659">"Skaliranje animacije prozora"</string>
-    <string name="system_transition_animation_scale" msgid="7266380208347453619">"Skaliranje animacije prijelaza"</string>
+    <string name="system_window_animation_scale" msgid="685477540250939659">"Brzina animacije prozora"</string>
+    <string name="system_transition_animation_scale" msgid="7266380208347453619">"Brzina animacije prelaza"</string>
     <string name="system_animator_duration_scale" msgid="3829445237130423625">"Skala trajanja animatora"</string>
     <string name="system_strict_mode_enabled" msgid="7392183793064579588">"Omogućen je strogi način rada"</string>
     <string name="system_profile_gpu_rendering" msgid="1113416260742329348">"Profil GPU iscrtavanja"</string>
@@ -876,12 +898,12 @@
     <string name="enable_opengl_traces_none" msgid="4718084947494592040">"Ništa"</string>
   <string-array name="animation_scale_entries">
     <item msgid="5408992662476056082">"Animacija je isključena"</item>
-    <item msgid="6818290063799857019">"Skaliranje animacije 0,5x"</item>
-    <item msgid="8257959452691080724">"Razmjera animacije 1x"</item>
-    <item msgid="4781052272686018414">"Razmjera animacije 1,5x"</item>
-    <item msgid="2272016945160227610">"Razmjera animacije 2x"</item>
-    <item msgid="5015441793276576312">"Razmjera animacije 5x"</item>
-    <item msgid="1290233583371556415">"Razmjera animacije 10x"</item>
+    <item msgid="6818290063799857019">"Brzina animacije 0,5x"</item>
+    <item msgid="8257959452691080724">"Brzina animacije 1x"</item>
+    <item msgid="4781052272686018414">"Brzina animacije 1,5x"</item>
+    <item msgid="2272016945160227610">"Brzina animacije 2x"</item>
+    <item msgid="5015441793276576312">"Brzina animacije 5x"</item>
+    <item msgid="1290233583371556415">"Brzina animacije 10x"</item>
   </string-array>
     <string name="track_frame_time_off" msgid="8845064783618702239">"Isključeno"</string>
     <string name="track_frame_time_bars" msgid="5841531515222229632">"Na ekranu u vidu crtica"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Preuzimanje izvještaja o greškama"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Raspoložive virtuelne tastature"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Upravljanje tastaturama"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fizička tastatura"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Odaberite raspored tastature"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Zadano"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Dozvoljeno"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nije dozvoljeno"</string>
     <string name="usage_access" msgid="3555037254084707746">"Podaci o korištenju aplikacija"</string>
@@ -1152,7 +1177,7 @@
     <string name="add_device_admin_msg" msgid="5390773166682603421">"Aktivirati aplikaciju administratora uređaja?"</string>
     <string name="add_device_admin" msgid="5078281377915844544">"Aktiviraj aplikaciju administratora uređaja"</string>
     <string name="device_admin_warning" msgid="7399916080685200660">"Ako aktivirate ovu aplikaciju administratora, omogućit ćete aplikaciji <xliff:g id="APP_NAME">%1$s</xliff:g> da izvršava sljedeće operacije:"</string>
-    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"Aplikacija <xliff:g id="APP_NAME">%1$s</xliff:g> će pratiti ovaj uređaj i upravljati njime."</string>
+    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"<xliff:g id="APP_NAME">%1$s</xliff:g> će nadzirati ovaj uređaj i upravljati njime."</string>
     <string name="device_admin_status" msgid="5467001937240455367">"Ova aplikacija administratora je aktivna i omogućava aplikaciji <xliff:g id="APP_NAME">%1$s</xliff:g> da izvršava sljedeće operacije:"</string>
     <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Ako nastavite, vašim korisnikom će upravljati vaš administrator koji će, osim vaših ličnih podataka, moći pohranjivati i povezane podatke.\n\nVaš administrator može pratiti i upravljati postavkama, pristupom, aplikacijama i podacima koji su povezani s ovim korisnikom, uključujući aktivnost na mreži i informacije o lokaciji vašeg uređaja."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"Podijeliti izvještaj o grešci?"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Omogući ANGLE kao zadani drajver OpenGL ES"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Eksperimentalno, zahtijeva ponovno pokretanje."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Ponovno pokretanje je potrebno za promjenu sistemskog drajvera OpenGL ES"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

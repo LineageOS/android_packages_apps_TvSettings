@@ -47,7 +47,6 @@
         <item name="android:colorBackgroundCacheHint">@null</item>
         <item name="android:windowAnimationStyle">@style/SettingsWindowAnimationStyle</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Leanback</item>
-        <item name="wifi_signal">@drawable/wifi_signal</item>
         <item name="wifi_signal_color">?android:attr/colorAccent</item>
         <item name="wifi_friction">@drawable/wifi_friction</item>
         <item name="wps_color">@color/normal</item>
@@ -289,7 +288,6 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:singleLine">true</item>
@@ -382,7 +380,6 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
         <item name="android:inputType">textNoSuggestions</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:singleLine">true</item>
@@ -396,7 +393,6 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
         <item name="android:inputType">textNoSuggestions</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:singleLine">false</item>
@@ -422,7 +418,6 @@
         <item name="android:textSize">@dimen/guided_action_description_text_size_two_panel</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
     </style>
 
     <style name="GuidedActionItemCheckmarkStyle" parent="Widget.Leanback.GuidedActionItemCheckmarkStyle">
@@ -497,7 +492,6 @@
     <style name="HighContrastGuidedActionItemTitleStyle" parent="Widget.Leanback.GuidedActionItemTitleStyle">
         <item name="android:duplicateParentState">true</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
         <item name="android:textColor">@color/tp_preference_item_primary_text_color_selector</item>
     </style>
 
@@ -552,5 +546,17 @@
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">#FF959EA7</item>
         <item name="android:fontFamily">@font/brand_font_medium</item>
+    </style>
+
+    <style name="adb_wireless_item_label">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.Material.Body1</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="adb_wireless_item_content">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textAppearance">@android:style/TextAppearance.Material.Body1</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 </resources>

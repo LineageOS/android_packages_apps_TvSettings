@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Scannen altijd beschikbaar, de locatieservice en andere apps van Google laten scannen naar netwerken, zelfs wanneer wifi uitstaat"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread-netwerk"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Het Thread-netwerk maakt lokaal verbinding met smarthome-apparaten die geschikt zijn voor Thread, zodat de efficiëntie en prestaties worden verbeterd.\n\nAls deze functie aanstaat, maakt dit apparaat je Thread-netwerk of maakt het er verbinding mee. Inloggegevens worden privé geüpload naar de cloud, zodat je je toekomstige smarthome-apparaten makkelijker kunt instellen.\n\nAls de functie uitstaat, kan dit apparaat niet meer communiceren met andere apparaten in je Thread-netwerk. Bepaalde smarthome-apparaten en -services werken misschien niet zoals verwacht.\n\nGa voor meer informatie naar g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Inloggegevens van Thread-netwerk delen"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Deel inloggegevens van het Thread-netwerk met nieuwe apparaten zodat ze kunnen deelnemen aan het Thread-netwerk voor je <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Nieuwe code ophalen"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Code vernieuwt over &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Kan Thread-inloggegevens niet delen"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Scan de nieuwe QR-code of voer de nieuwe deelcode in de apparaat-app in"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread-inloggegevens gedeeld"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"De code is verlopen voordat er apparaten aan het Thread-netwerk zijn toegevoegd"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Thread-netwerk uitzetten?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Als de functie uitstaat, werken bepaalde smarthome-apparaten en -services misschien niet zoals verwacht. Wil je doorgaan?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Energiemodus wijzigen om Thread aan te zetten"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos met Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Als je surround sound wilt aanzetten, ga je naar Instellingen &gt; Afstandsbedieningen en accessoires &gt; Knoppen van de afstandsbediening instellen &gt; Volumeregeling en selecteer je een andere optie dan dit apparaat."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Opmerking: De optie Automatisch werkt misschien niet als je apparaat de ondersteunde indelingen niet goed rapporteert."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatisch"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Alle ondersteunde indelingen aanzetten"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Verbinding verbroken"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Je hebt geen rechten om de Bluetooth-instellingen te wijzigen."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Gebruiken voor tv-audio"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Aanpasbare knop instellen"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Wijs een functie (opnieuw) toe aan de knop"</string>
     <string name="send_feedback" msgid="936698637869795473">"Feedback sturen"</string>
     <string name="launch_help" msgid="2607478763131952469">"Helpcentrum"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Vergeten"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> vergeten?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Hierdoor wordt de gebruikte info voor verbinding met dit netwerk gewist, waaronder een opgeslagen ww"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Maak verbinding met een wifi-netwerk door de QR-code te scannen op een mobiele telefoon en de instructies te volgen.\n \n Ga op een "<b>"Android-telefoon"</b>" naar Instellingen -&gt; Netwerk en internet -&gt; Wifi -&gt; Een wifi-netwerk selecteren -&gt; Geavanceerd -&gt; Apparaat toevoegen en scan de QR-code."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Maak verbinding met een wifi-netwerk door de QR-code te scannen op een mobiele telefoon en de instructies te volgen.\n \n Ga op een "<b>"Android-telefoon"</b>" naar Instellingen -&gt; Netwerk en internet -&gt; Internet -&gt; Een wifi-netwerk selecteren -&gt; Apparaat toevoegen, en scan de QR-code."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Druk op de terugknop om te annuleren"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-code om verbinding te maken met wifi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Thread-inloggegevens delen met apparaat"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Als je een apparaat wilt toevoegen aan het Thread-netwerk voor je <xliff:g id="DEVICE">%1$s</xliff:g>, gebruik je de apparaat-app om deze QR-code te scannen of de deelcode in te voeren.\n \nOpmerking: Als je deze codes gebruikt, kan de apparaat-app apparaten beheren en toevoegen aan dit Thread-netwerk. Deel geen codes met apps die je niet vertrouwt.\n \nMeer informatie vind je op g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Doorgaan"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Netwerk wijzigen"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Configureren"</string>
     <string name="captions_language" msgid="5905918439449912646">"Taal"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Standaard"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Eenvoudige tekst"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Eenvoudigere ondertiteling voor beter begrip"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Lettergrootte"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Ondertitelstijl"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Aangepaste opties"</string>
@@ -801,7 +817,13 @@
     <string name="system_accessibility_service_off_confirm_desc" msgid="3486513644923267157">"Als je \'OK\' selecteert, wordt <xliff:g id="SERVICE">%1$s</xliff:g> beëindigd."</string>
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Tekst-naar-spraak"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Engine-configuratie"</string>
-    <string name="system_speak_passwords" msgid="8556036524146404052">"Wachtwoorden voorlezen"</string>
+    <string name="system_speak_passwords" msgid="8556036524146404052">"Wacht­woorden voorlezen"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps uitgezet door systeem"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"De volgende apps zijn uitgezet omdat ze het interne geheugen van het systeem te veel belastten:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Er zijn op dit moment geen apps uitgezet"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Momenteel uitgezet. Zet dit aan om deze app weer te gebruiken."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Systeem toestaan om apps uit te zetten"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Laat apps automatisch uitzetten om het interne geheugen van de tv te beschermen tegen overbelasting."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Voorkeursengine"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Spreeksnelheid"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Voorbeeld afspelen"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Bugrapport wordt vastgelegd"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Beschikbare virtuele toetsenborden"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Toetsenborden beheren"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fysiek toetsenbord"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Toetsenbordindeling kiezen"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standaard"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Toegestaan"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Niet toegestaan"</string>
     <string name="usage_access" msgid="3555037254084707746">"App-gebruiksgegevens"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Zet ANGLE aan als standaard OpenGL ES-stuurprogramma"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimenteel, vereist opnieuw opstarten."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Je moet opnieuw opstarten om het OpenGL ES-stuurprogramma van het systeem te wijzigen"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

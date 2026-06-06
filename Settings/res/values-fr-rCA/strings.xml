@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Recherche de réseaux toujours active : autorisez le service de localisation de Google et les autres applications à rechercher des réseaux, même si la connexion Wi-Fi est désactivée"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Réseau Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Le réseau Thread connecte localement les appareils pour maison intelligente compatibles avec Thread, améliorant ainsi l\'efficacité et la performance.\n\nUne fois activé, l\'appareil créera votre réseau Thread ou s\'y joindra. Les authentifiants seront téléversés de façon privée dans le nuage pour faciliter la configuration de vos futurs appareils pour maison intelligente.\n\nS\'il est désactivé, l\'appareil ne sera plus en mesure de communiquer avec d\'autres appareils sur votre réseau Thread. Certains services et certains appareils pour maison intelligente pourraient ne pas fonctionner comme prévu.\n\nPour en savoir plus, consultez la page g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Partager les authentifiants du réseau Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Partagez les authentifiants du réseau Thread avec les nouveaux appareils afin qu\'ils puissent se joindre à votre réseau Thread <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Obtenir un nouveau code"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Code actualisé dans &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Impossible de partager les authentifiants Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Balayez le nouveau code QR ou entrez le nouveau code de partage dans l\'appli pour appareil"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Authentifiants Thread partagés"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Le code a expiré avant qu\'un appareil soit ajouté au réseau Thread"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Désactiver le réseau Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Certains services et certains appareils pour maison intelligente pourraient ne pas fonctionner comme prévu s\'ils sont désactivés. Souhaitez-vous continuer?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Modifier le mode énergétique pour activer Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos avec Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Pour activer le son ambiophonique, accédez à Paramètres &gt; Télécommandes et accessoires &gt; Configurer les boutons de la télécommande &gt; Contrôle du volume, puis sélectionnez une option autre que cet appareil."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Remarque : L\'option Automatique peut ne pas fonctionner si votre appareil signale mal les options compatibles."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatique"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Activer tous les formats pris en charge"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Déconnecté"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Vous n\'êtes pas autorisé à modifier les paramètres Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Utiliser pour l\'audio du téléviseur"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Configurer le bouton personnalisable"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Attribuez ou réattribuez une fonctionnalité au bouton"</string>
     <string name="send_feedback" msgid="936698637869795473">"Envoyer des commentaires"</string>
     <string name="launch_help" msgid="2607478763131952469">"Centre d’aide"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -425,7 +436,7 @@
     <string name="copyright_title" msgid="5879660711078649518">"Droit d\'auteur"</string>
     <string name="license_title" msgid="4032466200355435641">"Licence"</string>
     <string name="terms_title" msgid="192888187310800678">"Conditions d\'utilisation"</string>
-    <string name="webview_license_title" msgid="5370270485188947540">"Licence WebView du système"</string>
+    <string name="webview_license_title" msgid="5370270485188947540">"Licence système WebView"</string>
     <string name="consumer_information_title" msgid="7729729568416672733">"Renseignements sur les consommateurs"</string>
     <string name="consumer_information_message" msgid="205236637689468764">"Le contenu que vous trouvez sur Android TV provient de partenaires tiers, comme les développeurs d\'applications et les studios de cinéma, ainsi que de Google elle-même. Pour en savoir plus, veuillez consulter la page "<a href="g.co/tv/androidtvinfo">"g.co/tv/androidtvinfo"</a></string>
     <string name="consumer_information_button_ok" msgid="6979480064600038080">"OK"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Oublier"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Oublier « <xliff:g id="SSID">%1$s</xliff:g> »?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Supprimer les données utilisées pour se connect. au réseau, y compris tout mot de passe enregistré."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Pour vous connecter à un réseau Wi-Fi, numérisez le code QR sur un téléphone et suivez les instructions.\n \n Sur un "<b>"téléphone Android"</b>", sélectionnez Paramètres &gt; Réseau et Internet &gt; Wi-Fi &gt; sélectionnez un réseau Wi-Fi &gt; Paramètres avancés &gt; ajoutez un appareil, puis numérisez le code QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Pour vous connecter à un réseau Wi-Fi, numérisez le code QR sur un téléphone et suivez les instructions.\n \n Sur un "<b>"téléphone Android"</b>", sélectionnez Paramètres &gt; Réseau et Internet &gt; Internet &gt; sélectionnez un réseau Wi-Fi &gt; ajoutez un appareil, puis numérisez le code QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Appuyez sur le bouton Retour pour annuler"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Code QR pour la connexion au Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Partager les authentifiants Thread avec l\'appareil"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Pour ajouter un appareil au réseau Thread de votre <xliff:g id="DEVICE">%1$s</xliff:g>, utilisez l\'appli de l\'appareil pour balayer ce code QR ou entrez le code de partage.\n \nRemarque : L\'utilisation de ces codes permet à l\'appli de l\'appareil d\'administrer, de gérer et d\'ajouter des appareils à ce réseau Thread. Ne partagez pas de codes avec des applis auxquelles vous ne faites pas confiance.\n \nEn savoir plus à l\'adresse g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Continuer"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Changer de réseau"</string>
@@ -763,8 +777,10 @@
     <string name="captions_configure" msgid="711991018642931958">"Configurer"</string>
     <string name="captions_language" msgid="5905918439449912646">"Langue"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Par défaut"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Lecture simplifiée"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Sous-titres simplifiés pour faciliter la lecture"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Taille de la police"</string>
-    <string name="captions_captionstyle" msgid="6650139717545516071">"Style de légende"</string>
+    <string name="captions_captionstyle" msgid="6650139717545516071">"Style de sous-titres"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Options de personnalisation"</string>
     <string name="captions_fontfamily" msgid="1026632786438880997">"Famille de polices"</string>
     <string name="captions_textcolor" msgid="1566679779609140317">"Couleur du texte"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Synthèse vocale"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuration du moteur"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Énoncer les mots de passe"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Applis désactivées par le système"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Les applis suivantes ont été désactivées, car elles sollicitaient excessivement la mémoire interne du système :"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Aucune appli actuellement désactivée"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Appli actuellement désactivée. Activez-la pour l\'utiliser à nouveau."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Autoriser le système à désactiver les applis"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Désactivez autom. les applis pour protéger la mémoire interne de la télé contre l\'usure excessive."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Moteur préféré"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Débit"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Écouter un extrait"</string>
@@ -838,9 +860,9 @@
     <string name="system_show_hardware_layer" msgid="5833664339844452290">"Afficher la couche matérielle"</string>
     <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"Afficher les dépassements GPU"</string>
     <string name="system_show_surface_updates" msgid="7680759813613585278">"Afficher les mises à jour surface"</string>
-    <string name="system_window_animation_scale" msgid="685477540250939659">"Échelle de l\'animation des fenêtres"</string>
+    <string name="system_window_animation_scale" msgid="685477540250939659">"Échelle d\'animation des fenêtres"</string>
     <string name="system_transition_animation_scale" msgid="7266380208347453619">"Échelle de l\'animation des transitions"</string>
-    <string name="system_animator_duration_scale" msgid="3829445237130423625">"Échelle de la durée d\'animation"</string>
+    <string name="system_animator_duration_scale" msgid="3829445237130423625">"Échelle de durée des animations"</string>
     <string name="system_strict_mode_enabled" msgid="7392183793064579588">"Mode Strict activé"</string>
     <string name="system_profile_gpu_rendering" msgid="1113416260742329348">"Rendu GPU du profil"</string>
     <string name="system_enable_traces" msgid="108745519968154528">"Activer les traces"</string>
@@ -1003,7 +1025,7 @@
     <string name="device_apps_app_management_licenses" msgid="4809737266551899869">"Source tierce"</string>
     <string name="device_apps_app_management_permissions" msgid="4951820230491375037">"Autorisations"</string>
     <string name="device_apps_app_management_not_available" msgid="4198634078194500518">"L\'application n\'est pas disponible"</string>
-    <string name="unused_apps" msgid="5539166745483454543">"Applications non utilisées"</string>
+    <string name="unused_apps" msgid="5539166745483454543">"Applis non utilisées"</string>
     <string name="settings_ok" msgid="5950888975075541964">"Ok"</string>
     <string name="settings_confirm" msgid="4489126458677153411">"Confirmer"</string>
     <string name="settings_cancel" msgid="576094334743686152">"Annuler"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Collecte du rapport d\'erreur en cours…"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Claviers virtuels disponibles"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Gérer les claviers"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Clavier physique"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Sélectionner disposition du clavier"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Par défaut"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Autorisée"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Non autorisée"</string>
     <string name="usage_access" msgid="3555037254084707746">"Données utilisation de l\'appli"</string>
@@ -1094,7 +1119,7 @@
     <string name="system_alert_window_settings" msgid="5790572489650085051">"Afficher par-dessus autres applis"</string>
     <string name="permit_draw_overlay" msgid="5312730681030266735">"Autoriser la superposition d\'applis"</string>
     <string name="allow_overlay_description" msgid="5152329837278240259">"Autorisez une application à se superposer aux autres applications que vous utilisez. Cette autorisation peut nuire à votre utilisation de ces dernières, ou modifier leur apparence ou leur comportement."</string>
-    <string name="media_management_apps_title" msgid="4896585493944143777">"Applis de gestion des fichiers multimédias"</string>
+    <string name="media_management_apps_title" msgid="4896585493944143777">"Applis de gestion de contenu multimédia"</string>
     <string name="media_management_apps_toggle_label" msgid="5400248012560984356">"Autoriser l\'appli à gérer fichiers multimédias"</string>
     <string name="media_management_apps_description" msgid="7595774183363377675">"Si vous l\'autorisez à le faire, cette appli peut modifier ou supprimer des fichiers multimédias créés à l\'aide d\'autres applis sans vous le demander. L\'appli doit avoir l\'autorisation d\'accéder aux fichiers et aux fichiers multimédias."</string>
     <string name="write_system_settings" msgid="9023005036458214990">"Accès aux paramètres système"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Activer ANGLE comme pilote OpenGL ES par défaut."</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Expérimental, nécessite un redémarrage."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Un redémarrage est nécessaire pour modifier le pilote OpenGL ES du système"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

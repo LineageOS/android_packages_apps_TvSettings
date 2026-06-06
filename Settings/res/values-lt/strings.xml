@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Nuskaitymas leidžiamas visada: „Google“ vietovių paslaugai ir kitoms programoms leidžiama nuskaityti tinklus, net kai „Wi-Fi“ išjungtas"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"„Thread“ tinklas"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Naudojant „Thread“ tinklą, vietinėje sistemoje sujungiami išmaniųjų namų įrenginiai, kuriuose įgalintas „Thread“ tinklas, padidinant efektyvumą ir našumą.\n\nĮjungus šis įrenginys sukurs „Thread“ tinklą arba prisijungs prie jo. Prisijungimo duomenys bus privačiai įkelti debesyje, kad būtų lengviau nustatyti būsimus išmaniųjų namų įrenginius.\n\nIšjungus šis įrenginys nebegalės užmegzti ryšio su kitais įrenginiais „Thread“ tinkle. Tam tikri išmaniųjų namų įrenginiai ir paslaugos gali neveikti, kaip numatyta.\n\nSužinokite daugiau adresu g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Bendrinti grupės tinklo prisijungimo duomenis"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Bendrinkite „Thread“ tinklo prisijungimo duomenis su naujais įrenginiais, kad jie galėtų prisijungti prie jūsų „<xliff:g id="DEVICE">%1$s</xliff:g>“ „Thread“ tinklo"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Gaukite naują kodą"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kodas bus atnaujintas po &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min. <xliff:g id="SECONDS">%2$02d</xliff:g> sek.&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Nepavyko bendrinti „Thread“ prisijungimo duomenų"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Nuskaitykite naują QR kodą arba įveskite naują bendrinimo kodą įrenginio programoje"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Grupės prisijungimo duomenys bendrinami"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Kodas baigė galioti, kol nebuvo pridėtas joks įrenginys prie „Thread“ tinklo"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Išjungti „Thread“ tinklą?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Išjungus tam tikri išmaniųjų namų įrenginiai ir paslaugos gali neveikti, kaip numatyta. Ar norite tęsti?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Pakeiskite energijos režimą, kad įgalintumėte „Thread“"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"„Dolby Atmos“ su „Dolby Digital Plus“"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Jei norite įgalinti erdvinį garsą, eikite į skiltį „Nustatymai“ &gt; „Nuotolinio valdymo pulteliai ir priedai“ &gt; „Nuotolinio valdymo pultelio mygtukų nustatymas“ &gt; „Garsumo valdymas“ ir pasirinkite kitą parinktį nei šis įrenginys."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Pastaba: autom. parinktis gali neveikti, jei įrenginys tinkamai nepraneša apie palaikomus formatus."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatinis"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Įgalinti visus palaikomus formatus"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Atjungta"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Neturite leidimo keisti „Bluetooth“ nustatymų."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Naudoti TV garsui"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Nustatykite tinkinamą mygtuką"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Priskirkite arba iš naujo priskirkite funkciją mygtukui"</string>
     <string name="send_feedback" msgid="936698637869795473">"Siųsti atsiliepimą"</string>
     <string name="launch_help" msgid="2607478763131952469">"Pagalbos centras"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Pamiršti"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Pamiršti <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Bus išvalyta informacija, naudota prisijungiant prie šio tinklo, įskaitant išsaugotą slaptažodį"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Prisijunkite prie „Wi-Fi“ nuskaitę QR kodą iš mobiliojo telefono ir vadovaukitės instrukcijomis.\n \n "<b>"„Android“ telefone"</b>" eikite į skiltį „Nustatymai“ -&gt; „Tinklas ir internetas“ -&gt; „Wi-Fi“ -&gt; „Pasirinkti „Wi-Fi“ -&gt; „Išplėstiniai“ -&gt; „Pridėti įrenginį“ ir nuskaitykite QR kodą."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Prisijunkite prie „Wi-Fi“ nuskaitę QR kodą iš mobiliojo telefono ir vadovaukitės instrukcijomis.\n \n "<b>"„Android“ telefone"</b>" eikite į skiltį „Nustatymai“ -&gt; „Tinklas ir internetas“ -&gt; „Internetas“ -&gt; „Pasirinkti „Wi-Fi“ -&gt; „Pridėti įrenginį“ ir nuskaitykite QR kodą."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Paspauskite mygtuką „Atgal“, kad atšauktumėte"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR kodas, skirtas prisijungti prie „Wi-Fi“"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Bendrinti „Thread“ prisijungimo duomenis su įrenginiu"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Jei norite pridėti įrenginį prie „<xliff:g id="DEVICE">%1$s</xliff:g>“ „Thread“ tinklo, naudodami įrenginio programą nuskaitykite šį QR kodą arba įveskite bendrinimo kodą.\n \nPastaba: naudojant šiuos kodus įrenginio programa gali administruoti, tvarkyti ir pridėti įrenginius prie šio „Thread“ tinklo. Nebendrinkite kodų su programomis, kuriomis nepasitikite.\n \nSužinokite daugiau adresu g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"Gerai"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Tęsti"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Keisti tinklą"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfigūruoti"</string>
     <string name="captions_language" msgid="5905918439449912646">"Kalba"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Numatytoji"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Lengviau skaitomi"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Paprastesni subtitrai, kad būtų lengviau suprasti"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Teksto dydis"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Subtitrų stilius"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Tinkintos parinktys"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Tekstas į kalbą"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Variklio konfigūravimas"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Sakyti slaptažodžius"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Sistemos išjungtos programos"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Toliau nurodytos programos buvo išjungtos, nes jos pernelyg intensyviai naudoja sistemos vidinę atmintį."</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Šiuo metu nėra jokių išjungtų programų"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Šiuo metu išjungta. Įjunkite, kad vėl galėtumėte naudoti šią programą."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Leisti sistemai išjungti programas"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automatiškai išjunkite programas, kad apsaugotumėte TV vidinę atmintį nuo didelio dėvėjimosi."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Pageidaujamas variklis"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Šnekos greitis"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Paleisti pavyzdį"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Užfiksuojamas pranešimas apie riktą"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Pasiekiamos virtualiosios klaviatūros"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Tvarkyti klaviatūras"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fizinė klaviatūra"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Klaviatūros išdėstymo pasirinkimas"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Numatytasis"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Leidžiama"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Neleidžiama"</string>
     <string name="usage_access" msgid="3555037254084707746">"Programų naudojimo duomenys"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Įgal. ANGLE kaip numatytąją „OpenGL ES“ tvarkyklę"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Eksperimentinė, būtina paleisti iš naujo."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Norint pakeisti sistemos „OpenGL ES“ tvarkyklę, būtina paleisti iš naujo"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

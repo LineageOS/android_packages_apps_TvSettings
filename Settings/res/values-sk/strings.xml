@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Vyhľadávanie vždy zapnuté, táto možnosť povolí službe určovania polohy Google a ostatným aplikáciám vyhľadávať siete aj v prípade, že je sieť Wi‑Fi vypnutá."</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Sieť Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Sieť Thread miestne pripojí zariadenia inteligentnej domácnosti, v ktorých je povolená, čím sa zvýši efektivita a výkon.\n\nKeď túto možnosť zapnete, toto zariadenie vytvorí sieť Thread alebo sa k nej pripojí. Prihlasovacie údaje sa súkromne nahrajú do cloudu, aby ste mohli svoje budúce zariadenia inteligentnej domácnosti ľahšie nastaviť.\n\nKeď túto možnosť vypnete, toto zariadenie už nebude môcť komunikovať s inými zariadeniami v sieti Thread. Niektoré zariadenia a služby inteligentnej domácnosti nemusia fungovať podľa očakávaní.\n\nViac sa dozviete na g.co/tv/thread."</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Zdieľanie prihlasovacích údajov siete Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Zdieľajte prihlasovacie údaje siete Thread s novými zariadeniami, aby sa mohli pripojiť k vašej sieti Thread v zariadení <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Získať nový kód"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kód sa obnoví o &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min. <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Prihlasovacie údaje siete Thread sa nedajú zdieľať"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Naskenujte nový QR kód alebo zadajte nový kód zdieľania v aplikácii zariadenia"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Prihlasovacie údaje siete Thread boli zdieľané"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Kód vypršal skôr, ako bolo do siete Thread pridané nejaké zariadenie"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Chcete sieť Thread vypnúť?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Ak túto možnosť vypnete, niektoré zariadenia a služby inteligentnej domácnosti nemusia fungovať podľa očakávaní. Chcete pokračovať?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Zmeňte režim spotreby energie a aktivujte sieť Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos s Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Ak chcete zapnúť priestorový zvuk, prejdite do sekcie Nastavenia &gt; Diaľkové ovládanie a príslušenstvo &gt; Nastavenie tlačidiel diaľkového ovládania &gt; Ovládanie hlasitosti a vyberte inú možnosť ako Toto zariadenie."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Poznámka: Možnosť Automaticky nemusí fungovať, ak zariadenie správne neuvádza podporované formáty."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automaticky"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Povoľte všetky podporované formáty"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Odpojené"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Nemáte povolenie na zmenu nastavení Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Používa sa pre zvuk televízora"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Nastaviť vlastné tlačidlo"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Priraďte tlačidlu funkciu alebo zmeňte jej priradenie"</string>
     <string name="send_feedback" msgid="936698637869795473">"Spätná väzba"</string>
     <string name="launch_help" msgid="2607478763131952469">"Centrum pomoci"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -391,7 +402,7 @@
     <string name="ads_description" msgid="8081069475265061074">"Spravujte nastavenia reklám (napr. resetovanie reklamného identifikátora)."</string>
     <string name="ads_content_description" msgid="1006489792324920289">"Reklamy, spravujte nastavenia reklám, napríklad resetovanie reklamného identifikátora."</string>
     <string name="show_dev_on" msgid="612741433124106067">"Stal sa z vás vývojár."</string>
-    <string name="show_dev_already" msgid="1522591284776449818">"Nie je to potrebné, už ste vývojár."</string>
+    <string name="show_dev_already" msgid="1522591284776449818">"ViewerGender=OTHER Stačí, už ste vývojár. ViewerGender=FEMALE Stačí, už ste vývojárka. ViewerGender=MALE Stačí, už ste vývojár."</string>
     <string name="device_info_default" msgid="2374506935205518448">"Neznámy"</string>
     <string name="selinux_status" msgid="1146662734953021410">"Stav zabezpečenia SELinux"</string>
     <string name="selinux_status_disabled" msgid="4027105362332795142">"Zakázané"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Zabudnúť"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Chcete zabudnúť <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Táto akcia vymaže informácie používané na pripojenie k tejto sieti vrátane uloženého hesla."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Pripojte sa k sieti Wi-Fi naskenovaním QR kódu z mobilného telefónu a postupujte podľa pokynov.\n \n V "<b>"telefóne s Androidom"</b>" prejdite do sekcie Nastavenia -&gt; Sieť a internet -&gt; Wi-Fi -&gt; Vybrať Wi-Fi -&gt; Rozšírené -&gt; Pridať zariadenie a potom naskenujte QR kód."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Pripojte sa k sieti Wi‑Fi naskenovaním QR kódu z mobilného telefónu a postupujte podľa pokynov.\n \n V "<b>"telefóne s Androidom"</b>" prejdite do sekcie Nastavenia -&gt; Sieť a internet -&gt; Internet -&gt; Vybrať Wi‑Fi -&gt; Pridať zariadenie a potom naskenujte QR kód."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Ak to chcete zrušiť, stlačte tlačidlo Späť"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR kód na pripojenie k sieti Wi‑Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Zdieľať prihlasovacie údaje siete Thread so zariadením"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Ak chcete pridať zariadenie do svojej siete Thread v zariadení <xliff:g id="DEVICE">%1$s</xliff:g>, naskenujte tento QR kód pomocou aplikácie zariadenia alebo zadajte kód zdieľania.\n \nPoznámka: Použitie týchto kódov umožní aplikácii zariadenia spravovať túto sieť Thread a pridávať do nej zariadenia. Kódy nezdieľajte s aplikáciami, ktorým nedôverujete.\n \nĎalšie informácie na g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Pokračovať"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Zmeniť sieť"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfigurovať"</string>
     <string name="captions_language" msgid="5905918439449912646">"Jazyk"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Predvolené"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Ľahká čitateľnosť"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Jednoduchšie titulky pre lepšie porozumenie"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Veľkosť textu"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Štýl titulkov"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Vlastné možnosti"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Prevod textu na reč"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfigurácia modulu"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Vyslovovať heslá"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplikácie deaktivované systémom"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Nasledujúce aplikácie boli deaktivované, pretože nadmerne zaťažovali internú pamäť systému:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Momentálne nie sú deaktivované žiadne aplikácie"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Momentálne deaktivované. Ak chcete túto aplikáciu znova používať, zapnite ju."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Povoliť systému deaktivovať aplikácie"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automaticky deaktivujte aplikácie, aby sa chránila vnútorná pamäť TV pred nadmerným opotrebovaním."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Preferovaný nástroj"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Rýchlosť reči"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Prehrať ukážku"</string>
@@ -831,15 +853,15 @@
     <string name="system_desc_verify_apps_over_usb" msgid="7737988681480237094">"Kontrolovať škodlivosť aplikácií nainštalovaných pomocou nástroja ADB/ADT"</string>
     <string name="system_wifi_verbose_logging" msgid="3097788974146704831">"Prihlasovanie Wi‑Fi Verbose"</string>
     <string name="system_desc_wifi_verbose_logging" msgid="3537578245428327314">"Povoliť prihlasovanie Wi‑Fi Verbose"</string>
-    <string name="system_show_touches" msgid="8244331695139748286">"Zobraziť dotyky"</string>
+    <string name="system_show_touches" msgid="8244331695139748286">"Zobrazovať klepnutia"</string>
     <string name="system_pointer_location" msgid="8724050865245555084">"Umiestnenie ukazovateľa"</string>
     <string name="system_show_layout_bounds" msgid="8803080672553699649">"Zobraziť hranice rozloženia"</string>
     <string name="system_show_gpu_view_updates" msgid="1625918928089365222">"Zobraziť aktualizácie zobrazenia GPU"</string>
     <string name="system_show_hardware_layer" msgid="5833664339844452290">"Zobraziť hardvérovú vrstvu"</string>
-    <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"Zobraziť prekreslenie GPU"</string>
+    <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"Zobrazovať prekresľovanie grafickým procesorom"</string>
     <string name="system_show_surface_updates" msgid="7680759813613585278">"Zobraziť aktualizácie obsahu"</string>
     <string name="system_window_animation_scale" msgid="685477540250939659">"Mierka animácie okna"</string>
-    <string name="system_transition_animation_scale" msgid="7266380208347453619">"Mierka animácie premeny"</string>
+    <string name="system_transition_animation_scale" msgid="7266380208347453619">"Mierka animácie prechodu"</string>
     <string name="system_animator_duration_scale" msgid="3829445237130423625">"Mierka dĺžky animácie"</string>
     <string name="system_strict_mode_enabled" msgid="7392183793064579588">"Prísny režim bol povolený"</string>
     <string name="system_profile_gpu_rendering" msgid="1113416260742329348">"Profilovať vykresľovanie GPU"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Hlásenie chyby sa zaznamenáva"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Dostupné virtuálne klávesnice"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Spravovať klávesnice"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fyzická klávesnica"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Vyberte rozloženie klávesnice"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Predvolené"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Povolené"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nepovolené"</string>
     <string name="usage_access" msgid="3555037254084707746">"Údaje o využití aplikácií"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Povoliť ANGLE ako predvolený ovládač OpenGL ES"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimentálne, vyžaduje sa reštart."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Zmena systémového ovládača OpenGL ES vyžaduje reštart"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

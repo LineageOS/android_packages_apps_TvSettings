@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Leit alltaf í boði, leyfa staðsetningarþjónustu Google og öðrum forritum að leita að Wi-Fi neti, jafnvel þegar slökkt er á Wi-Fi"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread-netkerfi"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread-netkerfið tengir snjallheimilistæki sem eru með kveikt á Thread staðbundið, sem eykur bæði skilvirkni og afköst.\n\nÞegar kveikt er á þessu mun tækið búa til eða tengjast Thread-netinu þínu. Skilríkjum verður hlaðið upp í skýið þannig að aðeins þú hafir aðgang að þeim til að auðvelda þér uppsetningu snjallheimilistækja í framtíðinni.\n\nÞegar slökkt er á þessu tæki mun það ekki lengur geta átt í samskiptum við önnur tæki á Thread-netkerfinu. Hugsanlegt er að viss snjallheimilistæki og -þjónustur virki ekki eins og reiknað er með.\n\nNánar á at g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Deila innskráningarupplýsingum Thread-nets"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Deildu innskráningarupplýsingum Thread-nets með nýjum tækjum svo að þau geti tengst Thread-neti <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Fá nýjan kóða"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kóðinn endurnýjast eftir &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> mín. og <xliff:g id="SECONDS">%2$02d</xliff:g> sek.&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Ekki er hægt að deila innskráningarupplýsingum Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Skannaðu nýja QR-kóðann eða sláðu nýja deilingarkóðann inn í tækisforritið"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Innskráningarupplýsingum Thread-nets deilt"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Kóðinn rann út áður en náðist að bæta tæki við Thread-net"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Slökkva á Thread-netkerfi?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Ef þú slekkur munu viss snjallheimilistæki og -þjónustur hugsanlega ekki virka eins og reiknað er með. Viltu halda áfram?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Breyttu orkustillingu til að kveikja á Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos með Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Farðu í „Stillingar &gt; Fjarstýringar &amp; Aukahlutir &gt; Setja upp hnappa á fjarstýringu &gt; Hljóðstyrksstýring“ og veldu annan valkost en þetta tæki til að kveikja á víðóma hljóði."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Ath.: „Sjálfvirkt“ virkar mögulega ekki ef tækið veitir ekki réttar upplýsingar um studd snið."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Sjálfvirkt"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Kveikja á öllum studdum sniðum"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Aftengt"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Þú hefur ekki heimild til að breyta Bluetooth-stillingum."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Nota fyrir hljóðrás úr sjónvarpi"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Settu upp sérsníðanlegan hnapp"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Úthlutaðu eða endurúthlutaðu hnappinum eiginleika"</string>
     <string name="send_feedback" msgid="936698637869795473">"Senda ábendingu"</string>
     <string name="launch_help" msgid="2607478763131952469">"Hjálparmiðstöð"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Gleyma"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Gleyma <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Þetta hreinsar upplýsingar sem notaðar eru til að tengjast þessu neti, þar á meðal vistað aðgangsorð"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Tengstu Wi-Fi með því að skanna QR-kóðann í snjallsímanum og fylgja leiðbeiningunum.\n \n Í "<b>"Android síma"</b>" skaltu opna „Stillingar -&gt; Netkerfi og internet -&gt; Wi-Fi -&gt; Velja Wi-Fi -&gt; Ítarlegt -&gt; Bæta við tæki“ og skanna svo QR-kóðann."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Tengstu Wi-Fi með því að skanna QR-kóðann í snjallsímanum og fylgja leiðbeiningunum.\n \n Í "<b>"Android-síma"</b>" skaltu fara í „Stillingar -&gt; Netkerfi og internet -&gt; Internet -&gt; Velja Wi-Fi -&gt; Bæta við tæki“ og skanna svo QR-kóðann."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Ýttu á bakkhnappinn til að hætta við"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kóði til að tengjast Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Deila innskráningarupplýsingum Thread-nets með tæki"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Til að bæta tæki við Thread-net <xliff:g id="DEVICE">%1$s</xliff:g> skaltu nota tækisforritið til að skanna þennan QR-kóða eða slá inn deilingarkóðann.\n \nAthugaðu: Þegar þessir kóðar eru notaðir hefur tækisforritið heimild til að stjórna og bæta tækjum við þetta Thread-net. Ekki veita forritum sem þú treystir ekki aðgang að kóðum.\n \nNánar á g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"Í lagi"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Áfram"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Skipta um netkerfi"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Stilla"</string>
     <string name="captions_language" msgid="5905918439449912646">"Tungumál"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Sjálfgefið"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Auðvelt aflestrar"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Einfaldari skjátextar til að auðvelda aflestur"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Leturstærð"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Stíll skjátexta"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Sérsniðnir valkostir"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Talgervill"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Vélastillingar"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Segja aðgangsorð upphátt"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Kerfið slökkti á forritum"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Slökkt var á eftirfarandi forritum vegna þess að þau settu of mikið álag á innra minni kerfisins:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ekki slökkt á neinum forritum eins og er"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Óvirkt eins og er. Kveiktu á þessu til að nota forritið aftur."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Leyfa kerfinu að slökkva á forritum"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Slökkva sjálfkrafa á forritum til að vernda innra minni sjónvarpsins gegn of miklu sliti."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Valin vél"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Talhraði"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Spila dæmi"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Villutilkynning útbúin"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Tiltæk sýndarlyklaborð"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Stjórna lyklaborðum"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Vélbúnaðarlyklaborð"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Veldu lyklaskipan"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Sjálfgefið"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Leyft"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ekki leyft"</string>
     <string name="usage_access" msgid="3555037254084707746">"Gögn um forritsnotkun"</string>
@@ -1152,7 +1177,7 @@
     <string name="add_device_admin_msg" msgid="5390773166682603421">"Virkja forrit tækjastjóra?"</string>
     <string name="add_device_admin" msgid="5078281377915844544">"Virkja þetta forrit tækjastjóra"</string>
     <string name="device_admin_warning" msgid="7399916080685200660">"Ef þetta forrit kerfisstjóra er gert virkt verður forritinu <xliff:g id="APP_NAME">%1$s</xliff:g> leyft að framkvæma eftirfarandi aðgerðir:"</string>
-    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"<xliff:g id="APP_NAME">%1$s</xliff:g> mun stýra og hafa eftirlit með þessu tæki."</string>
+    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"„<xliff:g id="APP_NAME">%1$s</xliff:g>“ mun stýra og hafa eftirlit með þessu tæki."</string>
     <string name="device_admin_status" msgid="5467001937240455367">"Forrit kerfisstjóra er virkt og leyfir forritinu <xliff:g id="APP_NAME">%1$s</xliff:g> að framkvæma eftirfarandi aðgerðir:"</string>
     <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Með því að halda áfram mun kerfisstjóri hafa umsjón með notandareikningnum þínum og gæti einnig verið fær um að vista tengd gögn, til viðbótar við persónulegu gögnin þín.\n\nKerfisstjórinn getur fylgst með og stjórnað stillingum, aðgengi, forritum og gögnum sem tengjast þessum notanda, þar á meðal netnotkun og staðsetningarupplýsingum tækisins."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"Deila villutilkynningu?"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Virkja ANGLE sem sjálfgefinn OpenGL ES-rekil"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Á tilraunastigi, krefst endurræsingar."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Endurræsingar er krafist til að skipta um OpenGL ES-rekil kerfis"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

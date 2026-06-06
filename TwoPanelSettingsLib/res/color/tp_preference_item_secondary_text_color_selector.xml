@@ -20,6 +20,8 @@
           android:state_pressed="true"/> <!-- pressed -->
     <item android:color="@color/tp_preference_item_secondary_text_focused_color"
           android:state_focused="true"/> <!-- focused -->
+    <item android:color="@color/tp_preference_item_secondary_text_focused_color"
+          android:state_hovered="true" android:state_enabled="true"/> <!-- hovered -->
     <item android:color="@color/tp_preference_item_secondary_text_disabled_color"
           android:state_enabled="false"/> <!-- disabled -->
     <item android:color="@color/tp_preference_item_secondary_text_default_color"/>  <!--default -->

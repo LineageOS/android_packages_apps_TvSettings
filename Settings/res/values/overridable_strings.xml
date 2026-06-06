@@ -42,12 +42,22 @@
     <string name="accessibility_fragment_slice_uri" translatable="false" />
     <!-- Slice URI for accessibility prefs. -->
     <string name="accessibility_fragment_slice_uri_two_panel" translatable="false">*</string>
+    <!-- Slice URI for caption prefs. -->
+    <string name="caption_fragment_slice_uri" translatable="false" />
+    <!-- Slice URI for caption prefs. -->
+    <string name="caption_fragment_slice_uri_two_panel" translatable="false">*</string>
     <!-- Slice URI for power and energy prefs. -->
     <string name="power_energy_fragment_slice_uri" translatable="false" />
     <!-- Slice URI for about prefs. -->
     <string name="about_fragment_slice_uri" translatable="false" />
+    <!-- Slice URI for Device Reset slice preference. -->
+    <string name="device_reset_slice_uri" translatable="false" />
     <!-- Slice URI for date/time fragment. -->
     <string name="date_time_fragment_slice_uri" translatable="false" />
+    <!-- Slice URI for Date & Time slice preference. -->
+    <string name="date_time_slice_uri" translatable="false" />
+    <!-- Slice URI for System Sounds (sound effects) slice preference. -->
+    <string name="device_sound_effects_slice_uri" translatable="false" />
     <!-- Slice URI for keyboard fragment. -->
     <string name="keyboard_fragment_slice_uri" translatable="false" />
     <!-- Slice URI for security fragment. -->
@@ -161,6 +171,8 @@
     <string name="hw_revison_slice_uri" translatable="false"/>
     <!-- Slice uri for vendor device info -->
     <string name="vendor_more_device_info_slice_uri" translatable="false"/>
+    <!-- Slice uri for menu system update -->
+    <string name="menu_system_update_slice_uri" translatable="false"/>
     <!-- Slice uri for vendor privacy -->
     <string name="vendor_privacy_slice_uri" translatable="false"/>
     <!-- Slice uri for network advanced settings -->
@@ -171,6 +183,16 @@
     <string name="screen_reader_slice_uri" translatable="false"/>
     <!-- Slice uri for vendor help -->
     <string name="vendor_help_slice_uri" translatable="false"/>
+    <!-- Slice uri for ACR privacy -->
+    <string name="acr_privacy_slice_uri" translatable="false"/>
+    <!-- Slice uri for "Vendor Resoluition" settings -->
+    <string name="vendor_resolution_slice_uri" translatable="false"/>
+    <!-- Slice uri for "Vendor Display" settings -->
+    <string name="vendor_display_settings_slice_uri" translatable="false"/>
+    <!-- Slice uri for "Vendor Ext Display Options" settings -->
+    <string name="vendor_ext_display_setting_slice_uri" translatable="false"/>
+    <!-- Slice uri for "Vendor Advanced Options" settings -->
+    <string name="vendor_advanced_options_slice_uri" translatable="false"/>
 
     <!-- Serialized intent of the preference to add more apps. -->
     <string name="add_apps_intent" translatable="false" />
@@ -179,6 +201,8 @@
     <string name="accessory_menu_state_broadcast_package" translatable="false"/>
     <!-- Extra description text for bluetooth device pairing instructions. It is a placeholder to be overrode. -->
     <string name="accessories_add_bluetooth_inst_extra" translatable="false"/>
+     <!-- Extra description text for single button bluetooth device pairing instructions. It is a placeholder to be overrode. -->
+    <string name="accessories_add_bluetooth_inst_extra_single" translatable="false"/>
     <!-- The extra description is presented with button icons. These two strings can be overrode to be used for describing the pairing buttons for accessibility feature such as Talkback. -->
     <string name="accessories_pairing_button1" translatable="false"/>
     <string name="accessories_pairing_button2" translatable="false"/>

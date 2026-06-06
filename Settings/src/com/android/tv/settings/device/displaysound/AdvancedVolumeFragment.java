@@ -22,27 +22,26 @@ import static com.android.tv.settings.util.InstrumentationUtils.logToggleInterac
 
 import android.app.tvsettings.TvSettingsEnums;
 import android.content.Context;
+import android.media.AudioDeviceAttributes;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
-
 import androidx.annotation.Keep;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SwitchPreference;
-
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.tv.settings.PreferenceControllerFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.overlay.FlavorUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +70,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment {
             AudioFormat.ENCODING_DTS, AudioFormat.ENCODING_DTS_HD, AudioFormat.ENCODING_DTS_UHD_P1,
             AudioFormat.ENCODING_DRA
     };
+
+    static boolean sVariableVolumeControl;
 
     private static final String TAG = "AdvancedVolumeFragment";
 
@@ -112,20 +113,42 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.advanced_sound, null /* key */);
 
-        String surroundSoundSettingKey = getSurroundPassthroughSetting(getContext());
-        selectRadioPreference(findPreference(surroundSoundSettingKey));
+        AudioDeviceAttributes audioDeviceHdmiOut =
+            new AudioDeviceAttributes(
+                AudioDeviceAttributes.ROLE_OUTPUT, AudioDeviceInfo.TYPE_HDMI, "");
 
-        // Do not show sidebar info texts in case of 1 panel settings.
-        if (FlavorUtils.getFlavor(getContext()) != FLAVOR_CLASSIC) {
-            createInfoFragments();
+        sVariableVolumeControl =
+            mAudioManager.getDeviceVolumeBehavior(audioDeviceHdmiOut)
+                == AudioManager.DEVICE_VOLUME_BEHAVIOR_VARIABLE;
+
+        String surroundSoundSettingKey = getSurroundPassthroughSetting(getContext());
+        // NONE is shown as AUTO with all formats disabled.
+        if (surroundSoundSettingKey.equals(KEY_SURROUND_SOUND_NONE)) {
+            selectRadioPreference(findPreference(KEY_SURROUND_SOUND_AUTO));
+        } else {
+            selectRadioPreference(findPreference(surroundSoundSettingKey));
         }
 
-        createFormatInfoPreferences();
-        createFormatPreferences();
-        if (surroundSoundSettingKey == KEY_SURROUND_SOUND_MANUAL) {
-            showFormatPreferences();
-        } else {
-            hideFormatPreferences();
+        if (!sVariableVolumeControl) {
+            // Do not show sidebar info texts in case of 1 panel settings.
+            if (FlavorUtils.getFlavor(getContext()) != FLAVOR_CLASSIC) {
+                createInfoFragments();
+            }
+            createFormatInfoPreferences();
+            createFormatPreferences();
+            if (surroundSoundSettingKey.equals(KEY_SURROUND_SOUND_MANUAL)) {
+                showFormatPreferences();
+            } else {
+                hideFormatPreferences();
+            }
+        }
+        else {
+            // disable surround sound options
+            getPreferenceGroup().setEnabled(false);
+            ((RadioPreference) findPreference(KEY_SURROUND_SOUND_AUTO)).setChecked(false);
+            ((RadioPreference) findPreference(KEY_SURROUND_SOUND_MANUAL)).setChecked(false);
+            getPreferenceScreen().setSummary(
+                R.string.surround_sound_variable_volume_control_summary);
         }
     }
 
@@ -155,14 +178,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment {
                             TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_SELECT_FORMATS_AUTO);
                     mAudioManager.setEncodedSurroundMode(
                             Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
-                    hideFormatPreferences();
-                    break;
-                }
-                case KEY_SURROUND_SOUND_NONE: {
-                    logEntrySelected(
-                            TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_SELECT_FORMATS_NONE);
-                    mAudioManager.setEncodedSurroundMode(
-                            Settings.Global.ENCODED_SURROUND_OUTPUT_NEVER);
                     hideFormatPreferences();
                     break;
                 }
@@ -298,7 +313,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment {
                     continue;
                 }
                 pref = createPreference(titleId, KEY_SURROUND_SOUND_FORMAT_INFO_PREFIX + formatId);
-                if (mReportedFormats.contains(formatId)) {
+                if (!(getSurroundPassthroughSetting(getContext()).equals(KEY_SURROUND_SOUND_NONE))
+                        && mReportedFormats.contains(formatId)) {
                     mEnabledFormatsPreferenceCategory.addPreference(pref);
                 } else {
                     mDisabledFormatsPreferenceCategory.addPreference(pref);
@@ -309,19 +325,37 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment {
     }
 
     private void showFormatPreferences() {
-        getPreferenceScreen().addPreference(mSupportedFormatsPreferenceCategory);
-        getPreferenceScreen().addPreference(mUnsupportedFormatsPreferenceCategory);
+    if (getPreferenceScreen() == null) {
+            return;
+        }
+        if (mSupportedFormatsPreferenceCategory != null) {
+            getPreferenceScreen().addPreference(mSupportedFormatsPreferenceCategory);
+        }
+        if (mUnsupportedFormatsPreferenceCategory != null) {
+            getPreferenceScreen().addPreference(mUnsupportedFormatsPreferenceCategory);
+        }
         updateFormatPreferencesStates();
-        // hide the formats info section.
-        getPreferenceScreen().removePreference(mFormatsInfoPreferenceCategory);
+    // hide the formats info section.
+    if (mFormatsInfoPreferenceCategory != null) {
+            getPreferenceScreen().removePreference(mFormatsInfoPreferenceCategory);
+        }
     }
 
     private void hideFormatPreferences() {
-        getPreferenceScreen().removePreference(mSupportedFormatsPreferenceCategory);
-        getPreferenceScreen().removePreference(mUnsupportedFormatsPreferenceCategory);
+    if (getPreferenceScreen() == null) {
+            return;
+        }
+        if (mSupportedFormatsPreferenceCategory != null) {
+            getPreferenceScreen().removePreference(mSupportedFormatsPreferenceCategory);
+        }
+        if (mUnsupportedFormatsPreferenceCategory != null) {
+            getPreferenceScreen().removePreference(mUnsupportedFormatsPreferenceCategory);
+        }
         updateFormatPreferencesStates();
-        // show the formats info section.
-        getPreferenceScreen().addPreference(mFormatsInfoPreferenceCategory);
+    // show the formats info section.
+    if (mFormatsInfoPreferenceCategory != null) {
+            getPreferenceScreen().addPreference(mFormatsInfoPreferenceCategory);
+        }
     }
 
     private void showFormatInfoPreferences() {

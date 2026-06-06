@@ -118,6 +118,10 @@ public abstract class SettingsPreferenceFragment extends SettingsPreferenceFragm
                 vh.itemView.setStateListAnimator(AnimatorInflater.loadStateListAnimator(
                         getContext(), R.animator.preference));
                 vh.itemView.setOnTouchListener((v, e) -> {
+                    // Only convert to key events when not in touch mode.
+                    if (vh.itemView.isInTouchMode()) {
+                        return false;
+                    }
                     if (e.getActionMasked() == MotionEvent.ACTION_DOWN
                             && isPrimaryKey(e.getButtonState())) {
                         vh.itemView.requestFocus();
@@ -133,7 +137,6 @@ public abstract class SettingsPreferenceFragment extends SettingsPreferenceFragm
                     return false;
                 });
                 vh.itemView.setFocusable(true);
-                vh.itemView.setFocusableInTouchMode(true);
                 return vh;
             }
         };

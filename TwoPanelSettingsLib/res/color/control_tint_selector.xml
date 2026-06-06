@@ -29,5 +29,14 @@
         android:state_enabled="true"/>
     <item android:color="@color/tp_preference_control_disabled_focused_color"
         android:state_focused="true"/>
+    <item android:color="@color/tp_preference_control_on_focused_color"
+        android:state_enabled="true"
+        android:state_hovered="true"
+        android:state_checked="true"/>
+    <item android:color="@color/tp_preference_control_off_focused_color"
+        android:state_enabled="true"
+        android:state_hovered="true"/>
+    <item android:color="@color/tp_preference_control_disabled_focused_color"
+        android:state_enabled="true"/>
     <item android:color="@color/tp_preference_control_disabled_default_color" />
 </selector>

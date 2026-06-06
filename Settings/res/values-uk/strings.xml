@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Сканування завжди доступне. Cлужба локації Google та інші додатки можуть сканувати мережі, навіть якщо Wi-Fi вимкнено."</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Мережа Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Мережа Thread локально з’єднує пристрої розумного дому, що підтримують протокол Thread. Це підвищує їх ефективність і продуктивність.\n\nЯкщо опцію ввімкнено, цей пристрій створить мережу Thread або приєднається до наявної. Облікові дані буде завантажено до приватної хмари, щоб у майбутньому ви могли простіше налаштовувати свої пристрої розумного дому.\n\nЯкщо опцію вимкнено, цей пристрій більше не зможе зв’язуватися з іншими у вашій мережі Thread. Деякі пристрої розумного дому й сервіси можуть не працювати належним чином.\n\nДізнайтеся більше на сторінці g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Надавати облікові дані мережі Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Надайте облікові дані мережі Thread новим пристроям, щоб вони могли приєднатися до неї на пристрої <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Отримати новий код"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Код оновиться через &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> хв <xliff:g id="SECONDS">%2$02d</xliff:g>s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Не вдалося надати облікові дані Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Відскануйте новий QR-код або введіть новий код доступу в додатку"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Облікові дані Thread надано"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Строк дії коду минув раніше, ніж до мережі Thread було додано пристрій"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Вимкнути мережу Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Якщо опцію вимкнено, деякі пристрої розумного дому й сервіси можуть не працювати належним чином. Продовжити?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Змініть режим енергоспоживання, щоб увімкнути мережу Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos із Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Щоб увімкнути об’ємний звук, виберіть \"Налаштування\" &gt; \"Пульти дистанційного керування й аксесуари\" &gt; \"Налаштувати кнопки на пульті\" &gt; \"Керування гучністю\", а потім виберіть інший пристрій."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Примітка: опція \"Автоматично\" може не працювати, якщо пристрій неправильно повідомляє про підтримувані формати."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Автоматично"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Увімкнути всі підтримувані формати"</string>
@@ -241,7 +250,7 @@
     <string name="device_storage_clear_cache_title" msgid="14370154552302965">"Видалити кешовані дані?"</string>
     <string name="device_storage_clear_cache_message" msgid="4352802738505831032">"Кешовані дані всіх додатків буде видалено."</string>
     <string name="accessories_add" msgid="413764175035531452">"Додати пристрої"</string>
-    <string name="accessory_state_pairing" msgid="15908899628218319">"Створення пари…"</string>
+    <string name="accessory_state_pairing" msgid="15908899628218319">"Зв’язування…"</string>
     <string name="accessory_state_connecting" msgid="6560241025917621212">"З’єднання…"</string>
     <string name="accessory_state_error" msgid="8353621828816824428">"Не вдалося створити пару"</string>
     <string name="accessory_state_canceled" msgid="4794837663402063770">"Скасовано"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Відключено"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Ви не маєте дозволу змінювати налаштування Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Використовувати для звуку на телевізорі"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Запрограмувати налаштовувану кнопку"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Призначте або перепризначте функцію для кнопки"</string>
     <string name="send_feedback" msgid="936698637869795473">"Надіслати відгук"</string>
     <string name="launch_help" msgid="2607478763131952469">"Довідковий центр"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Забути"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Забути мережу \"<xliff:g id="SSID">%1$s</xliff:g>\"?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Буде видалено відомості, потрібні для під’єднання до цієї мережі, зокрема збережений пароль"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Щоб підключитися до мережі Wi-Fi, відскануйте QR-код мобільним телефоном і виконайте вказівки.\n \n На "<b>"телефоні Android"</b>" виберіть \"Налаштування\" -&gt; \"Мережа й Інтернет\" -&gt; \"Wi-Fi\" -&gt; виберіть мережу Wi-Fi -&gt; \"Додатково\" -&gt; \"Додати пристрій\", а потім відскануйте QR-код."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Щоб підключитися до мережі Wi-Fi, відскануйте QR-код мобільним телефоном і виконайте вказівки.\n \n На "<b>"телефоні Android"</b>" виберіть \"Налаштування\" -&gt; \"Мережа й Інтернет\" -&gt; \"Інтернет\" -&gt; виберіть мережу Wi-Fi -&gt; \"Додати пристрій\", а потім відскануйте QR-код."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Щоб скасувати, натисніть кнопку \"Назад\""</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-код для з’єднання з Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Надайте пристрою облікові дані мережі Thread"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Щоб додати пристрій у мережу Thread на пристрої <xliff:g id="DEVICE">%1$s</xliff:g>, відскануйте цей QR-код у додатку або введіть код доступу.\n \nПримітка. За допомогою цих кодів додаток пристрою може адмініструвати мережу Thread, керувати нею і додавати в неї пристрої. Не повідомляйте коди додаткам, яким не довіряєте.\n \nДокладніше: g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Продовжити"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Змінити мережу"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Налаштувати"</string>
     <string name="captions_language" msgid="5905918439449912646">"Мова"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"За умовчанням"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Спрощений текст"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Простіші субтитри для кращого розуміння"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Розмір тексту"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Стиль субтитрів"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Спеціальні параметри"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Синтез мовлення з тексту"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Конфігурація обробника"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Диктувати паролі"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Додатки, вимкнені системою"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Ці додатки вимкнено, оскільки вони надмірно навантажували внутрішню пам’ять системи:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Немає вимкнених додатків"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Зараз вимкнено. Щоб знову користуватися додатком, увімкніть його."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Дозволити системі вимикати додатки"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Автоматично вимикайте додатки, щоб захистити внутрішню пам’ять телевізора від надмірного зношення."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Система за умовчанням"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Швидкість мовлення"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Відтворити зразок"</string>
@@ -1044,7 +1066,7 @@
     <string name="factory_reset_description" msgid="6697396335158766785">"Налаштування за умовчанням буде відновлено, а всі дані, облікові записи, файли й завантажені додатки – видалено."</string>
     <string name="factory_reset_info_description" msgid="5098454670833183487">"Налаштування за умовчанням буде відновлено, а всі дані, облікові записи, файли й завантажені додатки видалено."</string>
     <string name="factory_reset_content_description" msgid="1677022688420116803">"Скидання налаштувань. Налаштування за умовчанням буде відновлено, а всі дані, облікові записи, файли й завантажені додатки – видалено."</string>
-    <string name="confirm_factory_reset_description" msgid="1337483463207721713">"Стерти всю особисту інформацію та завантажені додатки на цьому пристрої? Цю дію не можна скасувати."</string>
+    <string name="confirm_factory_reset_description" msgid="1337483463207721713">"Стерти всю особисту інформацію і завантажені додатки на цьому пристрої? Цю дію не можна скасувати."</string>
     <string name="confirm_factory_reset_device" msgid="4308646529880718465">"Стерти все"</string>
     <string name="select_device_name_title" msgid="3045019448327493634">"Виберіть назву пристрою <xliff:g id="DEVICEMODEL">%1$s</xliff:g>"</string>
     <string name="select_device_name_description" msgid="8528185095614986580">"Дайте назву пристрою, щоб швидше знаходити його, коли ви транслюєте контент або підключаєтеся з інших пристроїв."</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Створення звіту про помилку"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Доступні віртуальні клавіатури"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Керувати клавіатурами"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Фізична клавіатура"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Вибрати розкладку клавіатури"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"За умовчанням"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Дозволено"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Не дозволено"</string>
     <string name="usage_access" msgid="3555037254084707746">"Дані про використання додатка"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Увімкнути ANGLE як драйвер OpenGL ES за умовчанням"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Експериментальна функція, потрібен перезапуск."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Щоб змінити системний драйвер OpenGL ES, перезапустіть пристрій"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

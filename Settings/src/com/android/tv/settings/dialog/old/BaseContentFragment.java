@@ -232,7 +232,6 @@ public class BaseContentFragment {
                 }
                 if (mAccessManager.isEnabled()) {
                     textView.setFocusable(true);
-                    textView.setFocusableInTouchMode(true);
                 }
             }
         }

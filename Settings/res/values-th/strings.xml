@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"ใช้การสแกนได้เสมอ ให้บริการตำแหน่งของ Google และแอปอื่นๆ สแกนหาเครือข่ายได้ แม้ในขณะที่ Wi-Fi ปิดอยู่"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"เครือข่าย Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"เครือข่าย Thread จะเชื่อมต่ออุปกรณ์สมาร์ทโฮมที่เปิดใช้งาน Thread เข้าด้วยกันเป็นการภายในเพื่อเพิ่มประสิทธิภาพการทำงาน\n\nเมื่อเปิดไว้ อุปกรณ์นี้จะสร้างหรือเข้าร่วมเครือข่าย Thread ระบบจะอัปโหลดข้อมูลเข้าสู่ระบบแบบเป็นส่วนตัวไปยังระบบคลาวด์เพื่อให้ตั้งค่าอุปกรณ์สมาร์ทโฮมในอนาคตได้ง่ายขึ้น\n\nเมื่อปิดใช้ อุปกรณ์นี้จะสื่อสารกับอุปกรณ์อื่นๆ ในเครือข่าย Thread ไม่ได้อีกต่อไป อุปกรณ์สมาร์ทโฮมและบริการบางอย่างอาจไม่ทำงานตามที่คาดหวัง\n\nดูข้อมูลเพิ่มเติมที่ g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"แชร์ข้อมูลเข้าสู่ระบบของเครือข่าย Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"แชร์ข้อมูลเข้าสู่ระบบของเครือข่าย Thread กับอุปกรณ์ใหม่เพื่อให้เข้าร่วมเครือข่าย Thread ของ <xliff:g id="DEVICE">%1$s</xliff:g> ได้"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"ขอรหัสใหม่"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"คิวอาร์โค้ดจะรีเฟรชใน &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> นาที <xliff:g id="SECONDS">%2$02d</xliff:g> วินาที&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"แชร์ข้อมูลเข้าสู่ระบบของ Thread ไม่ได้"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"สแกนคิวอาร์โค้ดใหม่หรือป้อนรหัสการแชร์ใหม่ในแอปจัดการอุปกรณ์"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"แชร์ข้อมูลเข้าสู่ระบบ Thread แล้ว"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"คิวอาร์โค้ดหมดอายุก่อนที่จะเพิ่มอุปกรณ์ลงในเครือข่าย Thread"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"ปิดเครือข่าย Thread ใช่ไหม"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"หากปิดไว้ อุปกรณ์สมาร์ทโฮมและบริการบางอย่างอาจไม่ทำงานตามที่คาดหวัง ต้องการดำเนินการต่อไหม"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"เปลี่ยนโหมดพลังงานเพื่อเปิดใช้ Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos พร้อม Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"หากต้องการเปิดเสียงเซอร์ราวด์ ให้ไปที่การตั้งค่า &gt; รีโมตและอุปกรณ์เสริม &gt; ตั้งค่าปุ่มรีโมต &gt; การควบคุมระดับเสียง แล้วเลือกตัวเลือกอื่นที่ไม่ใช่อุปกรณ์นี้"</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"หมายเหตุ: ตัวเลือกอัตโนมัติอาจใช้ไม่ได้หากอุปกรณ์ที่คุณใช้รายงานรูปแบบที่รองรับไม่ถูกต้อง"</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"อัตโนมัติ"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"เปิดใช้รูปแบบที่รองรับทั้งหมด"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"เลิกเชื่อมต่อแล้ว"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"คุณไม่มีสิทธิ์ในการเปลี่ยนการตั้งค่าบลูทูธ"</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"ใช้สำหรับเสียงทีวี"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"ตั้งค่าปุ่มที่ปรับแต่งได้"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"กำหนดฟีเจอร์หรือเลือกฟีเจอร์ใหม่ให้กับปุ่ม"</string>
     <string name="send_feedback" msgid="936698637869795473">"ส่งความเห็น"</string>
     <string name="launch_help" msgid="2607478763131952469">"ศูนย์ช่วยเหลือ"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"เลิกจำ"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"เลิกจำ <xliff:g id="SSID">%1$s</xliff:g> ใช่ไหม"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"การดำเนินการนี้จะล้างข้อมูลที่ใช้เพื่อเชื่อมต่อกับเครือข่ายนี้ ซึ่งรวมถึงรหัสผ่านที่บันทึกไว้ด้วย"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" เข้าร่วม Wi-Fi โดยสแกนคิวอาร์โค้ดจากโทรศัพท์มือถือแล้วทำตามวิธีการ\n \n จาก"<b>"โทรศัพท์ Android"</b>" ให้ไปที่การตั้งค่า -&gt; เครือข่ายและอินเทอร์เน็ต -&gt; Wi-Fi -&gt; เลือก Wi-Fi -&gt; ขั้นสูง -&gt; เพิ่มอุปกรณ์แล้วสแกนคิวอาร์โค้ด"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" เข้าร่วม Wi-Fi โดยสแกนคิวอาร์โค้ดจากโทรศัพท์มือถือแล้วทำตามวิธีการ\n \n จาก"<b>"โทรศัพท์ Android"</b>" ให้ไปที่การตั้งค่า -&gt; เครือข่ายและอินเทอร์เน็ต -&gt; อินเทอร์เน็ต -&gt; เลือก Wi-Fi -&gt; เพิ่มอุปกรณ์แล้วสแกนคิวอาร์โค้ด"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"กดปุ่มย้อนกลับเพื่อยกเลิก"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"คิวอาร์โค้ดสำหรับการเชื่อมต่อ Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"แชร์ข้อมูลเข้าสู่ระบบ Thread กับอุปกรณ์"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"หากต้องการเพิ่มอุปกรณ์ไปยังเครือข่าย Thread ของ <xliff:g id="DEVICE">%1$s</xliff:g> ให้ใช้แอปจัดการอุปกรณ์เพื่อสแกนคิวอาร์โค้ดนี้หรือป้อนรหัสการแชร์\n \nหมายเหตุ: การใช้รหัสเหล่านี้จะอนุญาตให้แอปจัดการอุปกรณ์ดูแล จัดการ และเพิ่มอุปกรณ์ไปยังเครือข่าย Thread นี้ได้ อย่าแชร์รหัสกับแอปที่คุณไม่เชื่อถือ\n \nดูข้อมูลเพิ่มเติมที่ g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"ตกลง"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"ต่อไป"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"เปลี่ยนเครือข่าย"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"กำหนดค่า"</string>
     <string name="captions_language" msgid="5905918439449912646">"ภาษา"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"ค่าเริ่มต้น"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"อ่านง่าย"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"คำบรรยายแทนเสียงอ่านง่ายเพื่อให้เข้าใจได้มากขึ้น"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"ขนาดข้อความ"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"รูปแบบคำบรรยาย"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"ตัวเลือกที่กำหนดเอง"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"การอ่านออกเสียงข้อความ"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"การกำหนดค่าเครื่องมือ"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"พูดรหัสผ่าน"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"แอปที่ระบบปิดใช้"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"แอปต่อไปนี้ถูกปิดใช้เนื่องจากทำให้หน่วยความจำภายในของระบบทำงานหนักเกินไป"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"ไม่มีแอปที่ปิดใช้อยู่ในขณะนี้"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"ปิดใช้อยู่ในขณะนี้ เปิดเพื่อใช้แอปนี้อีกครั้ง"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"อนุญาตให้ระบบปิดใช้แอป"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"ปิดใช้แอปโดยอัตโนมัติเพื่อปกป้องหน่วยความจำภายในของทีวีจากการใช้งานมากเกินไป"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"เครื่องมือที่ต้องการ"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"ความเร็วในการพูด"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"เล่นตัวอย่าง"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"กำลังบันทึกรายงานข้อบกพร่อง"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"แป้นพิมพ์เสมือนที่พร้อมใช้งาน"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"จัดการแป้นพิมพ์"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"แป้นพิมพ์จริง"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"เลือกรูปแบบแป้นพิมพ์"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ค่าเริ่มต้น"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"ได้รับอนุญาต"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"ไม่อนุญาต"</string>
     <string name="usage_access" msgid="3555037254084707746">"ข้อมูลการใช้งานแอป"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"เปิดใช้ ANGLE เป็นไดรเวอร์ OpenGL ES เริ่มต้น"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"ทดลองใช้ ต้องรีบูต"</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"ต้องรีบูตเพื่อเปลี่ยนไดรเวอร์ OpenGL ES ของระบบ"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

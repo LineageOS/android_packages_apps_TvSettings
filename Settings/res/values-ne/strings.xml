@@ -28,8 +28,8 @@
     <string name="action_off_description" msgid="1368039592272701910">"बन्द गर्नुहोस्"</string>
     <string name="agree" msgid="8155497436593889753">"सहमत"</string>
     <string name="disagree" msgid="7402998517682194430">"असहमत"</string>
-    <string name="enabled" msgid="5127188665060746381">"सक्षम पारिएको छ"</string>
-    <string name="disabled" msgid="4589065923272201387">"असक्षम पारिएको छ"</string>
+    <string name="enabled" msgid="5127188665060746381">"अन गरिएको छ"</string>
+    <string name="disabled" msgid="4589065923272201387">"अफ गरिएको छ"</string>
     <string name="unavailable" msgid="1610732303812180196">"उपलब्ध छैन"</string>
     <string name="allow" msgid="6982558814345894019">"अनुमति दिनुहोस्"</string>
     <string name="deny" msgid="8291577308813053917">"अस्वीकार गर्नुहोस्"</string>
@@ -40,7 +40,7 @@
     <string name="hotwording_title" msgid="2606899304616599026">"\"Ok Google\" को पहिचान गर्ने सुविधा"</string>
     <string name="hotwording_summary" msgid="172570751256156407">"जुनसुकै बेला भ्वाइस एसिस्टेन्टसँग कुरा गर्नुहोस्"</string>
     <string name="screen_reader_service_title" msgid="2793165860447969975">"Talkback (स्क्रिन रिडर)"</string>
-    <string name="screen_reader_summary" msgid="515373097115748618">"TalkBack भनेको स्क्रिनमा भएका टेक्स्ट, मेनुका वस्तु र अन्य कुराहरू ठुलो स्वरमा पढेर कमजोर दृष्टि भएका वा दृष्टिविहीन प्रयोगकर्ताहरूलाई सहायता प्रदान गर्ने स्क्रिन रिडरसम्बन्धी सर्वसुलभता कायम गर्ने सुविधा हो। यसलाई सेटअप गरेर एक्सेसिबिलिटीको सर्टकटमार्फत पनि प्रयोग गर्न सकिन्छ।"</string>
+    <string name="screen_reader_summary" msgid="515373097115748618">"TalkBack भनेको स्क्रिनमा भएका टेक्स्ट, मेनुका वस्तु र अन्य कुराहरू ठुलो स्वरमा पढेर कमजोर दृष्टि भएका वा दृष्टिविहीन प्रयोगकर्ताहरूलाई सहायता प्रदान गर्ने स्क्रिन रिडरसम्बन्धी एक्सेसिबिलिटी सुविधा हो। यसलाई सेटअप गरेर एक्सेसिबिलिटीको सर्टकटमार्फत पनि प्रयोग गर्न सकिन्छ।"</string>
     <string name="header_category_device" msgid="3023893663454705969">"उपकरण"</string>
     <string name="header_category_preferences" msgid="3738388885555798797">"प्राथमिकताहरू"</string>
     <string name="header_category_accessories" msgid="6479803330480847199">"रिमोट र एसेसोरिज"</string>
@@ -55,7 +55,7 @@
     <string name="sound_category_title" msgid="7899816751041939518">"साउन्ड"</string>
     <string name="applications_category_title" msgid="7112019490898586223">"एपहरू"</string>
     <string name="device_pref_category_title" msgid="8292572846154873762">"डिभाइसका प्राथमिकताहरू"</string>
-    <string name="accessibility_category_title" msgid="1552664829936369592">"सर्वसुलभता"</string>
+    <string name="accessibility_category_title" msgid="1552664829936369592">"एक्सेसिबिलिटी"</string>
     <string name="remotes_and_accessories_category_title" msgid="4795119810430255047">"रिमोट तथा सहायक उपकरणहरू"</string>
     <string name="display_and_sound_category_title" msgid="9203309625380755860">"डिस्प्ले तथा ध्वनि"</string>
     <string name="help_and_feedback_category_title" msgid="7036505833991003031">"मद्दत र प्रतिक्रिया"</string>
@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"नेटवर्क खोज्ने सुविधा सधैँ उपलब्ध हुन्छ, Google को लोकेसन सर्भिस र अन्य एपहरूलाई Wi-Fi नेटवर्क खोज्न दिनुहोस्। ती सेवाले Wi-Fi अफ भएका बेलामा पनि नेटवर्क खोज्न सक्छन्"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"थ्रेड नेटवर्क"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"थ्रेड अन गरिएका स्मार्ट होम डिभाइसहरूको प्रभावकारिता र पर्फर्मेन्स बढाउने प्रयोजनका लागि थ्रेड नेटवर्कले ती डिभाइसहरू स्थानीय रूपमा कनेक्ट गर्छ।\n\nथ्रेड नेटवर्क अन गरिएका बेला यो डिभाइसले थ्रेड नेटवर्क बनाउने छ वा यो डिभाइस तपाईंको थ्रेड नेटवर्कमा सामेल हुने छ। तपाईं भविष्यमा आफ्ना स्मार्ट होम डिभाइसहरू सजिलै सेटअप गर्न सक्नुहोस् भन्नाका लागि क्रिडेन्सियलहरू क्लाउडमा गोप्य रूपमा अपलोड गरिने छन्।\n\nथ्रेड नेटवर्क अफ गरिएका बेला यो डिभाइसले तपाईंको थ्रेड नेटवर्कमा सामेल भएका अन्य डिभाइससँग कनेक्ट गर्न सक्ने छैन। निश्चित स्मार्ट होम डिभाइस र सेवाहरूले अपेक्षा गरेअनुसार काम नगर्न सक्छन्।\n\ng.co/tv/thread मा गई थप जान्नुहोस्"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"थ्रेड नेटवर्क क्रिडेन्सियलहरू सेयर गर्नुहोस्"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"नयाँ डिभाइसहरू तपाईंको <xliff:g id="DEVICE">%1$s</xliff:g> थ्रेड नेटवर्कमा सामेल हुन सकून् भन्नाका लागि ती डिभाइससँग थ्रेड नेटवर्कका क्रिडेन्सियलहरू सेयर गर्नुहोस्"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"नयाँ कोड प्राप्त गर्नुहोस्"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"कोड &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> मि. <xliff:g id="SECONDS">%2$02d</xliff:g> से.&lt;/b&gt; मा रिफ्रेस हुने छ"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"थ्रेडका क्रिडेन्सियल सेयर गर्न सकिएन"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"डिभाइस एपमा नयाँ QR कोड स्क्यान गर्नुहोस् वा नयाँ सेयरिङ कोड हाल्नुहोस्"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"थ्रेडका क्रिडेन्सियलहरू सेयर गरिएका छन्"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"थ्रेड नेटवर्कमा कुनै पनि डिभाइस हाल्नुअघि नै कोडको म्याद सकियो"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"थ्रेड नेटवर्क अफ गर्ने हो?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"थ्रेड नेटवर्क अफ गरिएका खण्डमा निश्चित स्मार्ट होम डिभाइस र सेवाहरूले अपेक्षा गरेअनुसार काम नगर्न सक्छन्। तपाईं अघि बढ्न चाहनुहुन्छ?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"थ्रेड अन गर्न ऊर्जा खपत गर्ने मोड परिवर्तन गर्नुहोस्"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"\'Dolby Digital Plus सहितको Dolby Atmos\' साउन्ड फर्म्याट"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"सराउन्ड साउन्ड अन गर्न \"सेटिङ &gt; रिमोट &amp; एक्सेसरिज &gt; रिमोटका बटनहरू सेटअप गर्नुहोस् &gt; भोल्युम कन्ट्रोल\" मा जानुहोस् अनि त्यसपछि यो डिभाइसबाहेकको कुनै एउटा विकल्प चयन गर्नुहोस्।"</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"नोट: तपाईंको यन्त्रले प्रयोग गर्न मिल्ने फर्म्याटबारे सही तरिकाले रिपोर्ट नगरेका खण्डमा स्वतः काम गर्ने विकल्पले काम नगर्न सक्छ।"</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"स्वचालित"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"प्रयोग गर्न मिल्ने सबै फर्म्याटहरू अन गर्नुहोस्"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"डिस्कनेक्ट भयो"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"तपाईं सँग ब्लुटुथ सेटिङहरू परिवर्तन गर्न अनुमति छैन।"</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"टिभीको अडियोका लागि प्रयोग गर्नुहोस्"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"कस्टमाइज गर्न मिल्ने बटन सेटअप गर्नुहोस्"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"यो बटनमा कुनै सुविधा असाइन गर्नुहोस् वा पहिले असाइन गरिएको सुविधा हटाएर अर्कै सुविधा असाइन गर्नुहोस्"</string>
     <string name="send_feedback" msgid="936698637869795473">"प्रतिक्रिया पठाउनुहोस्"</string>
     <string name="launch_help" msgid="2607478763131952469">"मद्दत केन्द्र"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -317,7 +328,7 @@
     <string name="disabled_by_administrator_summary" msgid="3420979957115426764">"उपलब्ध छैन"</string>
     <string name="manage_device_admin" msgid="2719119510627926381">"डिभाइसका एड्मिन"</string>
     <string name="number_of_device_admins_none" msgid="2734299122299837459">"कुनै सक्रिय एपहरू छैनन्"</string>
-    <string name="unlock_set_unlock_disabled_summary" msgid="108190334043671416">"प्रशासक, इन्क्रिप्सन नीति वा प्रामाणिक भण्डारणद्वारा असक्षम पारिएको छ"</string>
+    <string name="unlock_set_unlock_disabled_summary" msgid="108190334043671416">"प्रशासक, इन्क्रिप्सन नीति वा प्रामाणिक भण्डारणद्वारा अफ गरिएको छ"</string>
     <string name="enterprise_privacy_settings" msgid="8226765895133003202">"व्यवस्थित गरिएको यन्त्रको जानकारी"</string>
     <string name="enterprise_privacy_settings_summary_generic" msgid="5719549523275019419">"तपाईंको संगठनले व्यवस्थापन गरेका परिवर्तन र सेटिङहरू"</string>
     <string name="enterprise_privacy_settings_summary_with_name" msgid="2866704039759872293">"<xliff:g id="ORGANIZATION_NAME">%s</xliff:g> ले व्यवस्थापन गरेका परिवर्तन र सेटिङहरू  "</string>
@@ -435,8 +446,8 @@
     <item msgid="2713050260700175954">"राम्रो"</item>
     <item msgid="6005053494500517261">"उत्कृष्ट"</item>
   </string-array>
-    <string name="title_mac_address" msgid="7511588678922209883">"डिभाइसको म्याक एड्रेस"</string>
-    <string name="title_randomized_mac_address" msgid="3359532498635833471">"क्रमरहित म्याक एड्रेस"</string>
+    <string name="title_mac_address" msgid="7511588678922209883">"डिभाइसको MAC एड्रेस"</string>
+    <string name="title_randomized_mac_address" msgid="3359532498635833471">"अनियमित MAC एड्रेस"</string>
     <string name="title_signal_strength" msgid="5047116893338315998">"सिङ्केत क्षमता"</string>
     <string name="title_random_mac_settings" msgid="6685812569356353378">"गोपनीयता"</string>
   <string-array name="random_mac_settings_entries">
@@ -493,13 +504,16 @@
     <string name="wifi_action_try_again" msgid="8920677153891141148">"पुनः प्रयास गर्नुहोस्"</string>
     <string name="wifi_action_view_available_networks" msgid="609561604257828342">"उपलब्ध नेटवर्कहरू अवलोकन गर्नुहोस्"</string>
     <string name="wifi_connecting" msgid="4234341255109283018">"<xliff:g id="SSID">%1$s</xliff:g> सँग जडान गर्दै"</string>
-    <string name="wifi_saving" msgid="320653339670641708">"<xliff:g id="SSID">%1$s</xliff:g> को लागि कन्फिगरेसन सुरक्षित गर्दै"</string>
+    <string name="wifi_saving" msgid="320653339670641708">"<xliff:g id="SSID">%1$s</xliff:g> को लागि कन्फिगरेसन सेभ गरिँदै छ"</string>
     <string name="wifi_connect" msgid="2206086690065242121">"कनेक्ट गर्नुहोस्"</string>
     <string name="wifi_forget_network" msgid="1347484611969041359">"हटाउनुहोस्"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> हटाउने हो?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"यसले यो नेटवर्कमा सुरक्षित भएका पासवर्ड सहित जडान गर्न प्रयोग हुने जानकरीलाई क्लियर गर्दछ।"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" कुनै मोबाइल फोनमार्फत QR कोड स्क्यान गरेर उक्त फोन Wi-Fi मा कनेक्ट गर्नुहोस् अनि दिइएका निर्देशनहरूको पालना गर्नुहोस्।\n \n"<b>"Android फोन"</b>" प्रयोग गरी \'सेटिङ -&gt; नेटवर्क तथा इन्टरनेट -&gt; Wi-Fi -&gt; Wi-Fi नेटवर्क चयन गर्नुहोस् -&gt; उन्नत -&gt; डिभाइस थप्नुहोस्\' मा जानुहोस् अनि QR कोड स्क्यान गर्नुहोस्।"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" मोबाइल फोनबाट QR कोड स्क्यान गरी Wi-Fi मा कनेक्ट गर्नुहोस् र दिइएका निर्देशनहरूको पालना गर्नुहोस्।\n \n"<b>"Android फोन"</b>" प्रयोग गरी \"सेटिङ -&gt; नेटवर्क तथा इन्टरनेट -&gt; इन्टरनेट -&gt; Wi-Fi नेटवर्क चयन गर्नुहोस् -&gt; डिभाइस हाल्नुहोस्\" मा जानुहोस् अनि QR कोड स्क्यान गर्नुहोस्।"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"रद्द गर्न \'पछाडि\' बटन थिच्नुहोस्"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi मा कनेक्ट गर्नका निम्ति स्क्यान गर्न मिल्ने QR कोड"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"डिभाइससँग थ्रेड क्रिडेन्सियलहरू सेयर गर्नुहोस्"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"आफ्नो <xliff:g id="DEVICE">%1$s</xliff:g> थ्रेड नेटवर्कमा कुनै डिभाइस हाल्न डिभाइस एप प्रयोग गरी यो QR कोड स्क्यान गर्नुहोस् वा सेयरिङ कोड हाल्नुहोस्।\n \nध्यान दिनु पर्ने कुरा: यी कोडहरू प्रयोग गर्दा डिभाइस एपले यो थ्रेड नेटवर्कका डिभाइसहरू व्यवस्थापन गर्ने, नियन्त्रण गर्ने र यसमा डिभाइसहरू हाल्ने अनुमति प्राप्त गर्छ। आफूले भरोसा नगर्ने एपहरूसँग कोड सेयर नगर्नुहोस्।\n \ng.co/tv/thread मा गई यस सम्बन्धमा थप जान्नुहोस्"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"ठिक छ"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"जारी राख्नुहोस्"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"नेटवर्क बदल्नुहोस्"</string>
@@ -564,7 +578,7 @@
     <string name="storage_no_apps" msgid="95566375753627272">"ब्याकअप गर्नका लागि कुनै पनि एपहरू छैनन्"</string>
     <string name="storage_forget" msgid="4671975563260507003">"यस यन्त्रको भण्डारणलाई बिर्सनुहोस्"</string>
     <string name="storage_forget_wall_of_text" msgid="230454348256179142">"यस ड्राइभमा भएका एपहरू वा डेटाको प्रयोग गर्न पुन: हाल्नुहोस्। अन्यथा, ड्राइभ नभए यस भण्डारणलाई बिर्सनको लागि रोज्नुहोस्।\n\nयदि बिर्सनको लागि रोज्नुहुन्छ भने यस ड्राइमा भएका सबै डेटा सधैंका लागि नष्ट हुनेछन्।\n\n पछि तपाईं एपहरू हाले पनि ड्राइभको भण्डारण भएका डेटा भेटाउनु सक्नुहुने छैन।"</string>
-    <string name="storage_device_storage_section" msgid="22958375769694027">"यन्त्र भण्डारण"</string>
+    <string name="storage_device_storage_section" msgid="22958375769694027">"डिभाइसको स्टोरेज"</string>
     <string name="storage_removable_storage_section" msgid="280332107650735088">"हटाउन योग्य भण्डारण"</string>
     <string name="storage_reset_section" msgid="3896575204828589494">"रिसेट गर्नुहोस्"</string>
     <string name="storage_free_up" msgid="5719667150891467122">"भण्डारणमा ठाउँ खाली गर्नुहोस्"</string>
@@ -738,7 +752,7 @@
     <string name="keyboard_accessibility" msgid="7849649126112178029">"किबोर्ड एक्सेसिबिलिटी"</string>
     <string name="accessibility_shortcut_off" msgid="8942290125694882338">"एक्सेसिबिलिटीको सर्टकट: अफ छसर्वसुलभता"</string>
     <string name="accessibility_shortcut_description" msgid="2050424178481510046">"सर्टकट सक्रिय हुँदा, तपाईं पहुँचसम्बन्धी कुनै सुविधा सुरु गर्न पछाडि र तल नामक दुवै बटनहरूलाई ३ सेकेन्डसम्म थिची राख्न सक्नुहुन्छ।"</string>
-    <string name="accessibility_timeout" msgid="6238669374985731114">"कारबाही गर्ने समय (एक्सेसिबिलिटी टाइम आउट)"</string>
+    <string name="accessibility_timeout" msgid="6238669374985731114">"कारबाही गर्न लाग्ने समय (एक्सेसिबिलिटी टाइम आउट)"</string>
     <string name="accessibility_timeout_summary" msgid="5365359228570110804">"कारबाही गर्नु पर्ने म्यासेजहरू देखाउने समय तय गर्नुहोस्"</string>
     <string name="accessibility_timeout_detailed" msgid="8456883531647489988">"तपाईंलाई कारबाही गर्न अनुरोध गर्ने अस्थायी म्यासेजहरू कति समयसम्म देखाउने भन्ने कुरा छनौट गर्नुहोस्"</string>
     <string name="accessibility_timeout_info_title" msgid="4940515076094949892">"समय : २–३ सेकेन्ड"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"कन्फिगर गर्नुहोस्"</string>
     <string name="captions_language" msgid="5905918439449912646">"भाषा"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"डिफल्ट भाषा"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"पढ्न सजिलो"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"अझ सजिलैसँग बुझ्न सकिने सरल क्याप्सनहरू"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"टेक्स्टको आकार"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"क्याप्सनको शैली"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">" कस्टम विकल्प"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Text to speech"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"इन्जिन कन्फिगुरेसन"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"पासवर्ड भन्नुहोस्"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"सिस्टमले अफ गरेका एपहरू"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"यी एपहरूले सिस्टमको इन्टर्नल मेमोरीमा अत्यधिक लोड दिइरहेकाले यी एपहरू अफ गरिएका छन्:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"हाल कुनै पनि एप अफ गरिएको छैन"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"हाल अफ गरिएको छ। यो एप फेरि प्रयोग गर्न यो सुविधा अन गर्नुहोस्।"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"सिस्टमलाई एपहरू अफ गर्ने अनुमति दिनुहोस्"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"टिभीको इन्टर्नल मेमोरीमा अत्यधिक लोड हुन नदिन एपहरू स्वतः अफ गर्नुहोस्।"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"रुचाइएको इन्जिन"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"बोलीको गति"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"नमूना प्ले गर्नुहोस्"</string>
@@ -839,12 +861,12 @@
     <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"GPU ओभरड्र देखाउनुहोस्"</string>
     <string name="system_show_surface_updates" msgid="7680759813613585278">"सर्फेस अपडेट देखाउनुहोस्"</string>
     <string name="system_window_animation_scale" msgid="685477540250939659">"विन्डो एनिमेसन स्केल"</string>
-    <string name="system_transition_animation_scale" msgid="7266380208347453619">"संक्रमण एनिमेसन स्केल"</string>
+    <string name="system_transition_animation_scale" msgid="7266380208347453619">"ट्रान्जिसन एनिमेसन स्केल"</string>
     <string name="system_animator_duration_scale" msgid="3829445237130423625">"एनिमेसनको अवधि मापन"</string>
     <string name="system_strict_mode_enabled" msgid="7392183793064579588">"स्ट्रिक्ट मोड अन गर्नुहोस्"</string>
     <string name="system_profile_gpu_rendering" msgid="1113416260742329348">"प्रोफाइल GPU रेन्डर गर्दै"</string>
     <string name="system_enable_traces" msgid="108745519968154528">"ट्रेस सक्षम पार्नुहोस्"</string>
-    <string name="system_dont_keep_activities" msgid="4641165963339846161">"गतिविधि जारी नराख्नुहोस्"</string>
+    <string name="system_dont_keep_activities" msgid="4641165963339846161">"गतिविधि नराख्नुहोस्"</string>
     <string name="system_background_process_limit" msgid="1985373407150771045">"ब्याकग्राउन्ड प्रक्रियाको सीमा"</string>
     <string name="system_show_all_anrs" msgid="5353216640638263217">"सबै ANRs देखाउनुहोस्"</string>
     <string name="system_desc_stay_awake" msgid="8485868071929937500">"स्वप्न मोड अक्षम पार्नुहोस्"</string>
@@ -855,7 +877,7 @@
     <string name="system_desc_wait_for_debugger" msgid="7213496668606417691">"डिबग भएको एप चल्नुअघि डिबगरलाई पर्खिन्छ"</string>
     <string name="system_desc_show_layout_bounds" msgid="5275008598296135852">"क्लिप सीमा, मार्जिन, इत्यादि देखाउनुहोस्।"</string>
     <string name="system_desc_show_gpu_view_updates" msgid="9088343415389734854">"GPU को साथ कोरिएको बेला विन्डोहरू भित्र फ्ल्यास दृश्यहरू"</string>
-    <string name="system_desc_show_hardware_layer" msgid="3483713991865249527">"हार्डवेयर लेयर अपडेट हुँदा ती लेयर हरिया देखिऊन्"</string>
+    <string name="system_desc_show_hardware_layer" msgid="3483713991865249527">"हार्डवेयर लेयर अपडेट हुँदा ती लेयर हरिया देखाउनुहोस्"</string>
     <string name="system_desc_show_gpu_overdraw" msgid="74019834911598588">"सबभन्दा राम्रादेखि खराबसम्म: निलो, हरियो, हल्का रातो, रातो"</string>
     <string name="system_desc_show_surface_updates" msgid="4018685547515133353">"अपडेट हुँदा विन्डोका पूरै सतहमा देखाउनुहोस्"</string>
     <string name="system_desc_strict_mode_enabled" msgid="1974896408481676324">"एपले मुख्य थ्रेडमा लामा गतिविधि गर्दा स्क्रिन फ्ल्यास गर्नुहोस्"</string>
@@ -973,7 +995,7 @@
     <string name="pin_enter_wrong_seconds" msgid="3014013615537066237">"तपाईँले गलत PIN ५ पटक प्रविष्टि गर्नुभयो।\n <xliff:g id="RELATIVE_TIME_SPAN">%1$d</xliff:g> सेकेन्डमा पुनः प्रयास गर्नुहोस्।"</string>
     <string name="pin_toast_wrong" msgid="4297542365877164402">"गलत पिन, पुनः प्रयास गर्नुहोस्"</string>
     <string name="pin_toast_not_match" msgid="2439298696342975155">"पुनः प्रयास गर्नुहोस्, PIN मेल खाँदैन"</string>
-    <string name="wifi_setup_input_password" msgid="8510003548463241234">"<xliff:g id="SSID">%1$s</xliff:g> को लागि पासवर्ड प्रविष्टि गर्नुहोस्"</string>
+    <string name="wifi_setup_input_password" msgid="8510003548463241234">"<xliff:g id="SSID">%1$s</xliff:g> को लागि पासवर्ड हाल्नुहोस्"</string>
     <string name="wifi_setup_description" msgid="6843574399437584520">"जारी राख्न <xliff:g id="WIFI_SUBMIT_ICON">%1$s</xliff:g> चयन गर्नुहोस्।"</string>
     <string name="label_done_key" msgid="8576286462300373440">"सम्पन्न भयो"</string>
     <string name="wifi_setup_connection_success" msgid="3301901673876973474">"सफलतापूर्वक जडान गरियो"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"बग रिपोर्ट समावेश गर्दै"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"उपलब्ध भर्चुअल किबोर्ड"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"किबोर्डहरूको व्यवस्थापन गर्नुहोस्"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"फिजिकल किबोर्ड"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"किबोर्ड लेआउट छान्नुहोस्"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"डिफल्ट"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"अनुमति प्राप्त"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"अनुमतिमा रोक लगाइएका"</string>
     <string name="usage_access" msgid="3555037254084707746">"एपको प्रयोगसम्बन्धी डेटा"</string>
@@ -1103,8 +1128,8 @@
     <string name="write_settings_on" msgid="71675710746513956">"छ"</string>
     <string name="write_settings_off" msgid="6730113471695092167">"छैन"</string>
     <string name="manage_external_storage_title" msgid="8139593207533811077">"सबै फाइल हेर्ने तथा प्रयोग गर्ने अनुमति"</string>
-    <string name="permit_manage_external_storage" msgid="1776899171934627417">"सबै फाइलहरूको व्यवस्थापन गर्ने अनुमति दिनुहोस्"</string>
-    <string name="allow_manage_external_storage_description" msgid="4288250228151617611">"यो एपलाई यो डिभाइस वा जोडिएको कुनै भण्डारणमा रहेका सबै फाइलहरू पढ्ने, परिमार्जन गर्ने तथा मेट्ने अनुमति दिनुहोस्। अनुमति दिइएका खण्डमा यो एपले तपाईंको स्पष्ट अनुमतिविनै फाइलहरू प्रयोग गर्नसक्छ।"</string>
+    <string name="permit_manage_external_storage" msgid="1776899171934627417">"सबै फाइलहरू व्यवस्थापन गर्ने एक्सेस दिनुहोस्"</string>
+    <string name="allow_manage_external_storage_description" msgid="4288250228151617611">"यो एपलाई यो डिभाइस वा जोडिएको कुनै भण्डारणमा रहेका सबै फाइलहरू पढ्ने, परिमार्जन गर्ने तथा मेट्ने अनुमति दिनुहोस्। अनुमति दिइएका खण्डमा यो एपले तपाईंको स्पष्ट अनुमतिविनै फाइलहरू एक्सेस गर्नसक्छ।"</string>
     <string name="picture_in_picture_title" msgid="2636935591386702348">"Picture-in-picture"</string>
     <string name="picture_in_picture_app_detail_switch" msgid="3688997906817583854">"Picture-in-picture लाई अनुमति दिनुहोस्"</string>
     <string name="picture_in_picture_empty_text" msgid="4370198922852736600">"स्थापना गरिएको कुनै पनि एपले Picture-in-picture मोडलाई समर्थन गर्दैन"</string>
@@ -1140,9 +1165,9 @@
     <string name="disabled_by_policy_title_suspend_packages" msgid="6500185610058872758">"यो एप खोल्न सकिँदैन"</string>
     <string name="default_admin_support_msg" msgid="7913455019068370350">"तपाईंसँग प्रश्नहरू छन् भने आफ्नो IT प्रशासकलाई सम्पर्क गर्नुहोस्"</string>
     <string name="admin_support_more_info" msgid="9053232166115098434">"थप विवरणहरु"</string>
-    <string name="admin_profile_owner_message" msgid="5729169873349157622">"तपाईंको प्रशासकले तपाईंको कार्य प्रोफाइलसँग सम्बन्धित एप र डेटाका साथै सेटिङ। अनुमति, संस्थागत पहुँच, नेटवर्क सम्बन्धी गतिविधि र यस यन्त्रको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
-    <string name="admin_profile_owner_user_message" msgid="6431405126322617268">"तपाईंको प्रशासकले यस प्रयोगकर्तासँग सम्बन्धित एप तथा डेटाका साथै सेटिङ, अनुमति, संस्थागत पहुँच, नेटवर्क सम्बन्धी गतिविधि र यस यन्त्रको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
-    <string name="admin_device_owner_message" msgid="1935507216776040907">"तपाईंको प्रशासकले यस यन्त्रसँग सम्बन्धित एप र डेटाका साथै सेटिङ, अनुमति, संस्थागत पहुँच, नेटवर्क सम्बन्धी गतिविधि, र यस यन्त्रको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
+    <string name="admin_profile_owner_message" msgid="5729169873349157622">"तपाईंको प्रशासकले तपाईंको कार्य प्रोफाइलसँग सम्बन्धित एप र डेटाका साथै सेटिङ। अनुमति, संस्थागत एस्सेस, नेटवर्क सम्बन्धी गतिविधि र यस डिभाइसको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
+    <string name="admin_profile_owner_user_message" msgid="6431405126322617268">"तपाईंको प्रशासकले यस प्रयोगकर्तासँग सम्बन्धित एप तथा डेटाका साथै सेटिङ, अनुमति, संस्थागत एस्सेस, नेटवर्क सम्बन्धी गतिविधि र यस डिभाइसको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
+    <string name="admin_device_owner_message" msgid="1935507216776040907">"तपाईंको प्रशासकले यस यन्त्रसँग सम्बन्धित एप र डेटाका साथै सेटिङ, अनुमति, संस्थागत एस्सेस, नेटवर्क सम्बन्धी गतिविधि, र यस डिभाइसको स्थानसम्बन्धी जानकारीको अनुगमन र व्यवस्थापन गर्न सक्छ।"</string>
     <string name="remove_managed_profile_label" msgid="8950011141359605612">"वर्क प्रोफाइल हटाउनुहोस्"</string>
     <string name="active_device_admin_msg" msgid="185537304726228624">"डिभाइसको एड्मिन एप"</string>
     <string name="remove_device_admin" msgid="2623866073546295104">"यो डिभाइसको एड्मिन एप डिएक्टिभेट गर्नुहोस्"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"ANGLE लाई डिफल्ट OpenGL ES ड्राइभर बनाउनुहोस्"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"परीक्षणका क्रममा रहेको छ, रिबुट गर्नु पर्ने हुन्छ।"</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"सिस्टम OpenGL ES ड्राइभर बदल्न रिबुट गर्नु पर्ने हुन्छ"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

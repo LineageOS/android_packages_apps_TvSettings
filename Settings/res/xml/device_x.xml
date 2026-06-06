@@ -18,11 +18,13 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:custom="http://schemas.android.com/apk/res-auto"
                   android:title="@string/device_pref_category_title">
-    <Preference
-        android:fragment="com.android.tv.settings.device.display.daydream.DaydreamFragment"
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
         android:icon="@drawable/ic_settings_system_daydream"
-        android:key="daydream"
-        android:title="@string/device_daydream"/>
+        android:key="ambient_settings"
+        android:title="@string/device_daydream"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/ambient_slice_uri"/>
     <Preference
         android:fragment="com.android.tv.settings.device.eco.PowerAndEnergyFragment"
         android:icon="@drawable/ic_settings_power_and_energy"
@@ -39,6 +41,13 @@
         android:icon="@drawable/ic_access_time"
         android:key="date_time"
         android:title="@string/system_date_time"/>
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        android:icon="@drawable/ic_access_time"
+        android:key="date_time_slice"
+        android:title="@string/system_date_time"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/date_time_slice_uri" />
     <Preference
         android:fragment="com.android.tv.settings.system.locale.LanguagePickerFragment"
         android:icon="@drawable/ic_language"
@@ -102,6 +111,13 @@
         android:icon="@drawable/ic_system_sound"
         android:persistent="true"
         android:title="@string/device_sound_effects"/>
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        android:icon="@drawable/ic_system_sound"
+        android:key="sound_effects_switch_slice"
+        android:title="@string/device_sound_effects"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/device_sound_effects_slice_uri" />
     <com.android.tv.settings.LongClickPreference
         android:icon="@drawable/ic_restart_alt"
         android:key="reboot"

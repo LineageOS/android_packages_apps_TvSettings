@@ -228,8 +228,6 @@ public class ConnectState implements State {
                 if (accessPoint.getConfig() != null
                         && accessPoint.getConfig().networkId == networkId) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
@@ -244,8 +242,6 @@ public class ConnectState implements State {
                         && accessPoint.getWifiEntry().getSecurityTypes()
                         .contains(WifiSecurityHelper.getSecurity(getActivity()))) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
@@ -267,6 +263,10 @@ public class ConnectState implements State {
                 }
 
                 // Diagnose failure based on current WifiConfiguration.
+                if (wifiEntry.getWifiConfiguration() == null) {
+                    notifyListener(StateMachine.RESULT_FAILURE);
+                    return;
+                }
                 WifiConfiguration configuration = null;
                 for (WifiConfiguration config : mWifiManager.getConfiguredNetworks()) {
                     if (config.networkId == wifiEntry.getWifiConfiguration().networkId) {
@@ -341,6 +341,7 @@ public class ConnectState implements State {
         }
 
         private void notifyListener(int result) {
+            Log.d(TAG, "notifyListener, result: " + result);
             if (mStateMachine.getCurrentState() instanceof ConnectState) {
                 mStateMachine.getListener().onComplete(this, result);
             }

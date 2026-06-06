@@ -26,9 +26,8 @@ import android.debug.FingerprintAndPairDevice;
 import android.debug.IAdbManager;
 import android.debug.PairDevice;
 import android.graphics.drawable.Drawable;
+import android.icu.text.MessageFormat;
 import android.net.ConnectivityManager;
-import android.net.LinkAddress;
-import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
@@ -46,25 +45,23 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Keep;
-import androidx.leanback.app.GuidedStepSupportFragment;
 import androidx.leanback.widget.GuidanceStylist;
 import androidx.leanback.widget.GuidedAction;
 import androidx.leanback.widget.GuidedActionsStylist;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 
+import com.android.settingslib.development.AdbUtils;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.widget.SettingsGuidedStepFragment;
 
-import java.net.Inet4Address;
-import java.net.InetAddress;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -73,8 +70,8 @@ import java.util.Map;
  * the developer options.
  */
 @Keep
-public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
-    private static final String TAG = "WirelessDebuggingFrag";
+public class AdbWirelessDebuggingFragment extends SettingsPreferenceFragment {
+    private static final String TAG = AdbWirelessDebuggingFragment.class.getSimpleName();
 
     private static final String PREF_KEY_ADB_WIRELESS_SELECTION_OPTION =
             "adb_wireless_selection_option";
@@ -84,7 +81,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
             "adb_wireless_selection_enable";
     private static final String PREF_KEY_ADB_CODE_PAIRING = "adb_pair_method_code_pref";
     private static final String PREF_KEY_ADB_DEVICE_NAME = "adb_device_name_pref";
-    private static final String PREF_KEY_ADB_IP_ADDR = "adb_ip_addr_pref";
+    private static final String PREF_KEY_ADB_ADDR = "adb_addr_pref";
     private static final String PREF_KEY_PAIRED_DEVICES_CATEGORY = "adb_paired_devices_category";
 
     private IAdbManager mAdbManager;
@@ -98,7 +95,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
     private RadioPreference mAdbWirelessSelectionEnable;
     private Preference mCodePairingPreference;
     private Preference mDeviceNamePreference;
-    private Preference mIpAddrPreference;
+    private Preference mDeviceAddrPreference;
     private PreferenceCategory mPairedDevicesCategory;
 
     private final WifiNetworkCallback mWifiNetworkCallback = new WifiNetworkCallback();
@@ -117,7 +114,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
                         AdbManager.WIRELESS_STATUS_DISCONNECTED);
                 if (status == AdbManager.WIRELESS_STATUS_CONNECTED
                         || status == AdbManager.WIRELESS_STATUS_DISCONNECTED) {
-                    updateAdbIpAddressPreference();
+                    updatePreferenceState();
                 }
             }
         }
@@ -144,7 +141,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         mIntentFilter = new IntentFilter(AdbManager.WIRELESS_DEBUG_PAIRED_DEVICES_ACTION);
         mIntentFilter.addAction(AdbManager.WIRELESS_DEBUG_STATE_CHANGED_ACTION);
 
-        initAdbWirelessSelectionOptionPreference();
+        updatePreferenceState();
     }
 
     @Override
@@ -181,7 +178,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         mAdbWirelessSelectionEnable = findPreference(PREF_KEY_ADB_WIRELESS_SELECTION_ENABLE);
         mCodePairingPreference = findPreference(PREF_KEY_ADB_CODE_PAIRING);
         mDeviceNamePreference = findPreference(PREF_KEY_ADB_DEVICE_NAME);
-        mIpAddrPreference = findPreference(PREF_KEY_ADB_IP_ADDR);
+        mDeviceAddrPreference = findPreference(PREF_KEY_ADB_ADDR);
         mPairedDevicesCategory = findPreference(PREF_KEY_PAIRED_DEVICES_CATEGORY);
     }
 
@@ -204,39 +201,30 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         return super.onPreferenceTreeClick(preference);
     }
 
-    private void initAdbWirelessSelectionOptionPreference() {
+    private void updatePreferenceState() {
         boolean enabled = Settings.Global.getInt(getContext().getContentResolver(),
                 Settings.Global.ADB_WIFI_ENABLED, 1) != 0;
-        setWirelessDebuggingRadioButtonEnabled(enabled);
-    }
 
-    private void updatePreferenceState() {
-        if (!isNetworkConnected()) {
-            showBlankPreferences();
-        } else {
-            boolean enabled = Settings.Global.getInt(getContext().getContentResolver(),
-                    Settings.Global.ADB_WIFI_ENABLED, 1) != 0;
-            if (enabled) {
-                showDebuggingPreferences();
-                try {
-                    FingerprintAndPairDevice[] newList = mAdbManager.getPairedDevices();
-                    Map<String, PairDevice> newMap = new HashMap<>();
-                    for (FingerprintAndPairDevice pair : newList) {
-                        newMap.put(pair.keyFingerprint, pair.device);
-                    }
-                    updatePairedDevicePreferences(newMap);
-                    int connectionPort = mAdbManager.getAdbWirelessPort();
-                    if (connectionPort > 0) {
-                        Log.i(TAG, "onEnabled(): connect_port=" + connectionPort);
-                    }
-                } catch (RemoteException e) {
-                    Log.e(TAG, "Unable to request the paired list for Adb wireless");
-                }
-                updateAdbIpAddressPreference();
-            } else {
-                showOffMessage();
-            }
+        if (!enabled) {
+            showOffMessage();
+            return;
         }
+
+        showDebuggingPreferences();
+        try {
+            FingerprintAndPairDevice[] newList = mAdbManager.getPairedDevices();
+            Map<String, PairDevice> newMap = new HashMap<>();
+            for (FingerprintAndPairDevice pair : newList) {
+                newMap.put(pair.keyFingerprint, pair.device);
+            }
+            updatePairedDevicePreferences(newMap);
+            int connectionPort = AdbUtils.getAdbWirelessPort(mAdbManager);
+            Log.i(TAG, "updatePreferenceState(): connect_port=" + connectionPort);
+            mCodePairingPreference.setEnabled(connectionPort > 0);
+        } catch (RemoteException e) {
+            Log.e(TAG, "Unable to request the paired list for Adb wireless");
+        }
+        updateAdbDeviceAddressPreference();
     }
 
     private void showBlankPreferences() {
@@ -249,8 +237,8 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         if (mDeviceNamePreference != null) {
             mDeviceNamePreference.setVisible(false);
         }
-        if (mIpAddrPreference != null) {
-            mIpAddrPreference.setVisible(false);
+        if (mDeviceAddrPreference != null) {
+            mDeviceAddrPreference.setVisible(false);
         }
         if (mPairedDevicesCategory != null) {
             mPairedDevicesCategory.setVisible(false);
@@ -268,8 +256,8 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         if (mDeviceNamePreference != null) {
             mDeviceNamePreference.setVisible(false);
         }
-        if (mIpAddrPreference != null) {
-            mIpAddrPreference.setVisible(false);
+        if (mDeviceAddrPreference != null) {
+            mDeviceAddrPreference.setVisible(false);
         }
         if (mPairedDevicesCategory != null) {
             mPairedDevicesCategory.setVisible(false);
@@ -288,8 +276,8 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
             mDeviceNamePreference.setSummary(getDeviceName());
             mDeviceNamePreference.setVisible(true);
         }
-        if (mIpAddrPreference != null) {
-            mIpAddrPreference.setVisible(true);
+        if (mDeviceAddrPreference != null) {
+            mDeviceAddrPreference.setVisible(true);
         }
         if (mPairedDevicesCategory != null) {
             mPairedDevicesCategory.setVisible(true);
@@ -335,11 +323,42 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         }
     }
 
-    private void updateAdbIpAddressPreference() {
-        if (mIpAddrPreference != null) {
-            String ipAddress = getIpAddressPort();
-            mIpAddrPreference.setSummary(ipAddress);
+    private void updateAdbDeviceAddressPreference() {
+        if (mDeviceAddrPreference == null) {
+            return;
         }
+
+        List<AdbUtils.AdbWirelessAddressInfo> addressesInfo = getDeviceAddressesInfo();
+        int port = AdbUtils.getAdbWirelessPort(mAdbManager);
+
+        if (addressesInfo.isEmpty()) {
+            mDeviceAddrPreference.setSummary(
+                    R.string.adb_wireless_unavailable_disconnected);
+            mDeviceAddrPreference.setEnabled(false);
+            return;
+        }
+
+        if (port <= 0) {
+            mDeviceAddrPreference.setSummary(
+                    R.string.adb_wireless_unavailable_not_allowed);
+            mDeviceAddrPreference.setEnabled(false);
+            return;
+        }
+
+        mDeviceAddrPreference.setEnabled(true);
+        String firstAddressWithPort = AdbUtils.formatAddressAndPort(
+                addressesInfo.get(0).address, port);
+
+        if (addressesInfo.size() == 1) {
+            mDeviceAddrPreference.setSummary(firstAddressWithPort);
+            return;
+        }
+
+        Map<String, Object> arguments = new HashMap<>();
+        arguments.put("count", addressesInfo.size() - 1);
+        arguments.put("first_address", firstAddressWithPort);
+        mDeviceAddrPreference.setSummary(MessageFormat.format(getContext().getString(
+                                R.string.adb_wireless_device_addresses_summary_more), arguments));
     }
 
     private String getDeviceName() {
@@ -351,60 +370,139 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         return deviceName;
     }
 
-    private boolean isNetworkConnected() {
-        NetworkInfo activeNetworkInfo = mConnectivityManager.getActiveNetworkInfo();
-        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+    private List<AdbUtils.AdbWirelessAddressInfo> getDeviceAddressesInfo() {
+        return AdbUtils.getDeviceAddressesInfo(mAdbManager,
+                mConnectivityManager.getLinkProperties(
+                        mConnectivityManager.getActiveNetwork()));
     }
 
-    private String getIpAddressPort() {
-        String ipAddress = getWifiIpv4Address();
-        if (ipAddress != null) {
-            int port = getAdbWirelessPort();
-            if (port <= 0) {
-                return getString(R.string.status_unavailable);
+    public abstract static class AdbWirelessGuidedStepFragment extends SettingsGuidedStepFragment {
+        protected LinearLayout mDeviceAddressesContainer;
+        protected IAdbManager mAdbManager;
+        protected ImageView mIconView;
+        private ConnectivityManager mConnectivityManager;
+
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            mConnectivityManager = getContext().getSystemService(ConnectivityManager.class);
+            mAdbManager = IAdbManager.Stub.asInterface(ServiceManager.getService(
+                    Context.ADB_SERVICE));
+        }
+
+        @Override
+        public GuidanceStylist.Guidance onCreateGuidance(Bundle savedInstanceState) {
+            Drawable networkIcon;
+            if (isWifiNetwork()) {
+                networkIcon = getContext().getDrawable(R.drawable.ic_adb_wifi_132dp);
             } else {
-                ipAddress += ":" + port;
+                networkIcon = getContext().getDrawable(R.drawable.ic_adb_ethernet_132dp);
             }
-            return ipAddress;
-        } else {
-            return getString(R.string.status_unavailable);
-        }
-    }
-
-    private int getAdbWirelessPort() {
-        try {
-            return mAdbManager.getAdbWirelessPort();
-        } catch (RemoteException e) {
-            Log.e(TAG, "Unable to get the adb wifi port");
-        }
-        return 0;
-    }
-
-    private String getWifiIpv4Address() {
-        LinkProperties prop = mConnectivityManager.getLinkProperties(
-                mConnectivityManager.getActiveNetwork());
-        return formatIpAddresses(prop);
-    }
-
-    private static String formatIpAddresses(LinkProperties prop) {
-        if (prop == null) {
-            return null;
+            return new GuidanceStylist.Guidance(
+                    getGuidanceTitle(),
+                    null,
+                    null,
+                    networkIcon
+            );
         }
 
-        Iterator<LinkAddress> iter = prop.getAllLinkAddresses().iterator();
-        if (!iter.hasNext()) {
-            return null;
+        protected abstract String getGuidanceTitle();
+
+        @Override
+        public void onCreateActions(List<GuidedAction> actions,
+                Bundle savedInstanceState) {
+            actions.add(new GuidedAction.Builder(getContext())
+                    .build());
         }
 
-        StringBuilder addresses = new StringBuilder();
-        while (iter.hasNext()) {
-            InetAddress addr = iter.next().getAddress();
-            if (addr instanceof Inet4Address) {
-                addresses.append(addr.getHostAddress());
-                break;
+        @Override
+        public GuidanceStylist onCreateGuidanceStylist() {
+            return new GuidanceStylist() {
+                @Override
+                public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                        Guidance guidance) {
+                    View view = super.onCreateView(inflater, container, guidance);
+                    mIconView = getIconView();
+                    return view;
+                }
+            };
+        }
+
+        protected void updateDeviceAddressesContainer() {
+            if (mDeviceAddressesContainer == null) {
+                return;
+            }
+
+            mDeviceAddressesContainer.removeAllViews();
+            int port = getPort();
+            if (port <= 0) {
+                return;
+            }
+
+            List<AdbUtils.AdbWirelessAddressInfo> addressesInfo =
+                    AdbUtils.getDeviceAddressesInfo(mAdbManager,
+                            mConnectivityManager.getLinkProperties(
+                                    mConnectivityManager.getActiveNetwork()));
+            for (AdbUtils.AdbWirelessAddressInfo info : addressesInfo) {
+                TextView labelTv = new TextView(getContext());
+                labelTv.setTextAppearance(R.style.adb_wireless_item_content);
+                labelTv.setPadding(0, getContext().getResources().getDimensionPixelSize(
+                        R.dimen.lb_content_fragment_delimiter_padding), 0, 0);
+                labelTv.setText(AdbUtils.getAddressTypeTitle(info.type));
+                mDeviceAddressesContainer.addView(labelTv);
+
+                TextView addressTv = new TextView(getContext());
+                addressTv.setTextAppearance(R.style.adb_wireless_item_label);
+                addressTv.setText(AdbUtils.formatAddressAndPort(info.address, port));
+                mDeviceAddressesContainer.addView(addressTv);
             }
         }
-        return addresses.toString();
+
+        protected abstract int getPort();
+
+        protected boolean isWifiNetwork() {
+            NetworkInfo activeNetworkInfo = mConnectivityManager.getActiveNetworkInfo();
+            return activeNetworkInfo != null && activeNetworkInfo.isConnected()
+                    && ConnectivityManager.TYPE_ETHERNET != activeNetworkInfo.getType();
+        }
+    }
+
+    /**
+     * Fragment for showing the device addresses and adb wireless tls port.
+     */
+    @Keep
+    public static class AdbDeviceAddressListFragment extends AdbWirelessGuidedStepFragment {
+
+        @Override
+        protected String getGuidanceTitle() {
+            return getString(R.string.adb_wireless_device_addresses_title);
+        }
+
+        @Override
+        protected int getPort() {
+            return AdbUtils.getAdbWirelessPort(mAdbManager);
+        }
+
+        @Override
+        public GuidedActionsStylist onCreateActionsStylist() {
+            return new GuidedActionsStylist() {
+                @Override
+                public int onProvideItemLayoutId() {
+                    return R.layout.adb_device_address_list_action;
+                }
+
+                @Override
+                public ViewHolder onCreateViewHolder(ViewGroup parent) {
+                    ViewHolder viewHolder = super.onCreateViewHolder(parent);
+                    mDeviceAddressesContainer =
+                            viewHolder.itemView.findViewById(R.id.device_addresses_container);
+
+                    updateDeviceAddressesContainer();
+
+                    return viewHolder;
+                }
+            };
+        }
     }
 
     private class WifiNetworkCallback extends ConnectivityManager.NetworkCallback {
@@ -425,19 +523,15 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
      * Fragment for showing the pairing code and IP address & port to pair the device
      */
     @Keep
-    public static class PairingCodeFragment extends SettingsGuidedStepFragment {
+    public static class PairingCodeFragment extends AdbWirelessGuidedStepFragment {
         private String mPairingCode;
-        private String mIpAddressPort;
+        private int mPort;
 
-        private ImageView mIconView;
         private TextView mPairingCodeTitleTextView;
         private TextView mPairingCodeTextView;
-        private TextView mIpAddressPortTitleTextView;
-        private TextView mIpAddressPortTextView;
+        private TextView mDeviceAddressPortTitleTextView;
 
-        private IAdbManager mAdbManager;
         private IntentFilter mIntentFilter;
-        private ConnectivityManager mConnectivityManager;
 
         private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
             @Override
@@ -453,13 +547,12 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
                                 AdbManager.WIRELESS_PAIRING_CODE_EXTRA);
                         Log.d(TAG, "Received 6 digit pairing code: " + pairingCode);
                         mPairingCode = pairingCode;
-                        refresh(mPairingCode, mIpAddressPort);
+                        refresh();
                     } else if (res.equals(AdbManager.WIRELESS_STATUS_CONNECTED)) {
                         int port = intent.getIntExtra(AdbManager.WIRELESS_DEBUG_PORT_EXTRA, 0);
                         Log.i(TAG, "Got pairing code port=" + port);
-                        String ipAddr = getWifiIpv4Address() + ":" + port;
-                        mIpAddressPort = ipAddr;
-                        refresh(mPairingCode, mIpAddressPort);
+                        mPort = port;
+                        refresh();
                     }
                 }
             }
@@ -468,10 +561,7 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         @Override
         public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
-            mConnectivityManager = getContext().getSystemService(ConnectivityManager.class);
             mIntentFilter = new IntentFilter(AdbManager.WIRELESS_DEBUG_PAIRING_RESULT_ACTION);
-            mAdbManager = IAdbManager.Stub.asInterface(ServiceManager.getService(
-                    Context.ADB_SERVICE));
         }
 
         @Override
@@ -497,39 +587,13 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
         }
 
         @Override
-        public GuidanceStylist.Guidance onCreateGuidance(Bundle savedInstanceState) {
-            Drawable networkIcon;
-            if (isWifiNetwork()) {
-                networkIcon = getContext().getDrawable(R.drawable.ic_adb_wifi_132dp);
-            } else {
-                networkIcon = getContext().getDrawable(R.drawable.ic_adb_ethernet_132dp);
-            }
-            return new GuidanceStylist.Guidance(
-                    getString(R.string.adb_pairing_device_dialog_title),
-                    null,
-                    null,
-                    networkIcon
-            );
+        protected String getGuidanceTitle() {
+            return getString(R.string.adb_pairing_device_dialog_title);
         }
 
         @Override
-        public void onCreateActions(List<GuidedAction> actions,
-                Bundle savedInstanceState) {
-            actions.add(new GuidedAction.Builder(getContext())
-                    .build());
-        }
-
-        @Override
-        public GuidanceStylist onCreateGuidanceStylist() {
-            return new GuidanceStylist() {
-                @Override
-                public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                        Guidance guidance) {
-                    View view = super.onCreateView(inflater, container, guidance);
-                    mIconView = getIconView();
-                    return view;
-                }
-            };
+        protected int getPort() {
+            return mPort;
         }
 
         @Override
@@ -547,10 +611,10 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
                             viewHolder.itemView.findViewById(R.id.pairing_code_title);
                     mPairingCodeTextView =
                             viewHolder.itemView.findViewById(R.id.pairing_code);
-                    mIpAddressPortTitleTextView =
-                            viewHolder.itemView.findViewById(R.id.ip_address_port_title);
-                    mIpAddressPortTextView =
-                            viewHolder.itemView.findViewById(R.id.ip_address_port);
+                    mDeviceAddressPortTitleTextView =
+                            viewHolder.itemView.findViewById(R.id.device_address_port_title);
+                    mDeviceAddressesContainer =
+                            viewHolder.itemView.findViewById(R.id.device_addresses_container);
 
                     if (mPairingCodeTitleTextView != null) {
                         mPairingCodeTitleTextView.setText(isWifiNetwork()
@@ -560,22 +624,20 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
                     if (mPairingCodeTextView != null) {
                         mPairingCodeTextView.setText(mPairingCode);
                     }
-                    if (mIpAddressPortTitleTextView != null) {
-                        mIpAddressPortTitleTextView.setText(
-                                R.string.adb_wireless_ip_addr_preference_title);
+                    if (mDeviceAddressPortTitleTextView != null) {
+                        mDeviceAddressPortTitleTextView.setText(
+                                R.string.adb_wireless_device_addresses_title
+                        );
                     }
-                    if (mIpAddressPortTextView != null) {
-                        mIpAddressPortTextView.setText(mIpAddressPort);
-                    }
+
+                    updateDeviceAddressesContainer();
 
                     return viewHolder;
                 }
             };
         }
 
-        private void refresh(String pairingCode, String ipAddressPort) {
-            mPairingCode = pairingCode;
-            mIpAddressPort = ipAddressPort;
+        private void refresh() {
             boolean isWifiNetwork = isWifiNetwork();
 
             if (mIconView != null) {
@@ -592,42 +654,8 @@ public class WirelessDebuggingFragment extends SettingsPreferenceFragment {
             if (mPairingCodeTextView != null) {
                 mPairingCodeTextView.setText(mPairingCode);
             }
-            if (mIpAddressPortTextView != null) {
-                mIpAddressPortTextView.setText(mIpAddressPort);
-            }
-        }
 
-        private boolean isWifiNetwork() {
-            NetworkInfo activeNetworkInfo = mConnectivityManager.getActiveNetworkInfo();
-            return activeNetworkInfo != null && activeNetworkInfo.isConnected()
-                    && ConnectivityManager.TYPE_ETHERNET != activeNetworkInfo.getType();
-        }
-
-        private String getWifiIpv4Address() {
-            LinkProperties prop = mConnectivityManager.getLinkProperties(
-                    mConnectivityManager.getActiveNetwork());
-            return formatIpAddresses(prop);
-        }
-
-        private static String formatIpAddresses(LinkProperties prop) {
-            if (prop == null) {
-                return null;
-            }
-
-            Iterator<LinkAddress> iter = prop.getAllLinkAddresses().iterator();
-            if (!iter.hasNext()) {
-                return null;
-            }
-
-            StringBuilder addresses = new StringBuilder();
-            while (iter.hasNext()) {
-                InetAddress addr = iter.next().getAddress();
-                if (addr instanceof Inet4Address) {
-                    addresses.append(addr.getHostAddress());
-                    break;
-                }
-            }
-            return addresses.toString();
+            updateDeviceAddressesContainer();
         }
     }
 }

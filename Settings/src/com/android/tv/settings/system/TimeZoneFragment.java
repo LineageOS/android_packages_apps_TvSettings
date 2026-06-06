@@ -35,6 +35,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settingslib.datetime.ZoneGetter;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.TimeZoneUtils;
 import com.android.tv.twopanelsettings.TwoPanelSettingsFragment;
 
 import java.util.ArrayList;
@@ -115,6 +116,7 @@ public class TimeZoneFragment extends SettingsPreferenceFragment {
         final PreferenceScreen screen = getPreferenceScreen();
         final int count = screen.getPreferenceCount();
         boolean hasChecked = false;
+        ZonePreference currentZonePreference = null;
         for (int i = 0; i < count; i++) {
             final Preference pref = screen.getPreference(i);
             if (!(pref instanceof ZonePreference)) {
@@ -123,6 +125,9 @@ public class TimeZoneFragment extends SettingsPreferenceFragment {
             final ZonePreference zonePref = (ZonePreference) pref;
             final boolean isChecked = TextUtils.equals(zonePref.getKey(), id);
             zonePref.setChecked(isChecked);
+            if (isChecked) {
+                currentZonePreference = zonePref;
+            }
             hasChecked |= isChecked;
         }
 
@@ -137,8 +142,15 @@ public class TimeZoneFragment extends SettingsPreferenceFragment {
                 TimeZone timeZone = TimeZone.getTimeZone(zonePref.getKey());
                 if (timeZone.hasSameRules(current)) {
                     zonePref.setChecked(true);
+                    currentZonePreference = zonePref;
                     break;
                 }
+            }
+        }
+        final ZonePreference finalSelectedPref = currentZonePreference;
+        if (finalSelectedPref != null) {
+            if (getView() != null) {
+                getView().post(() -> scrollToPreference(finalSelectedPref));
             }
         }
     }
@@ -149,9 +161,15 @@ public class TimeZoneFragment extends SettingsPreferenceFragment {
         public ZonePreference(Context context, Map<? extends String, ?> zone) {
             super(context);
             setWidgetLayoutResource(R.layout.radio_preference_widget);
-            setKey((String) zone.get(ZoneGetter.KEY_ID));
+            String id = (String) zone.get(ZoneGetter.KEY_ID);
+            setKey(id);
             setPersistent(false);
-            setTitle((String) zone.get(ZoneGetter.KEY_DISPLAYNAME));
+            String overriddenName = TimeZoneUtils.getOverriddenDisplayName(context, id);
+            if (overriddenName != null) {
+                setTitle(overriddenName);
+            } else {
+                setTitle((String) zone.get(ZoneGetter.KEY_DISPLAYNAME));
+            }
             setSummary((String) zone.get(ZoneGetter.KEY_GMT));
             offset = (Integer) zone.get(ZoneGetter.KEY_OFFSET);
         }

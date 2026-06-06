@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Luôn quét, Cho phép dịch vụ vị trí và các ứng dụng khác của Google quét tìm mạng, ngay cả khi Wi-Fi đang tắt"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Mạng Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Mạng Thread kết nối cục bộ các thiết bị nhà thông minh có hỗ trợ giao thức Thread, giúp tăng cường hiệu quả và hiệu suất.\n\nKhi ở trạng thái bật, thiết bị này sẽ tạo hoặc kết nối với mạng Thread của bạn. Thông tin đăng nhập sẽ được tải lên đám mây ở chế độ riêng tư để sau này bạn dễ dàng thiết lập các thiết bị nhà thông minh.\n\nKhi ở trạng thái tắt, thiết bị này sẽ không thể giao tiếp với các thiết bị khác trên mạng Thread của bạn nữa. Một số dịch vụ và thiết bị nhà thông minh có thể không hoạt động như dự kiến.\n\nHãy tìm hiểu thêm tại g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Chia sẻ thông tin đăng nhập mạng Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Chia sẻ thông tin đăng nhập mạng Thread với các thiết bị mới để các thiết bị này có thể tham gia mạng Thread của <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Yêu cầu mã mới"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Mã được làm mới sau &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> phút <xliff:g id="SECONDS">%2$02d</xliff:g> giây&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Không chia sẻ được thông tin đăng nhập mạng Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Quét mã QR mới hoặc nhập mã chia sẻ mới trong ứng dụng quản lý thiết bị"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Đã chia sẻ thông tin đăng nhập mạng Thread"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Mã đã hết hạn trước khi có thiết bị được thêm vào mạng Thread"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Bạn muốn tắt mạng Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Ở trạng thái tắt, một số dịch vụ và thiết bị nhà thông minh có thể không hoạt động như dự kiến. Bạn có muốn tiếp tục không?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Thay đổi chế độ năng lượng để bật Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Sử dụng Dolby Atmos với Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Để bật âm thanh vòm, hãy chuyển đến phần Cài đặt &gt; Điều khiển từ xa và Phụ kiện &gt; Thiết lập các nút trên điều khiển từ xa &gt; Điều chỉnh âm lượng rồi chọn một thiết bị khác với thiết bị này."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Lưu ý: Tùy chọn Tự động có thể không hoạt động nếu thiết bị không báo cáo chính xác các định dạng được hỗ trợ."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Tự động"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Bật tất cả định dạng được hỗ trợ"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Đã ngắt kết nối"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Bạn không có quyền thay đổi cài đặt Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Dùng cho âm thanh TV"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Thiết lập nút có thể tuỳ chỉnh"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Chỉ định hoặc chỉ định lại một tính năng cho nút"</string>
     <string name="send_feedback" msgid="936698637869795473">"Gửi ý kiến phản hồi"</string>
     <string name="launch_help" msgid="2607478763131952469">"Trung tâm trợ giúp"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -440,7 +451,7 @@
     <string name="title_signal_strength" msgid="5047116893338315998">"Cường độ tín hiệu"</string>
     <string name="title_random_mac_settings" msgid="6685812569356353378">"Quyền riêng tư"</string>
   <string-array name="random_mac_settings_entries">
-    <item msgid="3457228452595715533">"Sử dụng địa chỉ MAC ngẫu nhiên (mặc định)"</item>
+    <item msgid="3457228452595715533">"Dùng MAC ngẫu nhiên (mặc định)"</item>
     <item msgid="2490415280467390067">"Sử dụng địa chỉ MAC của thiết bị"</item>
   </string-array>
     <string name="mac_address_not_available" msgid="2992935344891853369">"Chưa có"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Xoá"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Xoá <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Thao tác này sẽ xóa thông tin được sử dụng để kết nối với mạng này, bao gồm mật khẩu đã lưu"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Kết nối với một mạng Wi-Fi bằng cách quét mã QR trên điện thoại di động rồi làm theo hướng dẫn.\n \n Trên "<b>"điện thoại Android"</b>", hãy chuyển đến phần Cài đặt -&gt; Mạng và Internet -&gt; Wi-Fi -&gt; Chọn Wi-Fi -&gt; Nâng cao -&gt; Thêm thiết bị rồi quét mã QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Kết nối với một mạng Wi-Fi bằng cách quét mã QR trên điện thoại di động rồi làm theo hướng dẫn.\n \n Trên "<b>"điện thoại Android"</b>", hãy chuyển đến phần Cài đặt -&gt; Mạng và Internet -&gt; Internet -&gt; Chọn Wi-Fi -&gt; Thêm thiết bị rồi quét mã QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Nhấn vào nút quay lại để hủy"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Mã QR để kết nối Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Chia sẻ thông tin đăng nhập mạng Thread với thiết bị"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Để thêm một thiết bị vào mạng Thread của <xliff:g id="DEVICE">%1$s</xliff:g>, hãy dùng ứng dụng quản lý thiết bị để quét mã QR này hoặc nhập mã chia sẻ.\n \nLưu ý: Khi sử dụng các mã này, ứng dụng quản lý thiết bị có thể quản trị, quản lý và thêm thiết bị vào mạng Thread này. Đừng chia sẻ mã với những ứng dụng mà bạn không tin tưởng.\n \nTìm hiểu thêm tại g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Tiếp tục"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Thay đổi mạng"</string>
@@ -763,13 +777,15 @@
     <string name="captions_configure" msgid="711991018642931958">"Định cấu hình"</string>
     <string name="captions_language" msgid="5905918439449912646">"Ngôn ngữ"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Mặc định"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Dễ đọc"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Phụ đề đơn giản hơn để dễ hiểu hơn"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Cỡ chữ"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Kiểu phụ đề"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Tùy chọn tùy chỉnh"</string>
     <string name="captions_fontfamily" msgid="1026632786438880997">"Họ phông chữ"</string>
     <string name="captions_textcolor" msgid="1566679779609140317">"Màu văn bản"</string>
     <string name="captions_edgetype" msgid="4875636291904824401">"Loại viền"</string>
-    <string name="captions_edgecolor" msgid="2779925179084237336">"Màu viền"</string>
+    <string name="captions_edgecolor" msgid="2779925179084237336">"Màu đường viền"</string>
     <string name="captions_backgroundshow" msgid="1080183686470477645">"Hiển thị nền"</string>
     <string name="captions_backgroundcolor" msgid="2056944109914399253">"Màu nền"</string>
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Độ mờ của nền"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Chuyển văn bản sang lời nói"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Cấu hình công cụ"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Nói mật khẩu"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Hệ thống đã tắt các ứng dụng"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Các ứng dụng sau đây đã bị tắt do gây áp lực quá mức lên bộ nhớ trong của hệ thống:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Hiện không có ứng dụng nào bị tắt"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Hiện đang tắt. Hãy bật để tiếp tục sử dụng ứng dụng này."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Cho phép hệ thống tắt các ứng dụng"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Tự động tắt các ứng dụng để bảo vệ bộ nhớ trong của TV khỏi bị hao tổn quá mức."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Công cụ ưu tiên"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Tốc độ lời nói"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Phát mẫu"</string>
@@ -831,7 +853,7 @@
     <string name="system_desc_verify_apps_over_usb" msgid="7737988681480237094">"Kiểm tra các ứng dụng được cài đặt qua ADB/ADT để xem có hoạt động gây hại hay không"</string>
     <string name="system_wifi_verbose_logging" msgid="3097788974146704831">"Ghi nhật ký chi tiết Wi‑Fi"</string>
     <string name="system_desc_wifi_verbose_logging" msgid="3537578245428327314">"Bật tính năng ghi nhật ký chi tiết Wi‑Fi"</string>
-    <string name="system_show_touches" msgid="8244331695139748286">"Hiển thị số lần chạm"</string>
+    <string name="system_show_touches" msgid="8244331695139748286">"Hiện thao tác chạm"</string>
     <string name="system_pointer_location" msgid="8724050865245555084">"Vị trí con trỏ"</string>
     <string name="system_show_layout_bounds" msgid="8803080672553699649">"Hiện ranh giới bố cục"</string>
     <string name="system_show_gpu_view_updates" msgid="1625918928089365222">"Hiển thị cập nhật chế độ xem GPU"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Đang ghi lại báo cáo lỗi"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Bàn phím ảo có sẵn"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Quản lý bàn phím"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Bàn phím vật lý"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Chọn bố cục bàn phím"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Mặc định"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Được phép"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Không được phép"</string>
     <string name="usage_access" msgid="3555037254084707746">"Dữ liệu mức sử dụng ứng dụng"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Bật ANGLE làm trình điều khiển OpenGL ES mặc định"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Thử nghiệm, cần khởi động lại."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Cần phải khởi động lại để thay đổi trình điều khiển hệ thống OpenGL ES"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

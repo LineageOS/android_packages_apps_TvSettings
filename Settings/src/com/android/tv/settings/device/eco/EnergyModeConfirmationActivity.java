@@ -16,10 +16,7 @@
 
 package com.android.tv.settings.device.eco;
 
-import static com.android.tv.settings.util.InstrumentationUtils.logToggleInteracted;
-
 import android.annotation.Nullable;
-import android.app.tvsettings.TvSettingsEnums;
 import android.content.Context;
 import android.graphics.drawable.Icon;
 import android.os.Bundle;
@@ -33,23 +30,20 @@ import androidx.leanback.app.GuidedStepSupportFragment;
 import androidx.leanback.widget.GuidanceStylist;
 import androidx.leanback.widget.GuidedAction;
 
-import com.android.tv.twopanelsettings.FullScreenDialogFragment;
 import com.android.tv.settings.R;
-import com.android.tv.settings.connectivity.util.ThreadNetworkHelper;
 import com.android.tv.settings.device.eco.EnergyModesHelper.EnergyMode;
 import com.android.tv.settings.overlay.FlavorUtils;
 import com.android.tv.settings.util.GuidedActionsAlignUtil;
 import com.android.tv.settings.widget.SettingsGuidedStepFragment;
+import com.android.tv.twopanelsettings.FullScreenDialogFragment;
 
 import java.util.List;
-import java.util.Optional;
 
 /** Activity to confirm whether an energy mode should be set */
 public class EnergyModeConfirmationActivity extends FragmentActivity {
 
     private static final String TAG = "EnergyModeConfirmationActivity";
     public static final String EXTRA_ENERGY_MODE_ID = "EXTRA_ENERGY_MODE_ID";
-    public static final String EXTRA_SHOULD_ENABLE_THREAD = "EXTRA_SHOULD_ENABLE_THREAD";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -60,106 +54,20 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
             EnergyModesHelper energyModesHelper = new EnergyModesHelper(getApplicationContext());
             EnergyMode energyMode = energyModesHelper.getEnergyMode(energyModeId);
 
-            boolean twoPanel = FlavorUtils.isTwoPanel(getApplicationContext());
-
-            if (!twoPanel) {
-                GuidedStepSupportFragment
-                        .addAsRoot(this, GuidedStepConfirmationFragment.newInstance(energyModeId),
-                                android.R.id.content);
-            } else {
-                setTheme(R.style.TvSettingsDialog_FullScreen);
-                FullScreenDialogConfirmationFragment dialogFragment =
-                        FullScreenDialogConfirmationFragment.newInstance(
-                                getApplicationContext(), energyMode);
-                getSupportFragmentManager()
-                        .beginTransaction()
-                        .add(android.R.id.content, dialogFragment)
-                        .commitAllowingStateLoss();
-            }
-        }
-    }
-
-    /** Fragment to confirm whether an energy mode should be set */
-    public static class GuidedStepConfirmationFragment extends SettingsGuidedStepFragment {
-
-        private EnergyModesHelper mEnergyModesHelper;
-        private EnergyMode mEnergyMode;
-        private Optional<ThreadNetworkHelper> mThreadNetworkHelperOptional;
-
-        static GuidedStepConfirmationFragment newInstance(String energyModeId) {
-            Bundle args = new Bundle();
-            args.putString(EXTRA_ENERGY_MODE_ID, energyModeId);
-            GuidedStepConfirmationFragment fragment = new GuidedStepConfirmationFragment();
-            fragment.setArguments(args);
-            return fragment;
-        }
-
-        private EnergyMode getEnergyMode() {
-            if (mEnergyMode != null) {
-                return mEnergyMode;
-            }
-
-            String energyModeId = getArguments().getString(EXTRA_ENERGY_MODE_ID);
-            mEnergyModesHelper = new EnergyModesHelper(getContext());
-            mEnergyMode = mEnergyModesHelper.getEnergyMode(energyModeId);
-            mThreadNetworkHelperOptional = Optional.ofNullable(
-                    ThreadNetworkHelper.getInstance(getContext()));
-            return mEnergyMode;
-        }
-
-        @NonNull
-        @Override
-        public GuidanceStylist.Guidance onCreateGuidance(Bundle savedInstanceState) {
-            EnergyMode energyMode = getEnergyMode();
-            return new GuidanceStylist.Guidance(
-                    getString(R.string.energy_modes_confirmation_title,
-                            getString(energyMode.titleRes)),
-                    mEnergyModesHelper.getSummary(energyMode) + "\n\n"
-                            + getString(energyMode.ecoHintRes),
-                    /* breadcrumb= */ null,
-                    /* icon= */ null);
-        }
-
-        @Override
-        public void onCreateActions(@NonNull List<GuidedAction> actions,
-                Bundle savedInstanceState) {
-            actions.add(new GuidedAction.Builder(getContext())
-                    .clickAction(GuidedAction.ACTION_ID_OK)
-                    .title(getString(R.string.settings_confirm))
-                    .build());
-            actions.add(new GuidedAction.Builder(getContext())
-                    .clickAction(GuidedAction.ACTION_ID_CANCEL)
-                    .build());
-        }
-
-        @Override
-        public void onGuidedActionClicked(GuidedAction action) {
-            if (action.getId() == GuidedAction.ACTION_ID_OK) {
-                mEnergyModesHelper.setEnergyMode(mEnergyMode);
-
-                boolean shouldEnableThread = getActivity().getIntent()
-                        .getBooleanExtra(EXTRA_SHOULD_ENABLE_THREAD, false);
-
-                if (shouldEnableThread) {
-                    mThreadNetworkHelperOptional.ifPresent(helper -> {
-                        helper.setEnabled(true);
-                        logToggleInteracted(TvSettingsEnums.NETWORK_T_N, true);
-                    });
-                }
-            }
-            getActivity().finish();
-        }
-
-        @Override
-        public GuidanceStylist onCreateGuidanceStylist() {
-            return GuidedActionsAlignUtil.createGuidanceStylist();
+            setTheme(R.style.TvSettingsDialog_FullScreen);
+            FullScreenDialogConfirmationFragment dialogFragment =
+                    FullScreenDialogConfirmationFragment.newInstance(
+                            getApplicationContext(), energyMode);
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .add(android.R.id.content, dialogFragment)
+                    .commitAllowingStateLoss();
         }
     }
 
     /** Confirmation dialog for changing energy mode */
     public static class FullScreenDialogConfirmationFragment extends FullScreenDialogFragment {
         private EnergyModesHelper mEnergyModesHelper;
-        private Optional<ThreadNetworkHelper> mThreadNetworkHelperOptional;
 
         static FullScreenDialogConfirmationFragment newInstance(Context context,
                 EnergyMode energyMode) {
@@ -175,6 +83,7 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
                     .setHintText(context.getString(energyMode.ecoHintRes))
                     .setPositiveButton(context.getString(R.string.settings_confirm))
                     .setNegativeButton(context.getString(R.string.settings_cancel))
+                    .setInitialFocusOnNegativeButton(true)
                     .build();
 
             args.putString(EXTRA_ENERGY_MODE_ID, context.getString(energyMode.identifierRes));
@@ -186,10 +95,13 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
         }
 
         @Override
+        protected int getLayoutResId() {
+            return R.layout.energy_modes_full_screen_dialog;
+        }
+
+        @Override
         public void onCreate(@androidx.annotation.Nullable Bundle savedInstanceState) {
             mEnergyModesHelper = new EnergyModesHelper(getContext());
-            mThreadNetworkHelperOptional = Optional.ofNullable(
-                    ThreadNetworkHelper.getInstance(getContext()));
             super.onCreate(savedInstanceState);
         }
 
@@ -223,15 +135,6 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
         public void onButtonPressed(int action) {
             if (action == ACTION_POSITIVE) {
                 mEnergyModesHelper.setEnergyMode(getEnergyMode());
-                boolean shouldEnableThread = getActivity().getIntent()
-                        .getBooleanExtra(EXTRA_SHOULD_ENABLE_THREAD, false);
-
-                if (shouldEnableThread) {
-                    mThreadNetworkHelperOptional.ifPresent(helper -> {
-                        helper.setEnabled(true);
-                        logToggleInteracted(TvSettingsEnums.NETWORK_T_N, true);
-                    });
-                }
             }
             getActivity().finish();
         }

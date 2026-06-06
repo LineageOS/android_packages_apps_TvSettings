@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"नेटवर्क स्कैन करने की सुविधा हमेशा मौजूद, Google की जगह की जानकारी सेवा और दूसरे ऐप्लिकेशन को नेटवर्क खोजने दें, भले ही वाई-फ़ाई बंद हो"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread नेटवर्क"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread नेटवर्क, Thread की सुविधा वाले स्मार्ट होम डिवाइसों को कनेक्ट करता है. इससे डिवाइसों की क्षमता और परफ़ॉर्मेंस बढ़ती है.\n\nThread चालू होने पर, यह डिवाइस Thread नेटवर्क बनाएगा या यह आपके Thread में जुड़ जाएगा. आने वाले समय में स्मार्ट होम डिवाइसों को आसानी से सेटअप करने के लिए, क्रेडेंशियल को निजी तौर पर क्लाउड में अपलोड किया जाएगा.\n\nThread बंद होने पर यह डिवाइस, Thread नेटवर्क से जुड़े अन्य डिवाइसों से कनेक्ट नहीं कर पाएगा. ऐसा हो सकता है कि कुछ स्मार्ट होम डिवाइस और सेवाएं उम्मीद के मुताबिक काम न करें.\n\ng.co/tv/thread पर जाकर ज़्यादा जानें"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Thread नेटवर्क के क्रेडेंशियल शेयर करें"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"नए डिवाइसों के साथ Thread नेटवर्क के क्रेडेंशियल शेयर करें, ताकि वे आपके <xliff:g id="DEVICE">%1$s</xliff:g> के Thread नेटवर्क से जुड़ सकें"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"नया कोड पाएं"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"कोड &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> मि॰ <xliff:g id="SECONDS">%2$02d</xliff:g> से॰&lt;/b&gt; में रीफ़्रेश होगा"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Thread नेटवर्क के क्रेडेंशियल शेयर नहीं किए जा सकते"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"डिवाइस ऐप्लिकेशन में नया क्यूआर कोड स्कैन करें या नया शेयरिंग कोड डालें"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread नेटवर्क के क्रेडेंशियल शेयर किए गए"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Thread नेटवर्क में किसी भी डिवाइस के जुड़ने से पहले ही कोड की समयसीमा खत्म हो गई"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"क्या आपको Thread नेटवर्क बंद करना है?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"अगर Thread नेटवर्क बंद किया जाता है, तो हो सकता है कि कुछ स्मार्ट होम डिवाइस और सेवाएं उम्मीद के मुताबिक काम न करें. क्या आपको आगे बढ़ना है?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Thread को चालू करने के लिए, एनर्जी मोड में बदलाव करें"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Digital Plus के साथ Dolby Atmos"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"सराउंड साउंड की सुविधा चालू करने के लिए, सेटिंग &gt; रिमोट और ऐक्सेसरी &gt; रिमोट के बटन सेट अप करें &gt; आवाज़ कम या ज़्यादा करने वाले बटन पर जाएं. इसके बाद, इस डिवाइस के अलावा कोई दूसरा विकल्प चुनें."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"ध्यान दें: अगर डिवाइस पर चलने वाले फ़ॉर्मैट का सही पता नहीं लगता, तो हो सकता है कि अपने-आप फ़ॉर्मैट चुनने की सेटिंग काम न करे."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"अपने-आप"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"इस टीवी के साथ काम करने वाले सभी एचडीआर फ़ॉर्मैट चालू करें"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"डिसकनेक्ट हो गया"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"आपको ब्लूटूथ सेटिंग में बदलाव करने की अनुमति नहीं है."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"टीवी पर ऑडियो चलाने के लिए इस्तेमाल करें"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"कस्टमाइज़ किया जा सकने वाला बटन सेट अप करें"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"बटन के लिए कोई सुविधा असाइन करें या री-असाइन करें"</string>
     <string name="send_feedback" msgid="936698637869795473">"सुझाव भेजें"</string>
     <string name="launch_help" msgid="2607478763131952469">"सहायता केंद्र"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -470,7 +481,7 @@
     <string name="wifi_security_type_wpa" msgid="9205358644485448199">"WPA/WPA2 PSK"</string>
     <string name="wifi_security_type_eap" msgid="3948280751219829163">"802.1x EAP"</string>
     <string name="title_wifi_no_networks_available" msgid="3696700321170616981">"स्‍कैन हो रहा है…"</string>
-    <string name="title_wifi_could_not_save" msgid="7549912968719395764">"<xliff:g id="SSID">%1$s</xliff:g> का कॉन्फ़िगरेशन नहीं सहेज सका"</string>
+    <string name="title_wifi_could_not_save" msgid="7549912968719395764">"<xliff:g id="SSID">%1$s</xliff:g> का कॉन्फ़िगरेशन सेव नहीं किया जा सका"</string>
     <string name="title_wifi_could_not_connect" msgid="6654031057635481872">"<xliff:g id="SSID">%1$s</xliff:g> से कनेक्ट नहीं हो सका"</string>
     <string name="title_wifi_could_not_connect_timeout" msgid="7825788623604214601">"<xliff:g id="SSID">%1$s</xliff:g> नहीं ढूंढा जा सका"</string>
     <string name="title_wifi_could_not_connect_authentication_failure" msgid="6626386897327862432">"वाई-फ़ाई  पासवर्ड मान्य नहीं"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"हटाएं"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> को हटाना है?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"इससे सहेजे गए पासवर्ड सहित, इस नेटवर्क से कनेक्ट होने में उपयोग होने वाली जानकारी साफ़ हो जाती है"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" मोबाइल फ़ोन से क्यूआर कोड स्कैन करके, वाई-फ़ाई से जुड़ें और दिए गए निर्देशों का पालन करें.\n \n "<b>"Android फ़ोन"</b>" में, सेटिंग -&gt; नेटवर्क और इंटरनेट -&gt; वाई-फ़ाई -&gt; वाई-फ़ाई नेटवर्क चुनें -&gt; बेहतर -&gt; डिवाइस जोड़ें और \'क्यूआर कोड स्कैन करें\' पर जाएं."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" वाई-फ़ाई से कनेक्ट करने के लिए, मोबाइल फ़ोन से क्यूआर कोड स्कैन करें और दिए गए निर्देशों का पालन करें.\n \n "<b>"Android फ़ोन"</b>" में, सेटिंग -&gt; नेटवर्क और इंटरनेट -&gt; इंटरनेट -&gt; वाई-फ़ाई नेटवर्क चुनें -&gt; डिवाइस जोड़ें और \'क्यूआर कोड स्कैन करें\' पर जाएं."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"इस कार्रवाई को रद्द करने के लिए, \'वापस जाएं\' बटन दबाएं"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"वाई-फ़ाई से कनेक्ट करने के लिए क्यूआर कोड"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"डिवाइस के साथ Thread नेटवर्क के क्रेडेंशियल शेयर करें"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"अपने <xliff:g id="DEVICE">%1$s</xliff:g> के Thread नेटवर्क में कोई डिवाइस जोड़ने के लिए, डिवाइस ऐप्लिकेशन से इस क्यूआर कोड को स्कैन करें या शेयरिंग कोड डालें.\n \nध्यान दें: ये कोड इस्तेमाल करने से, डिवाइस ऐप्लिकेशन को इस Thread नेटवर्क में शामिल डिवाइसों को एडमिनिस्टर करने, मैनेज करने, और नए डिवाइस जोड़ने की अनुमति मिलती है. उन ऐप्लिकेशन के साथ कोड शेयर न करें जिन पर आपको भरोसा नहीं है.\n \nज़्यादा जानने के लिए, g.co/tv/thread पर जाएं"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"ठीक"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"जारी रखें"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"नेटवर्क बदलें"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"कॉन्फ़िगर करें"</string>
     <string name="captions_language" msgid="5905918439449912646">"भाषा"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"डिफ़ॉल्ट"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"आसानी से समझ आने वाली भाषा"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"आसानी से समझ आने वाले कैप्शन"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"लेख का आकार"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"कैप्शन की शैली"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"कस्‍टम विकल्प"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"लिखाई को बोली में बदलना"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"इंजन कॉन्फ़िगरेशन"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"पासवर्ड बोलें"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"सिस्टम ने ऐप्लिकेशन बंद कर दिए हैं"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"इन ऐप्लिकेशन को बंद कर दिया गया है, क्योंकि ये सिस्टम की मेमोरी पर बहुत ज़्यादा लोड डाल रहे थे:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"फ़िलहाल, कोई ऐप्लिकेशन बंद नहीं है"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"फ़िलहाल, यह ऐप्लिकेश बंद है. इसका फिर से इस्तेमाल करने के लिए इसे चालू करें."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"सिस्टम को ऐप्लिकेशन बंद करने की अनुमति दें"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"टीवी की इंटरनल मेमोरी का ज़्यादा इस्तेमाल न हो, इसके लिए ऐप्लिकेशन अपने-आप बंद हो जाते हैं."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"पसंदीदा इंजन"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"बोली दर"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"नमूना चलाएं"</string>
@@ -978,7 +1000,7 @@
     <string name="label_done_key" msgid="8576286462300373440">"हो गया"</string>
     <string name="wifi_setup_connection_success" msgid="3301901673876973474">"सफलतापूर्वक कनेक्ट हो गया"</string>
     <string name="wifi_setup_already_connected" msgid="2135251990280273625">"पहले से कनेक्ट है"</string>
-    <string name="wifi_setup_save_success" msgid="6862510218032734919">"सफलतापूर्वक सहेज लिया गया"</string>
+    <string name="wifi_setup_save_success" msgid="6862510218032734919">"कॉन्फ़िगरेशन सेव कर लिया गया"</string>
     <string name="device_apps_app_management_version" msgid="2119174719194899740">"वर्शन <xliff:g id="APP_VERSION">%1$s</xliff:g>"</string>
     <string name="device_apps_app_management_open" msgid="4249743535677261897">"खोलें"</string>
     <string name="device_apps_app_management_force_stop" msgid="4454221309989640309">"ज़बरदस्ती रोकें"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"बग रिपोर्ट कैप्‍चर की जा रही है"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"उपलब्ध वर्चुअल कीबोर्ड"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"कीबोर्ड प्रबंधित करें"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"फ़िज़िकल कीबोर्ड"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"कीबोर्ड का लेआउट चुनें"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"डिफ़ॉल्ट"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"अनुमति है"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"अनुमति नहीं है"</string>
     <string name="usage_access" msgid="3555037254084707746">"ऐप के इस्तेमाल से जुड़ा डेटा"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"ANGLE को OpenGL ES के डिफ़ॉल्ट ड्राइवर के तौर पर चालू करें"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"यह सुविधा एक्सपेरिमेंट के तौर पर उपलब्ध है. इसके लिए, आपको अपना डिवाइस फिर से चालू करना होगा."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"सिस्टम के OpenGL ES ड्राइवर को बदलने के लिए, डिवाइस को फिर से चालू करना होगा"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

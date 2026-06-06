@@ -47,6 +47,10 @@ android_library {
         "TvSettingsAPI",
         "androidx.lifecycle_lifecycle-runtime-ktx",
         "androidx.core_core-ktx",
+        "tvsettings_flags_lib",
+    ],
+    libs: [
+        "com.android.libraries.tv.tvsystem.stubs.system",
     ],
 }
 
@@ -73,6 +77,7 @@ android_library {
     use_resource_processor: false,
     flags_packages: [
         "android.app.supervision.flags-aconfig",
+        "android.media.tv.flags-aconfig",
     ],
 }
 
@@ -98,11 +103,13 @@ android_app {
     privileged: true,
     static_libs: [
         "TvSettingsStaticLibs",
+        "android.view.accessibility.flags-aconfig-java",
     ],
     // TODO(b/319716205): re-enable use_resource_processor
     use_resource_processor: false,
     flags_packages: [
         "android.app.supervision.flags-aconfig",
+        "android.media.tv.flags-aconfig",
     ],
 }
 
@@ -136,6 +143,7 @@ android_app {
     use_resource_processor: false,
     flags_packages: [
         "android.app.supervision.flags-aconfig",
+        "android.media.tv.flags-aconfig",
     ],
 }
 
@@ -148,6 +156,10 @@ android_app {
     },
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
@@ -183,6 +195,7 @@ android_app {
     use_resource_processor: false,
     flags_packages: [
         "android.app.supervision.flags-aconfig",
+        "android.media.tv.flags-aconfig",
     ],
 }
 
@@ -195,6 +208,10 @@ android_app {
     ],
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
@@ -222,5 +239,6 @@ android_app {
     use_resource_processor: false,
     flags_packages: [
         "android.app.supervision.flags-aconfig",
+        "android.media.tv.flags-aconfig",
     ],
 }

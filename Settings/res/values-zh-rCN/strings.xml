@@ -40,7 +40,7 @@
     <string name="hotwording_title" msgid="2606899304616599026">"“Ok Google”启动指令检测"</string>
     <string name="hotwording_summary" msgid="172570751256156407">"随时与语音助理对话"</string>
     <string name="screen_reader_service_title" msgid="2793165860447969975">"TalkBack（屏幕阅读器）"</string>
-    <string name="screen_reader_summary" msgid="515373097115748618">"屏幕阅读器“TalkBack”是一项无障碍功能，可通过大声朗读屏幕上的文字、菜单项和其他元素来帮助有视力障碍的用户，还可被设为与无障碍快捷方式一起使用。"</string>
+    <string name="screen_reader_summary" msgid="515373097115748618">"屏幕阅读器“TalkBack”是一项无障碍功能，可通过大声朗读屏幕上的文字、菜单项和其他元素来帮助有视力障碍的用户，还可被设为与无障碍功能快捷方式一起使用。"</string>
     <string name="header_category_device" msgid="3023893663454705969">"设备"</string>
     <string name="header_category_preferences" msgid="3738388885555798797">"偏好设置"</string>
     <string name="header_category_accessories" msgid="6479803330480847199">"遥控器和配件"</string>
@@ -93,7 +93,15 @@
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"允许 Google 的位置信息服务和其他应用扫描网络（即使 WLAN 已关闭）"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"随时都可扫描，允许 Google 的位置信息服务和其他应用扫描网络，即使 WLAN 已关闭"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread 网络"</string>
-    <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread 网络会在本地连接支持 Thread 的智能家居设备，从而提升效率和性能。\n\n此设置处于开启状态时，这部设备将创建或加入 Thread 网络。凭据将以不公开方式上传到云端，方便您日后更轻松地设置智能家居设备。\n\n此设置处于关闭状态时，这部设备将无法再与 Thread 网络中的其他设备通信。某些智能家居设备和服务可能无法按预期运行。\n\n您可前往 g.co/tv/thread 了解详情"</string>
+    <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread 网络会在本地连接支持 Thread 的智能家居设备，从而提升效率和性能。\n\n此设置处于开启状态时，这部设备将创建或加入 Thread 网络。凭证将以不公开方式上传到云端，方便您日后更轻松地设置智能家居设备。\n\n此设置处于关闭状态时，这部设备将无法再与 Thread 网络中的其他设备通信。某些智能家居设备和服务可能无法按预期运行。\n\n您可前往 g.co/tv/thread 了解详情"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"共享 Thread 网络凭证"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"与新设备共享 Thread 网络凭证，让它们加入 <xliff:g id="DEVICE">%1$s</xliff:g> 的 Thread 网络"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"获取新的访问码"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"代码将在 &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> 分 <xliff:g id="SECONDS">%2$02d</xliff:g> 秒&lt;/b&gt;后刷新"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"无法分享 Thread 凭据"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"使用设备配套应用扫描新二维码或输入新共享码"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"已共享 Thread 凭据"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"尚未将任何设备添加到 Thread 网络，但二维码已失效"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"要关闭 Thread 网络吗？"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"如果关闭此设置，某些智能家居设备和服务可能无法按预期运行。要继续吗？"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"更改能耗模式以启用 Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"采用 Dolby Digital Plus 的 Dolby Atmos"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"若要启用环绕声，请依次前往“设置”&gt;“遥控器和配件”&gt;“设置遥控器按钮”&gt;“音量控制”，然后选择除此设备之外的一个选项。"</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"注意：如果您的设备未正确报告其支持的格式，“自动”选项可能无法正常使用。"</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"自动"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"启用所有受支持的格式"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"已断开连接"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"您无权更改蓝牙设置。"</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"用于播放 TV 音频"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"设置自定义按钮"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"为按钮分配或重新分配功能"</string>
     <string name="send_feedback" msgid="936698637869795473">"发送反馈"</string>
     <string name="launch_help" msgid="2607478763131952469">"帮助中心"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -317,7 +328,7 @@
     <string name="disabled_by_administrator_summary" msgid="3420979957115426764">"不适用"</string>
     <string name="manage_device_admin" msgid="2719119510627926381">"设备管理"</string>
     <string name="number_of_device_admins_none" msgid="2734299122299837459">"没有运行中的应用"</string>
-    <string name="unlock_set_unlock_disabled_summary" msgid="108190334043671416">"由于管理员、加密策略或凭据存储的要求，您无法使用此选项"</string>
+    <string name="unlock_set_unlock_disabled_summary" msgid="108190334043671416">"由于管理员、加密策略或凭证存储的要求，您无法使用此选项"</string>
     <string name="enterprise_privacy_settings" msgid="8226765895133003202">"受管理设备的信息"</string>
     <string name="enterprise_privacy_settings_summary_generic" msgid="5719549523275019419">"由贵单位管理的更改和设置"</string>
     <string name="enterprise_privacy_settings_summary_with_name" msgid="2866704039759872293">"由“<xliff:g id="ORGANIZATION_NAME">%s</xliff:g>”管理的更改和设置"</string>
@@ -346,9 +357,9 @@
     <string name="enterprise_privacy_always_on_vpn_personal" msgid="6996782365866442280">"已在您的个人资料中开启“始终开启的 VPN”"</string>
     <string name="enterprise_privacy_always_on_vpn_work" msgid="3674119583050531071">"已在您的工作资料中开启“始终开启的 VPN”"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="2818848848337527780">"已设置全局 HTTP 代理"</string>
-    <string name="enterprise_privacy_ca_certs_device" msgid="975646846291012452">"可信凭据"</string>
-    <string name="enterprise_privacy_ca_certs_personal" msgid="7641368559306519707">"您个人资料中的可信凭据"</string>
-    <string name="enterprise_privacy_ca_certs_work" msgid="2905939250974399645">"您工作资料中的可信凭据"</string>
+    <string name="enterprise_privacy_ca_certs_device" msgid="975646846291012452">"可信凭证"</string>
+    <string name="enterprise_privacy_ca_certs_personal" msgid="7641368559306519707">"您个人资料中的可信凭证"</string>
+    <string name="enterprise_privacy_ca_certs_work" msgid="2905939250974399645">"您工作资料中的可信凭证"</string>
     <string name="enterprise_privacy_number_ca_certs" msgid="5918439861975410142">"{count,plural, =1{# 个 CA 证书}other{# 个 CA 证书}}"</string>
     <string name="enterprise_privacy_lock_device" msgid="3140624232334033641">"管理员可以锁定设备及重置密码"</string>
     <string name="enterprise_privacy_wipe_device" msgid="1714271125636510031">"管理员可以删除所有设备数据"</string>
@@ -495,11 +506,14 @@
     <string name="wifi_connecting" msgid="4234341255109283018">"正在连接到“<xliff:g id="SSID">%1$s</xliff:g>”"</string>
     <string name="wifi_saving" msgid="320653339670641708">"正在保存“<xliff:g id="SSID">%1$s</xliff:g>”的配置"</string>
     <string name="wifi_connect" msgid="2206086690065242121">"连接"</string>
-    <string name="wifi_forget_network" msgid="1347484611969041359">"取消保存"</string>
+    <string name="wifi_forget_network" msgid="1347484611969041359">"移除"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"要取消保存“<xliff:g id="SSID">%1$s</xliff:g>”吗？"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"这将清除用于连接至此网络的信息（包括已保存的密码）"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" 如要加入 WLAN，请使用手机扫描二维码，然后按照说明操作。\n \n在 "<b>"Android 手机"</b>"中，依次转到“设置”-&gt;“网络和互联网”-&gt;“WLAN”-&gt; 选择所需 WLAN -&gt;“高级”-&gt;“添加设备”，然后扫描二维码。"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" 如要加入 WLAN，请使用手机扫描二维码，然后按照说明操作。\n\n在 "<b>"Android 手机"</b>"中，依次前往“设置”-&gt;“网络和互联网”-&gt;“互联网”-&gt; 选择所需 WLAN -&gt;“添加设备”，然后扫描二维码。"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"按返回按钮即可取消"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"用于连接 Wi-Fi 的二维码"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"与设备共享 Thread 凭据"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"如要将设备添加到 <xliff:g id="DEVICE">%1$s</xliff:g> 的 Thread 网络，请使用设备配套应用扫描此二维码或输入共享码。\n\n注意：设备配套应用可使用上述验证码来配置、管理此 Thread 网络以及向其中添加设备。请勿将验证码提供给您不信任的应用。\n\n如需了解详情，请访问 g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"确定"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"继续"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"更改网络"</string>
@@ -657,7 +671,7 @@
     <string name="microphone_physical_privacy_enabled_title" msgid="6135130916399886772">"已禁用麦克风使用权限"</string>
     <string name="microphone_physical_privacy_enabled_text" msgid="401238365312924088">"若要取消禁用，请将设备上的隐私保护开关移到“麦克风已启用”位置，以允许使用麦克风。"</string>
     <string name="camera" msgid="1226671478936288283">"摄像头"</string>
-    <string name="camera_toggle_title" msgid="5566469574224956142">"摄像头使用权限"</string>
+    <string name="camera_toggle_title" msgid="5566469574224956142">"相机权限"</string>
     <string name="open_camera_permissions" msgid="301360297337141591">"应用的摄像头使用权限"</string>
     <string name="camera_physical_privacy_enabled_title" msgid="1944155695921165511">"已禁用摄像头使用权限"</string>
     <string name="camera_physical_privacy_enabled_text" msgid="6692088634676282779">"若要取消禁用，请将设备上的隐私保护开关移到“摄像头已启用”位置，以允许使用摄像头。"</string>
@@ -732,11 +746,11 @@
     <string name="palette_color_blue" msgid="8836682634988540630">"蓝色"</string>
     <string name="palette_color_purple" msgid="2123828754639683555">"紫色"</string>
     <string name="palette_color_gray" msgid="4014534773994261194">"灰色"</string>
-    <string name="accessibility_shortcut" msgid="5856158637840030531">"无障碍快捷方式"</string>
-    <string name="accessibility_shortcut_enable" msgid="6603542432267329986">"启用无障碍快捷方式"</string>
+    <string name="accessibility_shortcut" msgid="5856158637840030531">"无障碍功能快捷方式"</string>
+    <string name="accessibility_shortcut_enable" msgid="6603542432267329986">"启用无障碍功能快捷方式"</string>
     <string name="accessibility_shortcut_service" msgid="2053250146891420311">"快捷方式服务"</string>
     <string name="keyboard_accessibility" msgid="7849649126112178029">"键盘无障碍功能"</string>
-    <string name="accessibility_shortcut_off" msgid="8942290125694882338">"无障碍快捷方式：关闭"</string>
+    <string name="accessibility_shortcut_off" msgid="8942290125694882338">"无障碍功能快捷方式：关闭"</string>
     <string name="accessibility_shortcut_description" msgid="2050424178481510046">"开启这项快捷方式后，同时按下返回和向下按钮 3 秒钟即可启动无障碍功能。"</string>
     <string name="accessibility_timeout" msgid="6238669374985731114">"等待操作的时长（无障碍功能超时）"</string>
     <string name="accessibility_timeout_summary" msgid="5365359228570110804">"调整需要采取操作的消息时长"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"配置"</string>
     <string name="captions_language" msgid="5905918439449912646">"语言"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"默认"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"易读字幕"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"字幕简化处理，更加易于理解"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"文字大小"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"字幕样式"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"自定义选项"</string>
@@ -792,7 +808,7 @@
     <string name="color_yellow" msgid="3519470952904560404">"黄色"</string>
     <string name="color_magenta" msgid="2377854703399624607">"紫红色"</string>
     <string name="accessibility_toggle_audio_description_preference_title" msgid="933923296129403548">"语音描述"</string>
-    <string name="accessibility_audio_description_summary" msgid="2027813223650517036">"以语音的形式描述当前画面呈现的内容（仅限支持该设置的电影或电视节目）"</string>
+    <string name="accessibility_audio_description_summary" msgid="2027813223650517036">"用语音描述当前画面内容（仅限支持该设置的电影或电视节目）"</string>
     <string name="system_accessibility_status" msgid="8504842254080682515">"启用"</string>
     <string name="system_accessibility_config" msgid="4820879735377962851">"配置"</string>
     <string name="system_accessibility_service_on_confirm_title" msgid="4547924421106540376">"要使用<xliff:g id="SERVICE">%1$s</xliff:g>吗？"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"文字转语音"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"引擎配置"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"说出密码"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"被系统停用的应用"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"以下应用已停用，因为它们给系统的内部存储空间带来了过重负担："</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"目前没有被停用的应用"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"目前已停用。开启即可再次使用此应用。"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"允许系统停用应用"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"自动停用应用，以保护电视的内部存储空间免受过度损耗。"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"首选引擎"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"语速"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"播放示例"</string>
@@ -838,8 +860,8 @@
     <string name="system_show_hardware_layer" msgid="5833664339844452290">"显示硬件层"</string>
     <string name="system_show_gpu_overdraw" msgid="5073007513540516704">"显示GPU过度绘制"</string>
     <string name="system_show_surface_updates" msgid="7680759813613585278">"显示面 (surface) 更新"</string>
-    <string name="system_window_animation_scale" msgid="685477540250939659">"窗口动画缩放"</string>
-    <string name="system_transition_animation_scale" msgid="7266380208347453619">"过渡动画缩放"</string>
+    <string name="system_window_animation_scale" msgid="685477540250939659">"窗口动画速度"</string>
+    <string name="system_transition_animation_scale" msgid="7266380208347453619">"过渡动画速度"</string>
     <string name="system_animator_duration_scale" msgid="3829445237130423625">"Animator 时长缩放"</string>
     <string name="system_strict_mode_enabled" msgid="7392183793064579588">"启用严格模式"</string>
     <string name="system_profile_gpu_rendering" msgid="1113416260742329348">"GPU 渲染模式分析"</string>
@@ -854,7 +876,7 @@
     <string name="system_desc_usb_debugging" msgid="5672275208185222785">"连接 USB 后开启调试模式"</string>
     <string name="system_desc_wait_for_debugger" msgid="7213496668606417691">"被调试的应用会在执行前等待附加调试程序"</string>
     <string name="system_desc_show_layout_bounds" msgid="5275008598296135852">"显示剪裁边界、边距等"</string>
-    <string name="system_desc_show_gpu_view_updates" msgid="9088343415389734854">"使用 GPU 进行绘图时闪烁显示窗口中的视图"</string>
+    <string name="system_desc_show_gpu_view_updates" msgid="9088343415389734854">"窗口中的视图在通过 GPU 更新时会闪烁显示"</string>
     <string name="system_desc_show_hardware_layer" msgid="3483713991865249527">"硬件层更新时闪烁绿色"</string>
     <string name="system_desc_show_gpu_overdraw" msgid="74019834911598588">"从最优到最差依次显示为：蓝色、绿色、淡红色、红色"</string>
     <string name="system_desc_show_surface_updates" msgid="4018685547515133353">"窗口中的面(surface)更新时全部闪烁"</string>
@@ -876,12 +898,12 @@
     <string name="enable_opengl_traces_none" msgid="4718084947494592040">"无"</string>
   <string-array name="animation_scale_entries">
     <item msgid="5408992662476056082">"关闭动画"</item>
-    <item msgid="6818290063799857019">"动画缩放 0.5x"</item>
-    <item msgid="8257959452691080724">"动画缩放 1x"</item>
-    <item msgid="4781052272686018414">"动画缩放 1.5x"</item>
-    <item msgid="2272016945160227610">"动画缩放 2x"</item>
-    <item msgid="5015441793276576312">"动画缩放 5x"</item>
-    <item msgid="1290233583371556415">"动画缩放 10x"</item>
+    <item msgid="6818290063799857019">"动画速度 0.5x"</item>
+    <item msgid="8257959452691080724">"动画速度 1x"</item>
+    <item msgid="4781052272686018414">"动画速度 1.5x"</item>
+    <item msgid="2272016945160227610">"动画速度 2x"</item>
+    <item msgid="5015441793276576312">"动画速度 5x"</item>
+    <item msgid="1290233583371556415">"动画速度 10x"</item>
   </string-array>
     <string name="track_frame_time_off" msgid="8845064783618702239">"关闭"</string>
     <string name="track_frame_time_bars" msgid="5841531515222229632">"在屏幕上显示为条形图"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"正在获取错误报告"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"可用的虚拟键盘"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"管理键盘"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"实体键盘"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"选择键盘布局"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"默认"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"允许"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"不允许"</string>
     <string name="usage_access" msgid="3555037254084707746">"应用使用情况数据"</string>
@@ -1104,7 +1129,7 @@
     <string name="write_settings_off" msgid="6730113471695092167">"否"</string>
     <string name="manage_external_storage_title" msgid="8139593207533811077">"所有文件访问权限"</string>
     <string name="permit_manage_external_storage" msgid="1776899171934627417">"授予管理所有文件的权限"</string>
-    <string name="allow_manage_external_storage_description" msgid="4288250228151617611">"允许此应用读取、修改和删除此设备或任何已连接存储卷上的所有文件。如果您授予该权限，应用无需明确通知您即可访问文件。"</string>
+    <string name="allow_manage_external_storage_description" msgid="4288250228151617611">"允许此应用读取、修改和删除此设备或任何已连接的存储设备上的所有文件。如果您授予该权限，应用无需明确通知您即可访问文件。"</string>
     <string name="picture_in_picture_title" msgid="2636935591386702348">"画中画"</string>
     <string name="picture_in_picture_app_detail_switch" msgid="3688997906817583854">"允许进入画中画模式"</string>
     <string name="picture_in_picture_empty_text" msgid="4370198922852736600">"已安装的应用均不支持画中画功能"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"启用 ANGLE 作为默认 OpenGL ES 驱动程序"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"这是实验性功能，需要重启。"</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"必须重启才能更改系统 OpenGL ES 驱动程序"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

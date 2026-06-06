@@ -36,9 +36,23 @@
     <item android:color="@color/tp_preference_switch_track_off_focused_disabled_color"
         app:disabledButFocusable="true"
         android:state_focused="true"/>
-    <item android:color="@color/tp_preference_switch_track_on_default_disabled_color"
-        app:disabledButFocusable="true"
+    <item android:color="@color/tp_preference_switch_track_on_focused_color"
+        app:disabledButFocusable="false"
+        android:state_hovered="true"
+        android:state_enabled="true"
         android:state_checked="true"/>
+    <item android:color="@color/tp_preference_switch_track_off_focused_color"
+        app:disabledButFocusable="false"
+        android:state_hovered="true"
+        android:state_enabled="true"/>
+    <item android:color="@color/tp_preference_switch_track_on_focused_disabled_color"
+        app:disabledButFocusable="true"
+        android:state_hovered="true"
+        android:state_enabled="true"
+        android:state_checked="true"/>
+    <item android:color="@color/tp_preference_switch_track_off_focused_disabled_color"
+        app:disabledButFocusable="true"
+        android:state_focused="true"/>
     <item
         app:disabledButFocusable="true"
         android:color="@color/tp_preference_switch_track_off_default_disabled_color" />

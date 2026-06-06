@@ -103,6 +103,8 @@ public class ChooseSecurityState implements State {
             mUserChoiceInfo.put(UserChoiceInfo.SECURITY, (int) action.getId());
             if (action.getId() == AccessPoint.SECURITY_NONE || action.getId() == AccessPoint.SECURITY_OWE) {
                 mStateMachine.getListener().onComplete(this, StateMachine.OPTIONS_OR_CONNECT);
+            } else if (action.getId() == AccessPoint.SECURITY_EAP) {
+                mStateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
             } else {
                 mStateMachine.getListener().onComplete(this, StateMachine.CONTINUE);
             }

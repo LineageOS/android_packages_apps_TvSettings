@@ -38,7 +38,7 @@
     <string name="header_category_general_settings" msgid="3897615781153506434">"Ezarpen orokorrak"</string>
     <string name="dismiss_suggestion" msgid="6200814545590126814">"Baztertu iradokizuna"</string>
     <string name="hotwording_title" msgid="2606899304616599026">"\"Hey Google\" hautematea"</string>
-    <string name="hotwording_summary" msgid="172570751256156407">"Hitz egin ahozko laguntzarekin edonoiz"</string>
+    <string name="hotwording_summary" msgid="172570751256156407">"Hitz egin ahozko laguntzailearekin edonoiz"</string>
     <string name="screen_reader_service_title" msgid="2793165860447969975">"Talkback (pantaila-irakurgailua)"</string>
     <string name="screen_reader_summary" msgid="515373097115748618">"Pantaila irakurtzeko erabilerraztasun-eginbide bat da TalkBack. Ikusmen-akatsak dituzten erabiltzaileentzat lagungarria da, pantailako testua, menuetako aukerak eta bestelako elementuak ozen irakurtzen dituelako. Halaber, erabilerraztasun-lasterbideekin erabiltzeko konfigura daiteke."</string>
     <string name="header_category_device" msgid="3023893663454705969">"Gailua"</string>
@@ -63,7 +63,7 @@
     <string name="privacy_device_settings_category" msgid="5018334603278648524">"Gailuaren ezarpenak"</string>
     <string name="privacy_account_settings_category" msgid="5786591549945777400">"Kontuaren ezarpenak"</string>
     <string name="privacy_device_lock_settings_title" msgid="2859882209591786575">"Gailuaren blokeoa"</string>
-    <string name="privacy_assistant_settings_title" msgid="7733038236847179927">"Ahozko laguntza"</string>
+    <string name="privacy_assistant_settings_title" msgid="7733038236847179927">"Ahozko laguntzailea"</string>
     <string name="privacy_purchases_settings_title" msgid="6490965297061569673">"Ordainketa eta erosketak"</string>
     <string name="privacy_app_settings_category" msgid="858250971978879266">"Aplikazioaren ezarpenak"</string>
     <string name="privacy_category_summary" msgid="3534434883380511043">"Kokapena, erabilera eta diagnosikoak, iragarkiak"</string>
@@ -73,7 +73,7 @@
     <string name="account_sync" msgid="4315295293211313989">"Aukeratu sinkronizatutako aplikazioak"</string>
     <string name="sync_now" msgid="4335217984374620551">"Sinkronizatu"</string>
     <string name="sync_in_progress" msgid="8081367667406185785">"Sinkronizatzen…"</string>
-    <string name="last_synced" msgid="8371967816955123864">"Azken sinkronizazioa: <xliff:g id="TIME">%1$s</xliff:g>"</string>
+    <string name="last_synced" msgid="8371967816955123864">"Azken sinkronizatze-data: <xliff:g id="TIME">%1$s</xliff:g>"</string>
     <string name="sync_disabled" msgid="6652778349371079140">"Desgaituta"</string>
     <string name="account_remove" msgid="8456848988853890155">"Kendu kontua"</string>
     <string name="account_remove_failed" msgid="5654411101098531690">"Ezin da kendu kontua"</string>
@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Bilaketa beti erabilgarri: utzi Google-ren kokapen-zerbitzuari eta beste aplikazioei sareak bilatzen, wifi-konexioa desaktibatuta egon arren."</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread sarea"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread sareak lokalki konektatzen ditu Thread darabilten gailu domotikoak, eraginkortasuna eta errendimendua indartuz.\n\nAktibatuta dagoenean, gailuak Thread sare bat sortuko du, edo bertara konektatuko da. Kredentzialak hodeian kargatuko dira, modu pribatuan, etorkizunean gailu domotikoak errazago konfiguratu ahal izateko.\n\nDesaktibatuta dagoenean, gailua ezin izango da komunikatu Thread sareko beste gailuekin. Baliteke zerbitzu eta gailu domotiko batzuek espero bezala ez funtzionatzea.\n\nLortu informazio gehiago g.co/tv/thread helbidean"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Partekatu Thread sarerako kredentzialak"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Partekatu Thread sareko kredentzialak gailu berriekin, <xliff:g id="DEVICE">%1$s</xliff:g> gailuaren Thread sarean sar daitezen"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Lortu beste kode bat"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"&lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min eta <xliff:g id="SECONDS">%2$02d</xliff:g> s barru&lt;/b&gt; freskatuko da kodea"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Ezin dira partekatu Thread-eko kredentzialak"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Eskaneatu QR kode berria edo idatzi partekatzeko kode berria gailuaren aplikazioan"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Partekatu dira Thread-eko kredentzialak"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Thread sarean gailurik gehitu aurretik iraungi da kodea"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Thread sarea desaktibatu nahi duzu?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Desaktibatzen baduzu, baliteke zerbitzu eta gailu domotiko batzuek espero bezala ez funtzionatzea. Aurrera egin nahi duzu?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Thread gaitzeko, aldatu energiaren modua"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos, Dolby Digital Plus-ekin"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Soinu inguratzailea gaitzeko, joan Ezarpenak &gt; Urruneko kontrolagailuak eta osagarriak &gt; Konfiguratu urruneko kontrolagailuaren botoiak &gt; Bolumenaren kontrola atalera eta hautatu gailu hau ez den aukera bat."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Oharra: baliteke Automatikoa aukerak ez funtzionatzea gailuak ez badu behar bezala jakinarazten zein formatu onartzen dituen."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatikoa"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Gaitu onartzen diren formatu guztiak"</string>
@@ -272,7 +281,7 @@
     <string name="connected_devices_slice_pref_title" msgid="6761921505544005991">"Urruneko kontrolagailuak eta osagarriak"</string>
     <string name="bluetooth_toggle_title" msgid="3808904783456336104">"Bluetootha"</string>
     <string name="bluetooth_toggle_confirmation_dialog_title" msgid="3906746631391295717">"Desaktibatu Bluetootha"</string>
-    <string name="bluetooth_toggle_confirmation_dialog_summary" msgid="2129842434432539594">"Bluetootha desaktibatuta badago, ezingo duzu atzitu Ahozko laguntza urruneko kontrolagailuaren bidez."</string>
+    <string name="bluetooth_toggle_confirmation_dialog_summary" msgid="2129842434432539594">"Bluetootha desaktibatuta badago, ezingo duzu atzitu Ahozko laguntzailea urruneko kontrolagailuaren bidez."</string>
     <string name="bluetooth_pair_accessory" msgid="5508750142754420984">"Parekatu osagarria"</string>
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Osagarriak"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Urruneko kontrolagailua"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Deskonektatuta"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Ez daukazu Bluetootharen ezarpenak aldatzeko baimenik."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Erabili telebistaren audio gisa"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Konfiguratu botoi pertsonalizagarria"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Esleitu eginbide bat botoiari edo aldatu aurrez esleitutakoa"</string>
     <string name="send_feedback" msgid="936698637869795473">"Bidali oharrak"</string>
     <string name="launch_help" msgid="2607478763131952469">"Laguntza-zentroa"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -441,7 +452,7 @@
     <string name="title_random_mac_settings" msgid="6685812569356353378">"Pribatutasuna"</string>
   <string-array name="random_mac_settings_entries">
     <item msgid="3457228452595715533">"Erabili ausazko MAC helbide bat (lehenetsia)"</item>
-    <item msgid="2490415280467390067">"Erabili gailuaren MAC helbidea"</item>
+    <item msgid="2490415280467390067">"Erabili gailuaren MACa"</item>
   </string-array>
     <string name="mac_address_not_available" msgid="2992935344891853369">"Ez dago erabilgarri"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Ausaz aukeratutako MAC helbidea"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Ahaztu"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ahaztu nahi duzu?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Sarera konektatzeko erabilitako informazioa garbituko da, gordetako pasahitza barne"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Konektatu wifi-sarera telefono mugikorrarekin QR kodea eskaneatuz, eta jarraitu argibideei.\n \n "<b>"Android telefono"</b>" batean, sakatu Ezarpenak -&gt; Sareak eta Internet -&gt; Wifia -&gt; Hautatu wifi-sarea -&gt; Aurreratuak -&gt; Gehitu gailu bat, eta, ondoren, eskaneatu QR kodea."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Konektatu wifi-sarera telefono mugikorrarekin QR kodea eskaneatuz, eta jarraitu argibideei.\n \n "<b>"Android-eko telefono"</b>" batean, sakatu Ezarpenak -&gt; Sareak eta Internet -&gt; Internet -&gt; Hautatu wifi-sare bat -&gt; Gehitu gailu bat, eta, ondoren, eskaneatu QR kodea."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Bertan behera uzteko, sakatu Atzera botoia"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wifira konektatzeko QR kodea"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Partekatu Thread-eko kredentzialak gailuarekin"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"<xliff:g id="DEVICE">%1$s</xliff:g> gailuaren Thread sarean gailu bat gehitzeko, erabili gailuaren aplikazioa QR kode hau eskaneatzeko edo idatzi partekatze-kodea.\n \nOharra: kode horiek erabiliz gero, gailuaren aplikazioak Thread sare hau administratu eta kudeatu ahalko du, baita bertan gailuak gehitu ere. Ez partekatu koderik fidagarritzat jotzen ez dituzun aplikazioekin.\n \nLortu informazio gehiago g.co/tv/thread helbidean."</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"Ados"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Egin aurrera"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Aldatu sarea"</string>
@@ -662,11 +676,11 @@
     <string name="camera_physical_privacy_enabled_title" msgid="1944155695921165511">"Kamerarako sarbidea blokeatuta dago"</string>
     <string name="camera_physical_privacy_enabled_text" msgid="6692088634676282779">"Hura desblokeatzeko, ezarri gailuaren pribatutasun-etengailua kamera aktibatuta egon dadin, kamerarako sarbidea emateko."</string>
     <string name="mic_toggle_info_title" msgid="1086545614315873599">"Mikrofonoa erabiltzeko baimena: <xliff:g id="SENSOR_STATE">%s</xliff:g>"</string>
-    <string name="mic_toggle_info_content" msgid="4435018638934578695">"Aktibatuta dagoenean, mikrofonoa erabiltzeko baimena duten aplikazio eta zerbitzu guztiek hura atzitu ahal izango dute.\n\nDesaktibatuta dagoenean, aldiz, ezein aplikaziok edo zerbitzuk ezingo du atzitu mikrofonoa. Alabaina, baliteke ahozko laguntzarekin hitz egin ahal izatea halere. Horretarako, sakatu Ahozko laguntza atzitzeko botoia urruneko kontrolagailuan.\n\nBaliteke telebistarekin komunikatzeko protokolo pertsonalizatuak erabiltzen dituzten audio-gailuek ezarpenaren eragina ez jasatea."</string>
+    <string name="mic_toggle_info_content" msgid="4435018638934578695">"Aktibatuta dagoenean, mikrofonoa erabiltzeko baimena duten aplikazio eta zerbitzu guztiek hura atzitu ahal izango dute.\n\nDesaktibatuta dagoenean, aldiz, ezein aplikaziok edo zerbitzuk ezingo du atzitu mikrofonoa. Alabaina, baliteke ahozko laguntzailearekin hitz egin ahal izatea halere. Horretarako, sakatu Ahozko laguntzailea atzitzeko botoia urruneko kontrolagailuan.\n\nBaliteke telebistarekin komunikatzeko protokolo pertsonalizatuak erabiltzen dituzten audio-gailuek ezarpenaren eragina ez jasatea."</string>
     <string name="mic_remote_toggle_on_info_title" msgid="8503441878870972046">"Urruneko kontrolagailuaren mikrofonoa gaituta dago"</string>
-    <string name="mic_remote_toggle_on_info_content" msgid="2349197575836972081">"Ahozko laguntzak urruneko kontrolagailuaren mikrofonoa atzi dezake. Ahozko laguntzarekin hitz egiteko, sakatu Ahozko laguntza atzitzeko botoia urruneko kontrolagailuan."</string>
+    <string name="mic_remote_toggle_on_info_content" msgid="2349197575836972081">"Ahozko laguntzaileak urruneko kontrolagailuaren mikrofonoa atzi dezake. Ahozko laguntzailearekin hitz egiteko, sakatu Ahozko laguntzailea atzitzeko botoia urruneko kontrolagailuan."</string>
     <string name="mic_remote_toggle_off_info_title" msgid="4902909833546393713">"Urruneko kontrolagailuaren mikrofonoa desgaituta dago"</string>
-    <string name="mic_remote_toggle_off_info_content" msgid="7102410903448065152">"Ezingo duzu hitz egin ahozko laguntzarekin urruneko kontrolagailua erabilita. Ahozko laguntza atzitzeko botoia erabili ahal izateko, gaitu mikrofonorako sarbidea."</string>
+    <string name="mic_remote_toggle_off_info_content" msgid="7102410903448065152">"Ezingo duzu hitz egin ahozko laguntzailearekin urruneko kontrolagailua erabilita. Ahozko laguntzailea atzitzeko botoia erabili ahal izateko, gaitu mikrofonorako sarbidea."</string>
     <string name="camera_toggle_info_title" msgid="3871317082313736088">"Kamera erabiltzeko baimena: <xliff:g id="SENSOR_STATE">%s</xliff:g>"</string>
     <string name="camera_toggle_info_content" msgid="2999965953853204003">"Aktibatuta dagoenean, gailu honetako edozein kamera atzitu ahalko dute horretarako baimena daukaten aplikazio eta zerbitzu guztiek.\n\nEzarpen honek ez die eragingo protokolo pertsonalizatu bat daukaten kamera periferikoei."</string>
     <string name="sensor_toggle_info_on" msgid="4013827154639541427">"piztuta"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfiguratu"</string>
     <string name="captions_language" msgid="5905918439449912646">"Hizkuntza"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Lehenetsia"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Irakurterrazak"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Azpititulu sinpleagoak, errazago ulertzeko"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Testuaren tamaina"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Azpitituluen estiloa"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Aukera pertsonalizatuak"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Testua ahots bihurtzeko eginbidea"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Motorraren konfigurazioa"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Esan pasahitzak"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Sistemak desgaitutako aplikazioak"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Aplikazio hauek desgaitu egin dira, sistemaren barneko memorian gehiegizko karga eragiten zutelako:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ez dago aplikaziorik desgaituta une honetan"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Une honetan desgaituta dago. Aktiba ezazu aplikazioa berriro erabiltzeko."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Eman aplikazioak desgaitzeko baimena sistemari"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Desgaitu aplikazioak automatikoki telebistaren barneko memoria gehiegi ez higatzeko."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Bilatzaile hobetsia"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Hizketaren abiadura"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Erreproduzitu lagina"</string>
@@ -1031,7 +1053,7 @@
     <string name="device_energy_saver_validation_attentive" msgid="1461105528087097435">"\"Zerbait ikusi bitartean\" izeneko tenporizadoreak \"Inaktibo dagoenean\" izenekoak baino luzeagoa izan behar du"</string>
     <string name="limit_network_in_standby_toggle_title" msgid="6587185599397355336">"Mugatu sarerako konexioak egonean moduan"</string>
     <string name="limit_network_in_standby_toggle_summary" msgid="9127792748675581174">"Energia gutxiago kontsumitzen du egonean moduan"</string>
-    <string name="limit_network_in_standby_toggle_info" msgid="7442334081757762718">"Egonean moduan, telebista ez da sarera konektatuta egongo eguneratze automatikoak jasotzeko ez bada. Horrela energia gutxiago kontsumituko du, baina ezingo dituzu erabili funtzioetako batzuk; esate baterako Cast eta Ahozko laguntza."</string>
+    <string name="limit_network_in_standby_toggle_info" msgid="7442334081757762718">"Egonean moduan, telebista ez da sarera konektatuta egongo eguneratze automatikoak jasotzeko ez bada. Horrela energia gutxiago kontsumituko du, baina ezingo dituzu erabili funtzioetako batzuk; esate baterako Cast eta ahozko laguntzailea."</string>
     <string name="limit_network_in_standby_confirm_title" msgid="789232987058850322">"Eman egonean moduan sarera konektatuta egoteko baimena"</string>
     <string name="limit_network_in_standby_confirm_message" msgid="7176699480768019689">"Egonean moduan sarera konektatuta egoteko baimena emanez gero, energia gehiago kontsumituko da."</string>
     <string name="backup_configure_account_default_summary" msgid="2170733614341544296">"Ez dago babeskopiak gordetzen dituen aplikaziorik"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Akatsen txostena sortzen"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teklatu birtual erabilgarriak"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Kudeatu teklatuak"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Teklatu fisikoa"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Aukeratu teklatuaren diseinua"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Lehenetsia"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Baimenduta dauka aukera"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ez dauka baimenduta aukera"</string>
     <string name="usage_access" msgid="3555037254084707746">"Aplikazioen erabilera-datuak"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Gaitu ANGLE OpenGL ES-ren kontrolatzaile lehenetsi gisa"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Esperimentala; berrabiarazi egin behar da."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Berrabiarazi egin behar da OpenGL ES-ren kontrolatzailea (sistemarena) aldatzeko"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

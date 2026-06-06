@@ -60,6 +60,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SET_PREFERRED_APPLICATIONS"/>
     <uses-permission android:name="android.permission.SUGGEST_MANUAL_TIME_AND_ZONE"/>
+    <uses-permission android:name="android.permission.SET_KEYBOARD_LAYOUT"/>
     <uses-permission android:name="android.permission.SET_TIME"/>
     <uses-permission android:name="android.permission.SET_TIME_ZONE"/>
     <uses-permission android:name="android.permission.USE_RESERVED_DISK"/>
@@ -75,6 +76,7 @@
     <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
     <uses-permission android:name="android.permission.SET_UNRESTRICTED_KEEP_CLEAR_AREAS"/>
     <uses-permission android:name="android.permission.THREAD_NETWORK_PRIVILEGED"/>
+    <uses-permission android:name="com.android.tv.permission.CONTROL_TV_WATCHDOG_CONFIG" />
 
     <!-- Permissions for reading network change related data. -->
     <permission
@@ -92,8 +94,7 @@
          android:label="@string/settings_app_name"
          android:supportsRtl="true"
          android:theme="@style/Theme.Settings"
-         android:enableOnBackInvokedCallback="false"
-         android:usesCleartextTraffic="true">
+         android:enableOnBackInvokedCallback="false" android:networkSecurityConfig="@xml/network_security_config">
 
         <activity
             android:name=".MainSettings"
@@ -217,6 +218,15 @@
                 <action android:name="com.android.settings.wifi.action.ADD_WIFI_NETWORK"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".connectivity.thread.ShareThreadNetworkActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/TvSettingsConnectivityTheme">
         </activity>
 
         <!-- The other application needs to define the similar custom permission in its manifest
@@ -533,8 +543,7 @@
 
         <activity
             android:name=".supervision.SupervisionDashboardActivity"
-            android:exported="true"
-            android:featureFlag="android.app.supervision.flags.enable_supervision_settings_screen">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.settings.SUPERVISION_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -778,7 +787,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:launchMode="singleTask"
-            android:permission="android.permission.BLUETOOTH_CONNECT"
+            android:permission="android.permission.BLUETOOTH_PRIVILEGED"
             android:persistableMode="persistNever"
             android:showWhenLocked="true"
             android:taskAffinity=""
@@ -1312,7 +1321,8 @@
         <provider
             android:name=".accessories.ConnectedDevicesSliceProvider"
             android:authorities="com.android.tv.settings.accessories.sliceprovider"
-            android:exported="true">
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.app.slice.category.SLICE"/>
@@ -1402,6 +1412,12 @@
                 <action android:name="com.android.tv.settings.ENERGY_MODES_PROVIDER"/>
             </intent-filter>
         </provider>
+
+        <provider
+            android:name=".customization.CustomizationContentProvider"
+            android:authorities="com.android.tv.settings.customization"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
 
         <activity
             android:name=".device.eco.EnergyModesActivity"

@@ -17,6 +17,7 @@ android_robolectric_test {
     srcs: [
         "src/**/*.java",
         "src/**/*.kt",
+        ":TwoPanelSettingsLibTests",
     ],
 
     libs: ["services.core"],
@@ -28,6 +29,7 @@ android_robolectric_test {
         "Settings-robo-testutils",
         "androidx.test.core",
         "androidx.test.ext.junit",
+        "flag-junit",
     ],
 
     java_resource_dirs: ["config"],
@@ -37,6 +39,8 @@ android_robolectric_test {
     test_options: {
         timeout: 36000,
     },
+
+    test_suites: ["general-tests"],
 
     strict_mode: false,
 }

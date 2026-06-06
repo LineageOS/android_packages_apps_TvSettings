@@ -16,5 +16,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
   <item android:drawable="@color/tp_dialog_scrollbar_color"
       android:state_focused="true"/>
+  <item android:drawable="@color/tp_dialog_scrollbar_color"
+      android:state_hovered="true" android:state_enabled="true"/>
   <item android:drawable="@android:color/transparent" />
 </selector>

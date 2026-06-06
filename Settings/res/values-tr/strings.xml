@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Tarama her zaman kullanılabilir, Kablosuz özelliği kapalıyken dahi Google\'ın konum hizmetinin ve diğer uygulamaların ağları taramasına izin verir."</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread ağı"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread ağı, Thread özellikli akıllı ev cihazlarını yerel olarak bağlayarak verimliliği ve performansı artırır.\n\nBu cihaz, açıldığında Thread ağı oluşturur veya Thread ağınıza katılır. Kimlik bilgileri, gelecekte akıllı ev cihazlarını daha kolay kurabilmeniz için gizli olarak buluta yüklenir.\n\nBu cihaz, kapatıldığında artık Thread ağınızdaki diğer cihazlarla iletişim kuramaz. Bazı akıllı ev cihazları ve hizmetleri beklendiği gibi çalışmayabilir.\n\nDaha fazla bilgiyi g.co/tv/thread adresinde bulabilirsiniz"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Thread ağ kimlik bilgisini paylaşın"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Thread ağı kimlik bilgilerini yeni cihazlarla paylaşarak <xliff:g id="DEVICE">%1$s</xliff:g> Thread ağınıza katılmalarını sağlayın"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Yeni kod al"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kod &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> dk. <xliff:g id="SECONDS">%2$02d</xliff:g> sn.&lt;/b&gt; sonra yenilenecek"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Thread kimlik bilgileri paylaşılamıyor"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Yeni QR kodunu tarayın veya cihaz uygulamasında yeni paylaşım kodunu girin"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread kimlik bilgileri paylaşıldı"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Thread ağına cihaz eklenmeden kodun süresi doldu"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Thread ağı kapatılsın mı?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Kapatıldığında bazı akıllı ev cihazları ve hizmetleri beklendiği gibi çalışmayabilir. Devam etmek istiyor musunuz?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Thread\'i etkinleştirmek için enerji modunu değiştirin"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Digital Plus ile Dolby Atmos"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Surround sesi etkinleştirmek için Ayarlar &gt; Uzaktan Kumandalar ve Aksesuarlar &gt; Uzaktan kumanda düğmelerini ayarlama &gt; Ses seviyesi kontrolü bölümüne gidin ve bu cihaz dışındaki bir seçeneği belirleyin."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Not: Cihaz desteklenen biçimleri doğru olarak bildirmezse Otomatik seçeneği çalışmaz."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Otomatik"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Desteklenen tüm biçimleri etkinleştirin"</string>
@@ -277,7 +286,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Aksesuarlar"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Uzaktan Kumanda"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"Uzaktan kumanda ayarları"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Uzaktan kumanda düğmeleri ayarlayın"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Uzaktan kumanda düğmelerini ayarlama"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"TV\'lerde, alıcılarda ve ses çubuklarında ses düzeyini, gücü, girişi kontrol edin"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"Bağlan"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"%1$s cihazına bağlan"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Bağlantı değil"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Bluetooth ayarlarını değiştirmek için izniniz yok."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"TV sesi için kullan"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Özelleştirilebilir düğmeyi ayarlayın"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Düğmeye bir özellik atayın veya yeniden atayın"</string>
     <string name="send_feedback" msgid="936698637869795473">"Geri bildirim gönder"</string>
     <string name="launch_help" msgid="2607478763131952469">"Yardım Merkezi"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Unut"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> unutulsun mu?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Bu işlem, bu ağa bağlanmak için kullanılan bilgileri (tüm kayıtlı şifreler dahil) siler."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Bir cep telefonuyla QR kodu tarayarak kablosuz ağa katılın ve talimatları uygulayın.\n \n Bir "<b>"Android Telefonda"</b>" Ayarlar -&gt; Ağ ve internet -&gt; Kablosuz -&gt; Kablosuz ağ seç -&gt; Gelişmiş -&gt; Cihaz ekle\'ye gidip QR kodu tarayın."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Bir cep telefonuyla QR kodu tarayarak kablosuz ağa katılın ve talimatları uygulayın.\n \n Bir "<b>"Android telefonda"</b>" Ayarlar -&gt; Ağ ve internet -&gt; İnternet -&gt; Kablosuz ağ seçin -&gt; Cihaz ekle\'ye gidip QR kodunu tarayın."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"İptal etmek için geri düğmesine basın"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Kablosuz ağa bağlanmak için QR kodu"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Thread kimlik bilgilerini cihazla paylaşın"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"<xliff:g id="DEVICE">%1$s</xliff:g> Thread ağınıza cihaz eklemek için cihaz uygulamasıyla bu QR kodunu tarayın veya paylaşım kodunu girin.\n \nNot: Bu kodlar kullanıldığında cihaz uygulaması, bu Thread ağına cihaz ekleyebilir, cihazları yönetebilir ve ağın yöneticisi olabilir. Kodları güvenmediğiniz uygulamalarla paylaşmayın.\n \nG.co/tv/thread adresinden daha fazla bilgi edinebilirsiniz."</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"Tamam"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Devam"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Ağ değiştir"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Yapılandır"</string>
     <string name="captions_language" msgid="5905918439449912646">"Dil"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Varsayılan"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Basitleştirilmiş Dil"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Daha kolay anlaşılması için basitleştirilmiş altyazılar"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Metin boyutu"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Altyazı stili"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Özel seçenekler"</string>
@@ -799,9 +815,15 @@
     <string name="system_accessibility_service_on_confirm_desc" msgid="5426217096813804569">"<xliff:g id="SERVICE">%1$s</xliff:g>; ekranınızı okuyabilir, diğer uygulamalar aracılığıyla içerik gösterebilir, uygulamalar veya donanım sensörleri ile olan etkileşimlerinizi izleyebilir ve sizin adınıza uygulamalarla etkileşim kurabilir."</string>
     <string name="system_accessibility_service_off_confirm_title" msgid="1110904358228641834">"<xliff:g id="SERVICE">%1$s</xliff:g> durdurulsun mu?"</string>
     <string name="system_accessibility_service_off_confirm_desc" msgid="3486513644923267157">"Tamam\'ı seçmek <xliff:g id="SERVICE">%1$s</xliff:g> hizmetini durdurur."</string>
-    <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Metin-konuşma"</string>
+    <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Metin okuma"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Motor yapılandırması"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Şifreleri sesli olarak oku"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Sistem tarafından devre dışı bırakılan uygulamalar"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Aşağıdaki uygulamalar, sistemin dahili belleğini aşırı derecede zorladığı için devre dışı bırakıldı:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Şu anda devre dışı bırakılan uygulama yok"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Şu an devre dışı. Bu uygulamayı tekrar kullanmak için etkinleştirin."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Sistemin uygulamaları devre dışı bırakmasına izin ver"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"TV\'nin dahili belleğini aşırı yıpranmadan korumak için uygulamaları otomatik devre dışı bırakın."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Tercih edilen motor"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Konuşma hızı"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Örnek çal"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Hata raporu alınıyor"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Kullanılabilir sanal klavyeler"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Klavyeleri yönet"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fiziksel klavye"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Klavye düzenini seçin"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Varsayılan"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"İzin veriliyor"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"İzin verilmiyor"</string>
     <string name="usage_access" msgid="3555037254084707746">"Uygulama kullanım verileri"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"ANGLE\'ı, varsayılan OpenGL ES sürücüsü yap"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Deneyseldir, yeniden başlatma gerekir."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Sistem OpenGL ES sürücüsünü değiştirmek için yeniden başlatma gerekir"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

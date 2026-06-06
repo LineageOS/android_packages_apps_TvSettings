@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProviders;
 
 import com.android.tv.settings.connectivity.util.State;
 import com.android.tv.settings.connectivity.util.StateMachine;
+import com.android.tv.settings.library.network.AccessPoint;
 
 /**
  * State responsible for determining whether to enter the advanced flow.
@@ -40,9 +41,15 @@ public class OptionsOrConnectState implements State {
         StateMachine stateMachine = ViewModelProviders.of(mActivity).get(StateMachine.class);
         UserChoiceInfo userChoiceInfo = ViewModelProviders.of(mActivity).get(UserChoiceInfo.class);
         UserChoiceInfo.ConnectionFailedStatus status = userChoiceInfo.getConnectionFailedStatus();
+        int wifiSecurity = userChoiceInfo.getWifiSecurity();
         if (status == UserChoiceInfo.ConnectionFailedStatus.AUTHENTICATION) {
             userChoiceInfo.setConnectionFailedStatus(null);
-            stateMachine.getListener().onComplete(this, StateMachine.RESTART);
+            //stateMachine.getListener().onComplete(this, StateMachine.RESTART);
+            if (AccessPoint.SECURITY_EAP == wifiSecurity) {
+                stateMachine.getListener().onComplete(this, StateMachine.IDENTITY);
+            } else {
+                stateMachine.getListener().onComplete(this, StateMachine.RESTART);
+            }
         } else if (status != null) {
             userChoiceInfo.setConnectionFailedStatus(null);
             stateMachine.getListener().onComplete(this, StateMachine.ENTER_ADVANCED_FLOW);

@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Scanning altid tilgængelig, lad Googles lokationstjeneste og andre apps scanne efter netværk, selv når Wi-Fi er slået fra"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread-netværk"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread-netværket forbinder Thread-kompatible smartenheder i hjemmet lokalt, hvilket øger effektiviteten og ydeevnen.\n\nNår det er aktiveret, forbindes eller føjes din enhed til Thread-netværket. Loginoplysninger uploades privat til skyen, så dine fremtidige smartenheder til hjemmet nemmere kan konfigureres.\n\nNår det er deaktiveret, kan denne enhed ikke længere kommunikere med andre enheder på dit Thread-netværk. Visse tjenester og smartenheder til hjemmet fungerer muligvis ikke efter hensigten.\n\nFå flere oplysninger på g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Del loginoplysninger til Thread-netværk"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Del loginoplysninger til Thread-netværk med nye enheder, så de kan oprette forbindelse til dit Thread-netværk på <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Hent en ny kode"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Koden opdateres om &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min. og <xliff:g id="SECONDS">%2$02d</xliff:g> sek.&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Thread-loginoplysningerne kan ikke deles"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Scan den nye QR-kode, eller angiv den nye delingskode i enhedsappen"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread-loginoplysningerne er delt"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Koden udløb, før der blev føjet en enhed til Thread-netværket"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Vil du deaktivere Thread-netværket?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Hvis du deaktiverer det, vil visse tjenester og smartenheder til hjemmet muligvis ikke fungere efter hensigten. Vil du fortsætte?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Skift energitilstand for at aktivere Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos med Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Hvis du vil aktivere surroundsound, skal du gå til Indstillinger &gt; Fjernbetjeninger &amp; Tilbehør &gt; Konfigurer knapper på fjernbetjeningen &gt; Lydstyrke. Vælg derefter en anden mulighed end denne enhed."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Bemærk! Automatisk fungerer muligvis kun, hvis enheden rapporterer sine understøttede formater korrekt."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatisk"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Aktivér alle understøttede formater"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Afbrudt"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Du har ikke tilladelse til at ændre Bluetooth-indstillinger."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Brug til tv-lyd"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Konfigurer en knap, der kan tilpasses"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Tildel en funktion eller en ny funktion til knappen"</string>
     <string name="send_feedback" msgid="936698637869795473">"Giv feedback"</string>
     <string name="launch_help" msgid="2607478763131952469">"Hjælp"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -342,9 +353,9 @@
     <string name="enterprise_privacy_number_packages" msgid="6256222390430349008">"{count,plural, =1{# app}one{# app}other{# apps}}"</string>
     <string name="enterprise_privacy_input_method" msgid="5814752394251833058">"Standardtastatur"</string>
     <string name="enterprise_privacy_input_method_name" msgid="1088874503312671318">"Indstillet til <xliff:g id="APP_LABEL">%s</xliff:g>"</string>
-    <string name="enterprise_privacy_always_on_vpn_device" msgid="8845550514448914237">"\"Konstant VPN\" er aktiveret"</string>
-    <string name="enterprise_privacy_always_on_vpn_personal" msgid="6996782365866442280">"\"Konstant VPN\" er aktiveret på din personlige profil"</string>
-    <string name="enterprise_privacy_always_on_vpn_work" msgid="3674119583050531071">"\"Konstant VPN\" er aktiveret på din arbejdsprofil"</string>
+    <string name="enterprise_privacy_always_on_vpn_device" msgid="8845550514448914237">"\"Altid aktiv VPN\" er slået til"</string>
+    <string name="enterprise_privacy_always_on_vpn_personal" msgid="6996782365866442280">"\"Altid aktiv VPN\" er slået til på din personlige profil"</string>
+    <string name="enterprise_privacy_always_on_vpn_work" msgid="3674119583050531071">"\"Altid aktiv VPN\" er slået til på din arbejdsprofil"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="2818848848337527780">"Global HTTP-proxy er konfigureret"</string>
     <string name="enterprise_privacy_ca_certs_device" msgid="975646846291012452">"Pålidelige loginoplysninger"</string>
     <string name="enterprise_privacy_ca_certs_personal" msgid="7641368559306519707">"Pålidelige loginoplysninger på din personlige profil"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Glem"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Vil du glemme <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Rydder oplysninger, som bruges til at oprette forbindelse til netværket, bl.a. eventuelle gemte adgangskoder."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Opret forbindelse til et Wi-Fi-netværk ved at scanne QR-koden på en mobiltelefon og følge vejledningen.\n \n På en "<b>"Android-telefon"</b>" skal du gå til Indstillinger -&gt; Netværk og internet -&gt; Wi-Fi -&gt; Vælg et Wi-Fi-netværk -&gt; Avanceret -&gt; Tilføj enhed, og scan derefter QR-koden."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Opret forbindelse til et Wi-Fi-netværk ved at scanne QR-koden på en mobiltelefon og følge vejledningen.\n \n På en "<b>"Android-telefon"</b>" skal du gå til Indstillinger -&gt; Netværk og internet -&gt; Internet -&gt; Vælg et Wi-Fi-netværk -&gt; Tilføj enhed, og scan derefter QR-koden."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Tryk på tilbageknappen for at annullere"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kode til at oprette Wi-Fi-forbindelse"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Del Thread-loginoplysninger med enheden"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Hvis du vil føje en enhed til dit Thread-netværk på <xliff:g id="DEVICE">%1$s</xliff:g>, skal du bruge enhedsappen til at scanne denne QR-kode eller angive delingskoden.\n \nBemærk! Hvis du bruger disse koder, kan enhedsappen administrere, styre og føje enheder til dette Thread-netværk. Del ikke koder med apps, du ikke har tillid til.\n \nFå flere oplysninger på g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Fortsæt"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Skift netværk"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfigurer"</string>
     <string name="captions_language" msgid="5905918439449912646">"Sprog"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Standard"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Letlæselige"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Enklere undertekster, der er nemmere at forstå"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Tekststørrelse"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Underteksttype"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Tilpassede valgmuligheder"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Oplæsning"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfiguration af maskinen"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Oplæs adgangskoder"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps, der er deaktiveret af systemet"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Følgende apps blev deaktiveret, fordi de belastede systemets interne hukommelse for meget:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ingen apps er deaktiveret i øjeblikket"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Deaktiveret lige nu. Aktivér for at bruge denne app igen."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Tillad, at systemet deaktiverer apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Deaktiver automatisk apps for at beskytte fjernsynets interne hukommelse mod overdreven slitage."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Foretrukken maskine"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Talehastighed"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Afspil et uddrag"</string>
@@ -903,8 +925,7 @@
     <string name="title_current_autofill_service" msgid="9029001041887283153">"Aktuel AutoFyld-tjeneste"</string>
     <string name="title_select_autofill_service" msgid="696559582725756848">"Vælg AutoFyld-tjenesten"</string>
     <string name="autofill_none" msgid="1615056985649424207">"Ingen"</string>
-    <!-- syntax error in translation for autofill_confirmation_message (3840267789160192558) org.xmlpull.v1.XmlPullParserException: expected: /string read: b (position:END_TAG </b>@1:131 in     <string name="autofill_confirmation_message" msgid="3840267789160192558">"&lt;b&gt;Sørg for, at du har tillid til denne app</b> <br/> <br/> <xliff:g id=app_name example=Password service>%1$s</xliff:g> anvender indholdet af din skærm til at fastslå, hvad der kan udfyldes automatisk."</string>
-)  -->
+    <string name="autofill_confirmation_message" msgid="3840267789160192558">"&lt;b&gt;Sørg for, at du har tillid til denne app&lt;/b&gt; &lt;br/&gt; &lt;br/&gt; &lt;xliff:g id=app_name example=Password service&gt;%1$s&lt;/xliff:g&gt; anvender indholdet af din skærm til at fastslå, hvad der kan udfyldes automatisk."</string>
     <string name="computing_size" msgid="8623916230485437579">"Beregner..."</string>
     <string name="title_select_wifi_network" msgid="935820896444071617">"Vælg dit Wi-Fi-netværk"</string>
     <string name="accessories_wifi_display_rename_device" msgid="8803397194143132061">"Omdøb"</string>
@@ -1075,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Opretter fejlrapport"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Tilgængelige virtuelle tastaturer"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Administrer tastaturer"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fysisk tastatur"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Vælg tastaturlayout"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standard"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Tilladt"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ikke tilladt"</string>
     <string name="usage_access" msgid="3555037254084707746">"Data om appbrug"</string>
@@ -1206,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Aktivér ANGLE som OpenGL ES-standarddriver"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Eksperimentel, kræver genstart."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Du skal genstarte for at ændre OpenGL ES-systemdriveren"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

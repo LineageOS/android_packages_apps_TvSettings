@@ -63,13 +63,15 @@ import java.util.concurrent.TimeUnit;
  * from the list of resolution and refresh rates which are supported by device.
  */
 @Keep
-public class ResolutionSelectionFragment extends PreferenceControllerFragment {
+public class ResolutionSelectionFragment extends PreferenceControllerFragment implements
+    DisplayManager.DisplayListener {
     static final String KEY_MODE_SELECTION = "resolution_selection_option";
     static final String KEY_RESOLUTION_PREFIX = "resolution_selection_";
     static final String KEY_RESOLUTION_SELECTION_AUTO = "resolution_selection_auto";
 
     private static final String TAG = ResolutionSelectionFragment.class.getSimpleName();
     private DisplayManager mDisplayManager;
+    private Display mDisplay = null;
     private Display.Mode[] mModes;
     private int mUserPreferredModeIndex;
     private PreferenceCategory mResolutionPreferenceCategory;
@@ -78,6 +80,18 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
     static final Set<Integer> STANDARD_RESOLUTIONS_IN_ORDER = Set.of(2160, 1080, 720, 576, 480);
     static final int DIALOG_TIMEOUT_MILLIS = 12000;
     static final int DIALOG_START_MILLIS = 1000;
+    private AlertDialog mDialog = null;
+    private Display.Mode mFinalNewMode = null;
+    private Display.Mode mFinalPreviousMode = null;
+    private boolean mNewModeisAuto = false;
+    private boolean mPrevModeIsAuto = false;
+
+    public enum SavedStateKey {
+        NEW_MODE,
+        NEW_MODE_IS_AUTO,
+        PREVIOUS_MODE,
+        PREVIOUS_MODE_IS_AUTO;
+    }
 
     /** @return the new instance of the class */
     public static ResolutionSelectionFragment newInstance() {
@@ -101,35 +115,98 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        if (mDisplay.getSystemPreferredDisplayMode() != null) {
+            mDisplayManager.registerDisplayListener(this, null);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (mDisplay.getSystemPreferredDisplayMode() != null) {
+            mDisplayManager.unregisterDisplayListener(this);
+        }
+    }
+
+    @Override
+    public void onDisplayAdded(int displayId) {}
+
+    @Override
+    public void onDisplayRemoved(int displayId) {}
+
+    @Override
+    public void onDisplayChanged(int displayId) {
+        Display.Mode[] newModes = mDisplay.getSupportedModes();
+        Arrays.sort(newModes, DisplayModeComparator());
+        if (!Arrays.equals(mModes, newModes)) {
+            reBuildPreferences();
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (mDialog != null && mDialog.isShowing()) {
+            mDialog.dismiss();
+            mDialog = null;
+        }
+    }
+
+    // Save the currently selected Display.Mode when the fragment is not expected to be destroyed.
+    // This allows restoring the user's choice if the fragment is later recreated.
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if(mDialog != null && mDialog.isShowing()) {
+            outState.putParcelable(SavedStateKey.NEW_MODE.name(), mFinalNewMode);
+            outState.putBoolean(SavedStateKey.NEW_MODE_IS_AUTO.name(), mNewModeisAuto);
+            outState.putParcelable(SavedStateKey.PREVIOUS_MODE.name(), mFinalPreviousMode);
+            outState.putBoolean(SavedStateKey.PREVIOUS_MODE_IS_AUTO.name(), mPrevModeIsAuto);
+        }
+    }
+
+    // Get the pre-stored Display.Mode when the fragment is recreated.
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        if(savedInstanceState != null) {
+            mFinalNewMode = savedInstanceState.getParcelable(
+                SavedStateKey.NEW_MODE.name()
+            );
+            mNewModeisAuto = savedInstanceState.getBoolean(
+                SavedStateKey.NEW_MODE_IS_AUTO.name(),
+                false
+            );
+            mFinalPreviousMode = savedInstanceState.getParcelable(
+                SavedStateKey.PREVIOUS_MODE.name()
+            );
+            mPrevModeIsAuto = savedInstanceState.getBoolean(
+                SavedStateKey.PREVIOUS_MODE_IS_AUTO.name(),
+                false
+            );
+
+            if(mFinalNewMode != null && mFinalPreviousMode != null) {
+                showWarningDialogOnResolutionChange(
+                        mFinalNewMode, mNewModeisAuto,
+                        mFinalPreviousMode, mPrevModeIsAuto);
+            }
+        }
+    }
+
+    @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.resolution_selection, null);
+        mDisplay = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
         mResolutionPreferenceCategory = findPreference(KEY_MODE_SELECTION);
+        reBuildPreferences();
+    }
 
-        Display display = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
-        mModes = display.getSupportedModes();
-        Arrays.sort(mModes, new Comparator<Display.Mode>() {
-            // Sort in descending order of refresh rate.
-            @Override
-            public int compare(Display.Mode o1, Display.Mode o2) {
-                int resolution1 = Math.min(o1.getPhysicalHeight(), o1.getPhysicalWidth());
-                int resolution2 = Math.min(o2.getPhysicalHeight(), o2.getPhysicalWidth());
-
-                // The resolution which is in list of standard resolutions appears before the one
-                // which is not.
-                if (STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution2)
-                        && !STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution1)) {
-                    return 1;
-                }
-                if (STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution1)
-                        && !STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution2)) {
-                    return -1;
-                }
-                if (resolution2 == resolution1) {
-                    return (int) o2.getRefreshRate() - (int) o1.getRefreshRate();
-                }
-                return resolution2 - resolution1;
-            }
-        });
+    private void reBuildPreferences() {
+        mResolutionPreferenceCategory.removeAll();
+        mModes = mDisplay.getSupportedModes();
+        Arrays.sort(mModes, DisplayModeComparator());
 
         createPreferences();
 
@@ -147,8 +224,12 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
         pref.setTitle(getContext().getString(R.string.resolution_selection_auto_title));
         pref.setKey(KEY_RESOLUTION_SELECTION_AUTO);
 
-        Display display = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
-        mAutoMode = display.getSystemPreferredDisplayMode();
+        mDisplay = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
+        mAutoMode = mDisplay.getSystemPreferredDisplayMode();
+        if(mAutoMode == null) {
+            // System preferred display mode is not set, so we wait for it to be set.
+            return;
+        }
         final String summary = getResources().getString(R.string.resolution_display_mode,
                 ResolutionSelectionUtils.getResolutionString(
                         mAutoMode.getPhysicalWidth(), mAutoMode.getPhysicalHeight()),
@@ -224,21 +305,26 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
 
             Display.Mode newMode = null;
             Display.Mode previousMode = mDisplayManager.getGlobalUserPreferredDisplayMode();
+            mPrevModeIsAuto = previousMode == null;
             if (key.equals(KEY_RESOLUTION_SELECTION_AUTO)) {
                 mDisplayManager.clearGlobalUserPreferredDisplayMode();
+                mNewModeisAuto = true;
             } else if (key.contains(KEY_RESOLUTION_PREFIX)) {
                 int modeIndex = Integer.parseInt(key.substring(KEY_RESOLUTION_PREFIX.length()));
                 newMode = mModes[modeIndex];
                 mDisplayManager.setGlobalUserPreferredDisplayMode(newMode);
+                mNewModeisAuto = false;
             }
             // if newMode is null, it means it is the automatic mode
-            Display.Mode finalNewMode = Objects.requireNonNullElse(newMode, mAutoMode);
-            Display.Mode finalPreviousMode = Objects.requireNonNullElse(previousMode, mAutoMode);
+            mFinalNewMode = Objects.requireNonNullElse(newMode, mAutoMode);
+            mFinalPreviousMode = Objects.requireNonNullElse(previousMode, mAutoMode);
             // Show the dialog after a delay of 1 second. If the dialog or any UX
             // is shown when the resolution change is under process, the dialog is lost.
             new Handler().postDelayed(new Runnable() {
                 public void run() {
-                    showWarningDialogOnResolutionChange(finalNewMode, finalPreviousMode);
+                    showWarningDialogOnResolutionChange(
+                        mFinalNewMode, mNewModeisAuto, mFinalPreviousMode, mPrevModeIsAuto
+                    );
                 }
             }, DIALOG_START_MILLIS);
         }
@@ -260,45 +346,48 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
         return -1;
     }
 
-    private void setUserPreferredMode(Display.Mode mode) {
+    private void setUserPreferredMode(Display.Mode mode, boolean isAutoMode) {
         int modeIndex = lookupModeIndex(mode);
-        if (modeIndex != -1) {
+        if (modeIndex != -1 && !isAutoMode) {
             selectRadioPreference(findPreference(KEY_RESOLUTION_PREFIX + modeIndex));
             mDisplayManager.setGlobalUserPreferredDisplayMode(mode);
+            mUserPreferredModeIndex = modeIndex;
         } else {
             selectRadioPreference(findPreference(KEY_RESOLUTION_SELECTION_AUTO));
             mDisplayManager.clearGlobalUserPreferredDisplayMode();
+            mUserPreferredModeIndex = -1;
         }
     }
 
     private void showWarningDialogOnResolutionChange(
-            Display.Mode currentMode, Display.Mode previousMode) {
+            Display.Mode currentMode, boolean newAutoMode,
+            Display.Mode previousMode, boolean previousAutoMode) {
         final CountDownTimer[] timerTask = {null};
         String resolutionString = ResolutionSelectionUtils.modeToString(currentMode, getContext());
-        Display display = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
         boolean doesCurrentModeNotSupportDvBecauseLimitedTo4k30 =
                 isHdrFormatSupported(previousMode, HDR_TYPE_DOLBY_VISION)
-                && doesCurrentModeNotSupportDvBecauseLimitedTo4k30(display);
+                && doesCurrentModeNotSupportDvBecauseLimitedTo4k30(mDisplay);
         final String dialogDescription = descriptionForNewMode(resolutionString,
                 doesCurrentModeNotSupportDvBecauseLimitedTo4k30);
         final String title = titleForNewMode(resolutionString,
                 doesCurrentModeNotSupportDvBecauseLimitedTo4k30);
 
         OnClickListener onOkClicked = (dialog, which) -> {
-            changeHdrConversionFormatToOneSupportedByMode(display.getMode());
+            changeHdrConversionFormatToOneSupportedByMode(mDisplay.getMode());
+            mUserPreferredModeIndex = newAutoMode ? -1 : lookupModeIndex(currentMode);
             dialog.dismiss();
             timerTask[0].cancel();
         };
         OnClickListener onCancelClicked = (dialog, which) -> {
-            setUserPreferredMode(previousMode);
+            setUserPreferredMode(previousMode, previousAutoMode);
             dialog.dismiss();
             timerTask[0].cancel();
         };
 
-        AlertDialog dialog = createAlertDialog(getContext(), title, dialogDescription, onOkClicked,
+        mDialog = createAlertDialog(getContext(), title, dialogDescription, onOkClicked,
                 onCancelClicked);
 
-        dialog.setOnShowListener(dialog1 -> {
+        mDialog.setOnShowListener(dialog1 -> {
             final Button cancelButton =
                     ((AlertDialog) dialog1).getButton(AlertDialog.BUTTON_NEGATIVE);
             final CharSequence negativeButtonText = cancelButton.getText();
@@ -315,14 +404,39 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment {
                 @Override
                 public void onFinish() {
                     if (((AlertDialog) dialog1).isShowing()) {
-                        setUserPreferredMode(previousMode);
+                        setUserPreferredMode(previousMode, previousAutoMode);
                         dialog1.dismiss();
                     }
                 }
             };
             timerTask[0].start();
         });
-        dialog.show();
+        mDialog.show();
+    }
+
+    private Comparator<Display.Mode> DisplayModeComparator() {
+        return new Comparator<Display.Mode>() {
+            @Override
+            public int compare(Display.Mode o1, Display.Mode o2) {
+                int resolution1 = Math.min(o1.getPhysicalHeight(), o1.getPhysicalWidth());
+                int resolution2 = Math.min(o2.getPhysicalHeight(), o2.getPhysicalWidth());
+
+                // The resolution which is in list of standard resolutions appears before the one
+                // which is not.
+                if (STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution2)
+                        && !STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution1)) {
+                    return 1;
+                }
+                if (STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution1)
+                        && !STANDARD_RESOLUTIONS_IN_ORDER.contains(resolution2)) {
+                    return -1;
+                }
+                if (resolution2 == resolution1) {
+                    return (int) o2.getRefreshRate() - (int) o1.getRefreshRate();
+                }
+                return resolution2 - resolution1;
+            }
+        };
     }
 
     private void changeHdrConversionFormatToOneSupportedByMode(Display.Mode currentMode) {

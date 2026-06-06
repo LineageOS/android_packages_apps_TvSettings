@@ -54,11 +54,7 @@ public class SliceSwitchPreference extends FocusableWhenDisabledSwitchPreference
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
-        if (holder.itemView.isFocusable() && !holder.itemView.isFocusableInTouchMode()) {
-            holder.itemView.setFocusableInTouchMode(true);
-        }
         if (!TextUtils.isEmpty(mContentDescription)) {
-            holder.itemView.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             holder.itemView.setContentDescription(
                     CustomContentDescriptionUtil.getFullSwitchContentDescription(
                             getContext(), mContentDescription, this.isChecked()));

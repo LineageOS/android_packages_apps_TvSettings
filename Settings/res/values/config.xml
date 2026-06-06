@@ -43,6 +43,9 @@
     <!-- Determines whether "Quick connect" menu item is visible (if supported by hardware) -->
     <bool name="config_easyconnect_enabled">true</bool>
 
+    <!-- Slice URI for the custom button settings. -->
+    <string name="config_custom_button_entry_slice_uri" translatable="false" />
+
     <!-- Allow overlay to specify known/official device names using the return value of
         BluetoothDevice # getName() so that it is hidden from the generic bluetooth accessories
         section and is only visible in OEM-implemented Slice. -->
@@ -59,6 +62,9 @@
         turn off Bluetooth. Without an IR remote or some other form of connection, the user may not
         be able to turn it back on and have to perform FDR. -->
     <bool name="show_bluetooth_toggle">false</bool>
+
+    <!-- The key code for the custom button. Default is 313 (KEYCODE_MACRO_1). -->
+    <integer name="config_custom_button_key_code">313</integer>
 
     <!--  mDelayManualPairing  -->
     <integer name="config_delay_manual_pairing">5000</integer>
@@ -207,4 +213,81 @@
         the "Channels and Inputs" preference
     -->
     <bool name="config_hide_channels_and_inputs">false</bool>
+
+    <!--
+        Controls whether the "Accessibility > Letterbox wallpapers" preference is visible
+        in TvSettings.
+
+        Some devices include the LetterboxWallpapers APK only for its AccessibilityService
+        (e.g., to ensure Assistant/voice search UI renders correctly after leaving Settings),
+        while the app's UI is not meant to be user-facing. Those devices should overlay this
+        flag to false to hide the preference and avoid user confusion.
+
+        Default 'true' keeps existing behavior.
+    -->
+    <bool name="config_show_letterbox_wallpapers_setting">true</bool>
+
+    <!--
+        Overridden time zones to use specific names.
+        This array defines the timezone IDs.
+        Corresponding names should be in config_overridden_timezones_names.
+        Note: If this array is non-empty, config_overridden_timezones_names must have the same length.
+    -->
+    <string-array name="config_overridden_timezones" translatable="false">
+        <!--
+            <item>Europe/Paris</item>
+            <item>America/New_York</item>
+        -->
+    </string-array>
+
+    <!--
+        Display names for overridden time zones.
+        Order must match config_overridden_timezones.
+    -->
+    <string-array name="config_overridden_timezones_names">
+        <!--
+            <item>City of Light</item>
+            <item>Big Apple</item>
+        -->
+    </string-array>
+
+    <!-- Controls whether thread network sharing is enabled. -->
+    <bool name="config_share_thread_network_enabled">false</bool>
+    <integer name="share_thread_network_key_validity_minutes">3</integer>
+    <bool name="config_share_thread_network_key_refreshes">true</bool>
+    <!-- The reauth-free time for sharing thread network credentials in minutes -->
+    <integer name="config_share_thread_network_reauth_timeout_minutes">15</integer>
+
+    <string name="account_reauth_action" translatable="false" />
+    <string name="account_reauth_package" translatable="false" />
+
+    <!-- Integrate of icon cache, default: 1MB -->
+    <integer name="config_icon_cache_max_size">1048576</integer>
+
+    <!-- Values for default volume levels. Storing float values as integers scaled by 100. -->
+    <integer-array name="config_volume_change_entry_values">
+        <item>0</item>    <!-- Represents 0.0 -->
+        <item>20</item>   <!-- Represents 0.2 -->
+        <item>50</item>   <!-- Represents 0.5 -->
+        <item>80</item>   <!-- Represents 0.8 -->
+    </integer-array>
+
+    <!-- Show native resolution fragment -->
+    <bool name="config_custom_show_native_resolution_fragment">true</bool>
+
+    <!-- A string array representing slices hosted by LauncherX that should have extra setting
+         slices appended or prepended to them.
+         This configuration allows OEMs/vendors to append or prepend their custom settings to
+         LauncherX slices independently of the Android OS version.
+
+         Syntax:
+         - To prepend: "original_slice_uri<addition_slice_uri"
+         - To append: "original_slice_uri|addition_slice_uri"
+
+         Example:
+         <string-array name="slice_additions" translatable="false">
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/help_and_feedback_slice_uri&lt;content://com.vendor.slices/custom_help_slice_uri</item>
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/about_device_slice_uri|content://com.vendor.slices/custom_about_slice_uri</item>
+         </string-array>
+    -->
 </resources>

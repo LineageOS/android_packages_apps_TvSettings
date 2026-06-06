@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Nätverkssökning alltid tillgänglig: Tillåt att Googles platstjänst och andra appar söker efter nätverk, även när wifi inte har aktiverats"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread-nätverk"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread-nätverk ansluter lokalt Thread-kompatibla smarta hementer och förbättrar effektiviteten och prestandan.\n\nDen här enheten skapar eller går med i Thread-nätverket när funktionen är aktiverad. Användaruppgifter laddas upp privat till molnet för enklare konfigurering av framtida smarta hemenheter.\n\nNär enheten är av kan den inte kommunicera med andra enheter i Thread-nätverket. Vissa smarta hemenheter och tjänster kanske inte fungerar som de ska.\n\nLäs mer på g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Dela användaruppgifter för Thread-nätverk"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Dela användaruppgifter för Thread-nätverket med nya enheter så att de kan ansluta till Thread-nätverket för <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Få en ny kod"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Koden uppdateras om &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> m <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Det går inte att dela Thread-användaruppgifter"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Skanna den nya QR-koden eller ange den nya delningskoden i enhetens app"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread-användaruppgifter har delats"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Koden upphörde att gälla innan någon enhet lades till i Thread-nätverket"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Vill du inaktivera Thread-nätverket?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Vissa smarta hemenheter och tjänster kanske inte fungerar som de ska om nätverket är inaktiverat. Vill du fortsätta?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Ändra energiläge för att aktivera Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos med Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Om du vill aktivera surroundljud öppnar du Inställningar &gt; Fjärrkontroller och tillbehör &gt; Konfigurera fjärrkontrollsknappar &gt; Volymkontroll och väljer sedan ett annat alternativ än den här enheten."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Obs! Alternativet Automatiskt kan sluta fungera om stödda format på enheten inte rapporteras rätt."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automatisk"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Aktivera alla format som stöds"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Frånkopplad"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Du saknar behörighet att ändra Bluetooth-inställningarna."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Använd för tv-ljud"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Konfigurera anpassningsbar knapp"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Tilldela eller tilldela om en funktion till knappen"</string>
     <string name="send_feedback" msgid="936698637869795473">"Skicka feedback"</string>
     <string name="launch_help" msgid="2607478763131952469">"Hjälpcenter"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Glöm"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Vill du glömma <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Uppgifterna som används för att ansluta till det här nätverket tas bort, inklusive sparade lösenord"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Anslut till ett wifi-nätverk genom att skanna QR-koden med en telefon och följa anvisningarna.\n \n På en "<b>"Android-telefon"</b>" öppnar du Inställningar -&gt; Nätverk och internet -&gt; wifi -&gt; Välj ett wifi-nätverk -&gt; Avancerat -&gt; Lägg till en enhet och skannar sedan QR-koden."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Anslut till ett wifi-nätverk genom att skanna QR-koden med en telefon och följa anvisningarna.\n \n På en "<b>"Android-telefon"</b>" öppnar du Inställningar -&gt; Nätverk och internet -&gt; Internet -&gt; Välj ett wifi-nätverk -&gt; Lägg till en enhet och skannar sedan QR-koden."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Avbryt genom att trycka på bakåtknappen"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kod för att ansluta till wifi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Dela Thread-användaruppgifter med enheten"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Om du vill lägga till en enhet i Thread-nätverket för <xliff:g id="DEVICE">%1$s</xliff:g> använder du enhetens app för att skanna den här QR-koden eller ange delningskoden.\n \nObs! Om du använder dessa koder kan enhetsappen administrera, hantera och lägga till enheter i detta Thread-nätverk. Dela inte koder med appar som du inte litar på.\n \nLäs mer på g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Fortsätt"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Byt nätverk"</string>
@@ -763,10 +777,12 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfigurera"</string>
     <string name="captions_language" msgid="5905918439449912646">"Språk"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Standard"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Lättläst"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Mer lättläst textning för bättre förståelse"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Textstorlek"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Textstil"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Anpassade alternativ"</string>
-    <string name="captions_fontfamily" msgid="1026632786438880997">"Teckensnittsfamilj"</string>
+    <string name="captions_fontfamily" msgid="1026632786438880997">"Fontfamilj"</string>
     <string name="captions_textcolor" msgid="1566679779609140317">"Textfärg"</string>
     <string name="captions_edgetype" msgid="4875636291904824401">"Typ av kant"</string>
     <string name="captions_edgecolor" msgid="2779925179084237336">"Kantfärg"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Text-till-tal"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Motorkonfiguration"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Läs upp lösenord"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Appar som har inaktiverats av systemet"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Följande appar har inaktiverats eftersom de belastade systemets interna minne för mycket:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Inga appar är inaktiverade för närvarande"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"För närvarande inaktiverad. Aktivera för att använda appen igen."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Tillåt att systemet inaktiverar appar"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Inaktivera appar automatiskt för att skydda tv:ns interna minne från överdrivet slitage."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Prioriterad sökmotor"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Talhastighet"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Spela upp ett smakprov"</string>
@@ -1030,8 +1052,8 @@
     <string name="device_energy_saver_validation_sleep" msgid="7490897287741107840">"Timern för Vid inaktivitet måste vara kortare än timern för Vid uppspelning"</string>
     <string name="device_energy_saver_validation_attentive" msgid="1461105528087097435">"Timern för Vid uppspelning måste vara längre än timern för Vid inaktivitet"</string>
     <string name="limit_network_in_standby_toggle_title" msgid="6587185599397355336">"Begränsa nätverksanslutning i viloläge"</string>
-    <string name="limit_network_in_standby_toggle_summary" msgid="9127792748675581174">"Använder mindre energi i viloläge"</string>
-    <string name="limit_network_in_standby_toggle_info" msgid="7442334081757762718">"Tv:n kopplas från nätverket i viloläge, förutom när den tar emot automatiska uppdateringar. Detta kan minska tv:ns energianvändning, men det innebär också att du kanske inte kan använda funktioner som Cast och Röstassistent i viloläge."</string>
+    <string name="limit_network_in_standby_toggle_summary" msgid="9127792748675581174">"Använder mindre energi i standbyläge"</string>
+    <string name="limit_network_in_standby_toggle_info" msgid="7442334081757762718">"Tv:n kopplas från nätverket i standbyläge, förutom när den tar emot automatiska uppdateringar. Detta kan minska tv:ns energianvändning, men det innebär också att du kanske inte kan använda funktioner som Cast och Röstassistent i standbyläge."</string>
     <string name="limit_network_in_standby_confirm_title" msgid="789232987058850322">"Tillåt nätverksanslutning i viloläge"</string>
     <string name="limit_network_in_standby_confirm_message" msgid="7176699480768019689">"Om du tillåter nätverksanslutning i viloläge ökar energianvändningen i viloläge."</string>
     <string name="backup_configure_account_default_summary" msgid="2170733614341544296">"Säkerhetskopierade uppgifter lagras för tillfället inte i något konto"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Felrapport skapas"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Tillgängliga virtuella tangentbord"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Hantera tangentbord"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fysiskt tangentbord"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Välj en tangentbordslayout"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standard"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Tillåts"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Tillåts inte"</string>
     <string name="usage_access" msgid="3555037254084707746">"Data om appanvändning"</string>
@@ -1140,8 +1165,8 @@
     <string name="disabled_by_policy_title_suspend_packages" msgid="6500185610058872758">"Det gick inte att öppna appen"</string>
     <string name="default_admin_support_msg" msgid="7913455019068370350">"Kontakta IT-administratören om du har frågor"</string>
     <string name="admin_support_more_info" msgid="9053232166115098434">"Mer information"</string>
-    <string name="admin_profile_owner_message" msgid="5729169873349157622">"Administratören kan övervaka och hantera appar och data som är kopplade till den här jobbprofilen, bland annat inställningar, behörigheter, företagsåtkomst, nätverksaktivitet och enhetens platsuppgifter."</string>
-    <string name="admin_profile_owner_user_message" msgid="6431405126322617268">"Administratören kan övervaka och hantera appar och data som är kopplade till den här användaren, bland annat inställningar, behörigheter, företagsåtkomst, nätverksaktivitet och enhetens platsuppgifter."</string>
+    <string name="admin_profile_owner_message" msgid="5729169873349157622">"Administratören kan övervaka och hantera appar och data som är kopplade till den här jobbprofilen, bland annat inställningar, behörigheter, företagsåtkomst, nätverksaktivitet och enhetens platsdata."</string>
+    <string name="admin_profile_owner_user_message" msgid="6431405126322617268">"Administratören kan övervaka och hantera appar och data som är kopplade till den här användaren, bland annat inställningar, behörigheter, företagsåtkomst, nätverksaktivitet och enhetens platsdata."</string>
     <string name="admin_device_owner_message" msgid="1935507216776040907">"Administratören kan övervaka och hantera appar och data som är kopplade till den här enheten, bland annat inställningar, behörigheter, företagsåtkomst, nätverksaktivitet och enhetens platsuppgifter."</string>
     <string name="remove_managed_profile_label" msgid="8950011141359605612">"Ta bort arbetsprofilen"</string>
     <string name="active_device_admin_msg" msgid="185537304726228624">"App för enhetsadministratör"</string>
@@ -1154,7 +1179,7 @@
     <string name="device_admin_warning" msgid="7399916080685200660">"Om du aktiverar den här administratörsappen kan appen <xliff:g id="APP_NAME">%1$s</xliff:g> utföra följande åtgärder:"</string>
     <string name="device_admin_warning_simplified" msgid="3310965971422346950">"Enheten hanteras och övervakas via <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="device_admin_status" msgid="5467001937240455367">"Den här administratörsappen är aktiverad och tillåter att appen <xliff:g id="APP_NAME">%1$s</xliff:g> utför följande åtgärder:"</string>
-    <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Om du fortsätter hanteras användaren av administratören som även kan lagra tillhörande data utöver din personliga data.\n\nAdministratören kan övervaka och hantera inställningar, åtkomst, appar och data som är kopplade till den här användaren, bland annat nätverksaktivitet och enhetens platsuppgifter."</string>
+    <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Om du fortsätter hanteras användaren av administratören som även kan lagra tillhörande data utöver din personliga data.\n\nAdministratören kan övervaka och hantera inställningar, åtkomst, appar och data som är kopplade till den här användaren, bland annat nätverksaktivitet och enhetens platsdata."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"Vill du dela felrapporten?"</string>
     <string name="share_remote_bugreport_dialog_message_finished" msgid="8515056665416643253">"IT-administratören har bett om en felrapport som hjälp vid felsökningen av den här enheten. Appar och data kan komma att delas."</string>
     <string name="share_remote_bugreport_dialog_message" msgid="4637489112422692638">"IT-administratören har bett om en felrapport som hjälp vid felsökningen av den här enheten. Appar och data kan komma att delas. Detta kan tillfälligt göra enheten långsammare."</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Aktivera ANGLE som standarddrivrutin för OpenGL ES"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimentell, kräver omstart."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Du måste starta om enheten för att ändra systemets OpenGL ES-drivrutin"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

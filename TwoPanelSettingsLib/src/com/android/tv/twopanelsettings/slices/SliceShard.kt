@@ -16,6 +16,7 @@
 package com.android.tv.twopanelsettings.slices
 
 import android.app.Activity
+import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.app.slice.Slice.HINT_PARTIAL
 import android.app.tvsettings.TvSettingsEnums
@@ -37,8 +38,6 @@ import android.text.TextUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
-import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
@@ -54,6 +53,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import androidx.preference.TwoStatePreference
+import com.android.tv.twopanelsettings.R
 import com.android.tv.twopanelsettings.FocusableWhenDisabledSwitchPreference
 import com.android.tv.twopanelsettings.TwoPanelSettingsFragment
 import com.android.tv.twopanelsettings.slices.compat.Slice
@@ -93,12 +93,13 @@ class SliceShard(
     private var mLastFocusedPreferenceKey: String? = null
     private var mIsMainPanelReady: Boolean = true
     private var mCurrentPageId: Int = 0
+    private var mHasResumed: Boolean = false
 
     private val mHandler: Handler = Handler(Looper.getMainLooper())
     private val mActivityResultLauncher: ActivityResultLauncher<IntentSenderRequest>
     private val mActivityResultLauncherIntent: ActivityResultLauncher<Intent>
     private val mActivityResultLauncherIntentFollowup: ActivityResultLauncher<Intent>
-    private val mSliceObserver: Observer<Slice>
+    private var mSliceObserver: SliceObserver? = null
     private val mContentObserver: ContentObserver = object : ContentObserver(mHandler) {
         override fun onChange(selfChange: Boolean, uri: Uri?) {
             handleUri(uri!!)
@@ -154,25 +155,35 @@ class SliceShard(
 
             }
         }
+    }
 
-        mSliceObserver = Observer { slice: Slice? ->
-            mSlice = slice
-            // Make TvSettings guard against the case that slice provider is not set up correctly
-            if (slice == null || slice.hints == null) {
-                return@Observer
-            }
-
-            if (slice.hints.contains(HINT_PARTIAL)) {
-                mCallbacks.showProgressBar(true)
-            } else {
-                mCallbacks.showProgressBar(false)
-            }
-            mIsMainPanelReady = false
-            update()
+    private fun onSliceChanged(slice: Slice?) {
+        mSlice = slice
+        // Make TvSettings guard against the case that slice provider is not set up correctly
+        if (slice == null || slice.hints == null) {
+            mCallbacks.showProgressBar(false)
+            mCallbacks.setTitle(
+                mPrefContext.getString(R.string.error_loading_settings))
+            return
         }
+
+        if (slice.hints.contains(HINT_PARTIAL)) {
+            mCallbacks.showProgressBar(true)
+        } else {
+            mCallbacks.showProgressBar(false)
+        }
+        mIsMainPanelReady = false
+        update()
     }
 
     private fun resume() {
+        if (TextUtils.isEmpty(mUriString)) {
+            mCallbacks.showProgressBar(false)
+            mCallbacks.setTitle(
+                mPrefContext.getString(R.string.error_loading_settings))
+            return
+        }
+
         if (TextUtils.isEmpty(screenTitle)) {
             screenTitle = mInitialTitle
         }
@@ -182,9 +193,13 @@ class SliceShard(
         mCallbacks.setIcon(if (mScreenIcon != null) mScreenIcon!!.loadDrawable(mPrefContext) else null)
 
         mFragment.lifecycle.coroutineScope.launch {
-            delay(SLICE_RESUME_OBSERVE_DELAY)
+            if (mHasResumed) {
+                delay(SLICE_RESUME_OBSERVE_DELAY)
+            }
+            mHasResumed = true
             if (!isCached && !TextUtils.isEmpty(mUriString)) {
-                sliceLiveData.observeForever(mSliceObserver)
+                mSliceObserver = SliceObserver(this@SliceShard)
+                sliceLiveData.observeForever(mSliceObserver!!)
                 mFragment.requireContext().contentResolver.registerContentObserver(
                 SlicePreferencesUtil.getStatusPath(mUriString), false, mContentObserver)
             }
@@ -195,7 +210,11 @@ class SliceShard(
     private fun pause() {
         mCallbacks.showProgressBar(false)
         requireContext().contentResolver.unregisterContentObserver(mContentObserver)
-        sliceLiveData.removeObserver(mSliceObserver)
+        mSliceObserver?.let {
+            sliceLiveData.removeObserver(it)
+            it.detach()
+            mSliceObserver = null
+        }
     }
 
     private suspend fun loadCachedSlice(configuration: Configuration) : Slice? {
@@ -257,7 +276,10 @@ class SliceShard(
         }
         if (followupPendingIntent is PendingIntent) {
             try {
-                followupPendingIntent.send()
+                val options = ActivityOptions.makeBasic()
+                options.setPendingIntentBackgroundActivityStartMode(
+                    ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                followupPendingIntent.send(options.toBundle())
             } catch (e: PendingIntent.CanceledException) {
                 Log.e(TAG, "Followup PendingIntent for slice cannot be sent", e)
             }
@@ -275,9 +297,17 @@ class SliceShard(
                 }
             } else {
                 try {
+                    val options = ActivityOptions.makeBasic()
+                    options.setPendingIntentBackgroundActivityStartMode(
+                        ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
                     (mPreferenceFollowupIntent as PendingIntent).send(
-                        requireContext(),
-                        mFollowupPendingIntentResultCode, mFollowupPendingIntentExtras
+                        /* context= */ requireContext(),
+                        /* code= */ mFollowupPendingIntentResultCode,
+                        /* intent= */ mFollowupPendingIntentExtras,
+                        /* onFinished= */ null,
+                        /* handler= */ null,
+                        /* requiredPermission= */ null,
+                        /* options= */ options.toBundle()
                     )
                 } catch (e: PendingIntent.CanceledException) {
                     Log.e(TAG, "Followup PendingIntent for slice cannot be sent", e)
@@ -331,13 +361,19 @@ class SliceShard(
             }
         }
         if (isUriValid(redirectSlice)) {
-            sliceLiveData.removeObserver(mSliceObserver)
+            mSliceObserver?.let {
+                sliceLiveData.removeObserver(it)
+                it.detach()
+                mSliceObserver = null
+            }
             requireContext().contentResolver.unregisterContentObserver(mContentObserver)
             setUri(redirectSlice)
-            sliceLiveData.observeForever(mSliceObserver)
+            mSliceObserver = SliceObserver(this)
+            sliceLiveData.observeForever(mSliceObserver!!)
             requireContext().contentResolver.registerContentObserver(
                 SlicePreferencesUtil.getStatusPath(mUriString), false, mContentObserver
             )
+            return
         }
 
         val screenTitleItem: SliceItem? = SlicePreferencesUtil.getScreenTitleItem(items)
@@ -542,9 +578,15 @@ class SliceShard(
     fun onPreferenceTreeClick(preference: Preference): Boolean {
         if (preference is SliceRadioPreference) {
             val radioPref: SliceRadioPreference = preference
-            if (!radioPref.isChecked) {
+
+            val alreadyChecked = radioPref.isChecked
+            if (!alreadyChecked) {
                 radioPref.isChecked = true
-                if (TextUtils.isEmpty(radioPref.uri)) {
+
+                val shouldSkipFiringIntentOnReselect =
+                    TextUtils.isEmpty(radioPref.uri) && !radioPref.fireIntentOnReselect
+
+                if (shouldSkipFiringIntentOnReselect) {
                     return true
                 }
             }
@@ -698,9 +740,15 @@ class SliceShard(
             savedInstanceState.getParcelable(KEY_PREFERENCE_FOLLOWUP_INTENT)
         mFollowupPendingIntentResultCode =
             savedInstanceState.getInt(KEY_PREFERENCE_FOLLOWUP_RESULT_CODE)
-        screenTitle = savedInstanceState.getCharSequence(KEY_SCREEN_TITLE)
-        mScreenSubtitle = savedInstanceState.getCharSequence(KEY_SCREEN_SUBTITLE)
-        mScreenIcon = savedInstanceState.getParcelable(KEY_SCREEN_ICON)
+        if (screenTitle == null) {
+            screenTitle = savedInstanceState.getCharSequence(KEY_SCREEN_TITLE)
+        }
+        if (mScreenSubtitle == null) {
+            mScreenSubtitle = savedInstanceState.getCharSequence(KEY_SCREEN_SUBTITLE)
+        }
+        if (mScreenIcon == null) {
+            mScreenIcon = savedInstanceState.getParcelable(KEY_SCREEN_ICON)
+        }
         mLastFocusedPreferenceKey = savedInstanceState.getString(KEY_LAST_PREFERENCE)
         setUri(savedInstanceState.getString(KEY_URI_STRING))
     }
@@ -775,6 +823,18 @@ class SliceShard(
         get() {
             return if (mCurrentPageId != 0) mCurrentPageId else TvSettingsEnums.PAGE_SLICE_DEFAULT
         }
+
+    private class SliceObserver(shard: SliceShard) : Observer<Slice?> {
+        private var mShard: SliceShard? = shard
+
+        override fun onChanged(value: Slice?) {
+            mShard?.onSliceChanged(value)
+        }
+
+        fun detach() {
+            mShard = null
+        }
+    }
 
     interface Callbacks {
         fun showProgressBar(toShow: Boolean)

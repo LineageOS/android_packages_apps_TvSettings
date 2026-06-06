@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Vždy aktivní vyhledávání: Povolit službě určování polohy Google a ostatním aplikacím hledat sítě, i když je síť Wi-Fi vypnutá"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Síť Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Síť Thread lokálně propojuje zařízení pro chytrou domácnost s podporou protokolu Thread a zlepšuje tak efektivitu a výkon.\n\nKdyž tuto možnost zapnete, vytvoří toto zařízení síť Thread nebo se k ní připojí. Přihlašovací údaje budou soukromě nahrány do cloudu pro snazší nastavení budoucích zařízení pro chytrou domácnost.\n\nKdyž tuto možnost vypnete, toto zařízení již nebude moci komunikovat s ostatními zařízeními v síti Thread. Některá zařízení a služby pro chytrou domácnost nemusí fungovat správně.\n\nDalší informace: g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Sdílet identifikační údaje sítě Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Sdílejte přihlašovací údaje sítě Thread s novými zařízeními, aby se mohla připojit k vaší síti Thread <xliff:g id="DEVICE">%1$s</xliff:g>"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Vygenerovat nový kód"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kód se obnoví za &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> min <xliff:g id="SECONDS">%2$02d</xliff:g> s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Identifikační údaje sítě Thread nelze sdílet"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Naskenujte nový QR kód nebo zadejte nový kód pro sdílení v doprovodné aplikaci"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Přihlašovací údaje sítě Thread byly sdíleny"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Platnost kódu vypršela, než bylo do sítě Thread přidáno jakékoli zařízení"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Vypnout síť Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Pokud tuto funkci vypnete, některá zařízení a služby pro chytrou domácnost nemusí fungovat správně. Chcete pokračovat?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Změňte režim energie a aktivujte síť Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos s Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Pokud chcete povolit prostorový zvuk, přejděte do Nastavení &gt; Dálkové ovládání a příslušenství &gt; Nastavení tlačítek dálkového ovládání &gt; Ovládání hlasitosti a pak vyberte jinou možnost než tohle zařízení."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Poznámka: Pokud zařízení správně neuvádí podporované formáty, možnost Automaticky nemusí fungovat."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automaticky"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Povolit všechny podporované formáty"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Odpojeno"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Nemáte oprávnění měnit nastavení Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Používá se pro zvuk televize"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Nastavení přizpůsobitelného tlačítka"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Přiřazení funkce k tlačítku nebo změna jeho přiřazení"</string>
     <string name="send_feedback" msgid="936698637869795473">"Odeslat zpětnou vazbu"</string>
     <string name="launch_help" msgid="2607478763131952469">"Centrum nápovědy"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -450,7 +461,7 @@
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetové připojení"</string>
     <string name="connected" msgid="4981532275162345997">"Připojeno"</string>
     <string name="not_connected" msgid="475810896484271663">"Nepřipojeno"</string>
-    <string name="wifi_no_internet" msgid="27421689535934864">"Nejste připojeni k internetu"</string>
+    <string name="wifi_no_internet" msgid="27421689535934864">"Nemáte připojení k internetu"</string>
     <string name="wifi_saved" msgid="4354792774811431829">"Uloženo"</string>
     <string name="wifi_bad_password" msgid="8686375382346768922">"Nesprávné heslo"</string>
     <string name="wifi_short_password" msgid="7658809378390032385">"Heslo sítě Wi-Fi je moc krátké"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Zapomenout"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Zapomenout konfiguraci <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Tato akce vymaže údaje používané k připojení k této síti, včetně uloženého hesla."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Připojte se k Wi-Fi: naskenujte QR kód pomocí mobilního telefonu a postupujte podle pokynů.\n \n V "<b>"telefonu Android"</b>" přejděte do Nastavení -&gt; Síť a internet -&gt; Wi-Fi -&gt; Vyberte síť Wi-Fi -&gt; Rozšířená nastavení -&gt; Přidat zařízení a potom naskenujte QR kód."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Připojte se k Wi-Fi: naskenujte QR kód pomocí mobilního telefonu a postupujte podle pokynů.\n \n V "<b>"telefonu Android"</b>" přejděte do Nastavení -&gt; Síť a internet -&gt; Internet -&gt; Vyberte síť Wi-Fi -&gt; Přidat zařízení a potom naskenujte QR kód."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Akci zrušíte stisknutím tlačítka Zpět"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR kód pro připojení k Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Sdílení přihlašovacích údajů sítě Thread se zařízením"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Pokud chcete do sítě Thread <xliff:g id="DEVICE">%1$s</xliff:g> přidat zařízení, naskenujte pomocí aplikace zařízení tento QR kód nebo zadejte kód pro sdílení.\n \nPoznámka: Použití těchto kódů umožní doprovodné aplikaci spravovat a přidávat zařízení do této sítě Thread. Kódy nesdílejte s aplikacemi, kterým nedůvěřujete.\n \nDalší informace: g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Pokračovat"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Změnit síť"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Konfigurovat"</string>
     <string name="captions_language" msgid="5905918439449912646">"Jazyk"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Výchozí"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Zjednodušená verze"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Jednodušší titulky pro snazší porozumění"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Velikost textu"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Styl titulků"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Vlastní možnosti"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Převod textu na řeč"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfigurace modulu"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Vyslovovat hesla"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplikace deaktivované systémem"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Následující aplikace byly deaktivovány, protože nadměrně zatěžovaly vnitřní paměť systému:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Momentálně nejsou deaktivovány žádné aplikace"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Aktuálně zakázáno. Pokud chcete aplikaci znovu používat, zapněte ji."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Povolit systému deaktivovat aplikace"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automaticky deaktivovat aplikace, aby se interní paměť televize nadměrně neopotřebovávala."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Preferovaný modul"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Rychlost řeči"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Přehrát ukázku"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Vytváření zprávy o chybě"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Dostupné virtuální klávesnice"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Spravovat klávesnice"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Fyzická klávesnice"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Zvolte rozložení klávesnice"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Výchozí"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Povoleno"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nepovoleno"</string>
     <string name="usage_access" msgid="3555037254084707746">"Údaje o využití aplikace"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Povolit ANGLE jako výchozí ovladač OpenGL ES"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimentální, vyžaduje restart."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Změna systémového ovladače OpenGL ES vyžaduje restart"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

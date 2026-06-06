@@ -1,0 +1,9 @@
+package: "com.android.tv.settings"
+container: "system_ext"
+
+flag {
+    name: "enable_physical_keyboard_layouts_per_ime_subtype"
+    namespace: "tv_settings"
+    description: "Gates the settings fragment and navigation flow for selecting physical keyboard layouts per IME subtype."
+    bug: "477683230"
+}

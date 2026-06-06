@@ -19,7 +19,7 @@
     <string name="settings_app_name" msgid="7931201304065140909">"సెట్టింగ్‌లు"</string>
     <string name="launcher_settings_app_name" msgid="1459269619779675736">"సెట్టింగ్‌లు"</string>
     <string name="launcher_network_app_name" msgid="8311763462169735002">"నెట్‌వర్క్"</string>
-    <string name="launcher_restricted_profile_app_name" msgid="3324091425480935205">"నియంత్రిత ప్రొఫైల్"</string>
+    <string name="launcher_restricted_profile_app_name" msgid="3324091425480935205">"పరిమితి ఉన్న (రిస్ట్రిక్టెడ్) ప్రొఫైల్"</string>
     <string name="general_action_yes" msgid="1303080504548165355">"అవును"</string>
     <string name="general_action_no" msgid="674735073031386948">"కాదు"</string>
     <string name="action_on_title" msgid="1074972820237738324">"ఆన్ చేయి"</string>
@@ -28,7 +28,7 @@
     <string name="action_off_description" msgid="1368039592272701910">"ఆఫ్‌లో ఉంది"</string>
     <string name="agree" msgid="8155497436593889753">"అంగీకరిస్తున్నాను"</string>
     <string name="disagree" msgid="7402998517682194430">"తిరస్కరిస్తున్నాను"</string>
-    <string name="enabled" msgid="5127188665060746381">"ఎనేబుల్ చేయబడింది"</string>
+    <string name="enabled" msgid="5127188665060746381">"ఎనేబుల్ అయింది"</string>
     <string name="disabled" msgid="4589065923272201387">"డిజేబుల్ చేయబడింది"</string>
     <string name="unavailable" msgid="1610732303812180196">"అందుబాటులో లేదు"</string>
     <string name="allow" msgid="6982558814345894019">"అనుమతించండి"</string>
@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"స్కానింగ్ ఎల్లప్పుడూ అందుబాటులో ఉంటుంది, Wi-Fi ఆఫ్‌లో ఉన్నప్పుడు నెట్‌వర్క్‌ల కోసం స్కాన్ చేయడానికి Google లొకేషన్‌ సర్వీస్‌ను, ఇతర యాప్‌లను అనుమతిస్తుంది"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread నెట్‌వర్క్"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread నెట్‌వర్క్ స్థానికంగా Thread-ఎనేబుల్ అయిన స్మార్ట్ హోమ్ పరికరాలను కనెక్ట్ చేస్తుంది, సామర్థ్యాన్ని, పనితీరును బూస్ట్ చేస్తుంది.\n\nఆన్ అయినప్పుడు, ఈ పరికరం మీ Thread నెట్‌వర్క్‌ను క్రియేట్ చేస్తుంది లేదా దానిలో చేరుతుంది. మీ ఫ్యూచర్ స్మార్ట్ హోమ్ పరికరాలను సులభంగా సెటప్ చేయడం కోసం ఆధారాలు క్లౌడ్‌కు ప్రైవేట్‌గా అప్‌లోడ్ అవుతాయి.\n\nఆఫ్ చేసినప్పుడు, ఈ పరికరం ఇకపై మీ Thread నెట్‌వర్క్‌లో ఉన్న ఇతర పరికరాలతో కమ్యూనికేట్ చేయలేదు. నిర్దిష్ట స్మార్ట్ హోమ్ పరికరాలు, సర్వీస్‌లు ఆశించిన విధంగా పని చేయకపోవచ్చు.\n\ng.co/tv/thread లో మరింత తెలుసుకోండి"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Thread నెట్‌వర్క్ ఆధారాలను షేర్ చేయండి"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"కొత్త డివైజ్‌లతో Thread నెట్‌వర్క్ ఆధారాలను షేర్ చేయండి, తద్వారా అవి మీ <xliff:g id="DEVICE">%1$s</xliff:g> Thread నెట్‌వర్క్‌లో చేరగలవు"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"కొత్త కోడ్‌ను పొందండి"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"&lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g>ని <xliff:g id="SECONDS">%2$02d</xliff:g>సె&lt;/b&gt;లో కోడ్ రిఫ్రెష్ అవుతుంది"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Thread ఆధారాలను షేర్ చేయడం సాధ్యపడదు"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"కొత్త QR కోడ్‌ను స్కాన్ చేయండి లేదా డివైజ్ యాప్‌లో కొత్త షేరింగ్ కోడ్‌ను ఎంటర్ చేయండి"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread ఆధారాలను షేర్ చేశారు"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"థ్రెడ్ నెట్‌వర్క్‌కు ఏదైనా డివైజ్‌ను జోడించడానికి ముందే కోడ్ గడువు ముగిసింది"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Thread నెట్‌వర్క్‌ను ఆఫ్ చేయాలా?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"ఆఫ్ చేస్తే, నిర్దిష్ట స్మార్ట్ హోమ్ పరికరాలు, సర్వీస్‌లు ఆశించిన విధంగా పని చేయకపోవచ్చు. మీరు కొనసాగించాలనుకుంటున్నారా?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Threadను ఎనేబుల్ చేయడానికి ఎనర్జీ మోడ్‌ను మార్చండి"</string>
@@ -126,7 +134,7 @@
     <string name="device_calibration" msgid="2907914144048739705">"క్రమాంకనం"</string>
     <string name="device_energy_saver" msgid="6611757996220443028">"టైమర్‌ను ఆఫ్ చేయండి"</string>
     <string name="device_energy_saver_summary" msgid="5306058475316008429">"టీవీని ఆఫ్ చేయడానికి, ఎనర్జీని ఆదా చేయడానికి టైమర్‌లను సెట్ చేయండి"</string>
-    <string name="device_fastpair" msgid="1235240814051277047">"పరికరాలు"</string>
+    <string name="device_fastpair" msgid="1235240814051277047">"డివైజ్‌లు"</string>
     <string name="surround_sound_select_formats" msgid="3232348550606222833">"సరౌండ్ సౌండ్ సెట్టింగ్‌లు"</string>
     <string name="surround_sound_category_title" msgid="5688539514178173911">"సరౌండ్ సౌండ్"</string>
     <string name="surround_sound_format_ac3" msgid="4759143098751306492">"డాల్బీ డిజిటల్"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"డాల్బీ ట్రూHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"డాల్బీ డిజిటల్ ప్లస్‌తో డాల్బీ అట్మోస్"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"సరౌండ్ సౌండ్‌ను ఎనేబుల్ చేయడానికి, సెట్టింగ్‌లు &gt; రిమోట్‌లు &amp; యాక్సెసరీలు &gt; రిమోట్ బటన్‌లను సెటప్ చేయండి &gt; వాల్యూమ్ కంట్రోల్ ఆప్షన్‌లకు వెళ్లి, ఆపై ఈ డివైజ్‌ను కాకుండా వేరే ఆప్షన్‌ను ఎంచుకోండి."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"గమనిక: మీ పరికరం సపోర్ట్ చేసే ఫార్మాట్‌లు సరిగా రిపోర్ట్ చేయకపోతే, ఆటోమేటిక్ ఆప్షన్ పని చేయకపోవచ్చు."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"ఆటోమేటిక్"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"సపోర్ట్ ఉన్న అన్ని ఫార్మాట్‌లను ఎనేబుల్ చేయండి"</string>
@@ -249,7 +258,7 @@
     <string name="accessory_options" msgid="774592782382321681">"ఉపకరణం"</string>
     <string name="accessory_unpair" msgid="2473411128146068804">"జతను తీసివేయండి"</string>
     <string name="accessory_battery" msgid="2283700366184703548">"బ్యాటరీ <xliff:g id="PERCENTAGE">%1$d</xliff:g>%%"</string>
-    <string name="accessory_unpairing" msgid="2529195578082286563">"జత చేయబడిన పరికరాన్ని తీసివేస్తోంది..."</string>
+    <string name="accessory_unpairing" msgid="2529195578082286563">"డివైజ్‌ ను అన్‌పెయిరింగ్ చేస్తోంది…"</string>
     <string name="accessory_connected" msgid="5229574480869175180">"కనెక్ట్ చేయబడినది"</string>
     <string name="accessory_change_name" msgid="6493717176878500683">"పేరు మార్చు"</string>
     <string name="accessory_change_name_title" msgid="451188562035392238">"ఈ అనుబంధ పరికరం కోసం కొత్త పేరును నమోదు చేయండి"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"డిస్‌కనెక్ట్ అయింది"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"మీకు బ్లూటూత్ సెట్టింగ్‌లను మార్చడానికి అనుమతి లేదు."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"టీవీ ఆడియో కోసం ఉపయోగించండి"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"అనుకూలంగా సెట్ చేయగల బటన్‌ను సెటప్ చేయండి"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"బటన్‌కు ఫీచర్‌ను కేటాయించండి లేదా మళ్లీ కేటాయించండి"</string>
     <string name="send_feedback" msgid="936698637869795473">"ఫీడ్‌బ్యాక్ పంపండి"</string>
     <string name="launch_help" msgid="2607478763131952469">"సహాయ కేంద్రం"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -350,12 +361,12 @@
     <string name="enterprise_privacy_ca_certs_personal" msgid="7641368559306519707">"మీ వ్యక్తిగత ప్రొఫైల్‌‌లో విశ్వసనీయ ఆధారాలు"</string>
     <string name="enterprise_privacy_ca_certs_work" msgid="2905939250974399645">"మీ కార్యాలయ ప్రొఫైల్‌‌లో విశ్వసనీయ ఆధారాలు"</string>
     <string name="enterprise_privacy_number_ca_certs" msgid="5918439861975410142">"{count,plural, =1{# CA సర్టిఫికెట్}other{# CA సర్టిఫికెట్‌లు}}"</string>
-    <string name="enterprise_privacy_lock_device" msgid="3140624232334033641">"నిర్వాహకులు పరికరాన్ని లాక్ చేయగలరు మరియు పాస్‌వర్డ్‌ని రీసెట్ చేయగలరు"</string>
+    <string name="enterprise_privacy_lock_device" msgid="3140624232334033641">"డివైజ్‌ ను అడ్మిన్ లాక్ చేయగలరు, పాస్‌వర్డ్‌ను రీసెట్ చేయగలరు"</string>
     <string name="enterprise_privacy_wipe_device" msgid="1714271125636510031">"పరికరంలో ఉన్న మొత్తం డేటాను నిర్వాహకులు తొలగించగలరు"</string>
     <string name="enterprise_privacy_failed_password_wipe_device" msgid="8272298134556250600">"మొత్తం పరికర డేటాను తొలగించడానికి ముందు పాస్‌వర్డ్ విఫలయత్నాలు"</string>
     <string name="enterprise_privacy_failed_password_wipe_work" msgid="1184137458404844014">"కార్యాలయ ప్రొఫైల్ డేటాను తొలగించడానికి ముందు పాస్‌వర్డ్ విఫలయత్నాలు"</string>
     <string name="enterprise_privacy_number_failed_password_wipe" msgid="277415009661470768">"{count,plural, =1{# ప్రయత్నం}other{# ప్రయత్నాలు}}"</string>
-    <string name="do_disclosure_generic" msgid="8390478119591845948">"ఈ పరికరాన్ని మీ సంస్థ నిర్వహిస్తోంది."</string>
+    <string name="do_disclosure_generic" msgid="8390478119591845948">"ఈ డివైజ్‌ను మీ సంస్థ మేనేజ్ చేస్తోంది."</string>
     <string name="do_disclosure_with_name" msgid="4755509039938948975">"ఈ పరికరం <xliff:g id="ORGANIZATION_NAME">%s</xliff:g> ద్వారా నిర్వహించబడుతోంది."</string>
     <string name="do_disclosure_learn_more_separator" msgid="4226390963162716446">" "</string>
     <string name="hdr_capability" msgid="3331021013422460270">"- %1$s"</string>
@@ -410,7 +421,7 @@
     <string name="oem_unlock_enable_disabled_summary_connectivity" msgid="2979556699380115576">"ముందుగా ఇంటర్నెట్‌కు కనెక్ట్ చేయండి"</string>
     <string name="oem_unlock_enable_disabled_summary_connectivity_or_locked" msgid="1946089732305102622">"ఇంటర్నెట్‌కి కనెక్ట్ చేయండి లేదా మీ క్యారియర్‌ని సంప్రదించండి"</string>
     <string name="oem_unlock_enable_disabled_summary_sim_locked_device" msgid="5634005787486307657">"క్యారియర్ ద్వారా లాక్ చేయబడిన పరికరాల్లో అందుబాటులో లేదు"</string>
-    <string name="oem_lock_info_message" msgid="2165887409937351689">"దయచేసి పరికర రక్షణ ఫీచర్‌ని ప్రారంభించడానికి పరికరాన్ని మళ్లీ ప్రారంభించండి."</string>
+    <string name="oem_lock_info_message" msgid="2165887409937351689">"దయచేసి డివైజ్‌ ప్రొటెక్షన్ ఫీచర్‌ను ప్రారంభించడానికి సదరు డివైజ్‌ ను రీస్టార్ట్ చేయండి."</string>
     <string name="automatic_storage_manager_freed_bytes" msgid="1654574152815129396">"మొత్తం <xliff:g id="SIZE">%1$s</xliff:g> అందుబాటులో ఉంచబడింది\n\nచివరిగా <xliff:g id="DATE">%2$s</xliff:g>న అమలు చేయబడింది"</string>
     <string name="fcc_equipment_id" msgid="6731077083927000108">"ఉపకరణ ID"</string>
     <string name="baseband_version" msgid="5618116741093274294">"బేస్‌బ్యాండ్ వెర్షన్‌"</string>
@@ -441,7 +452,7 @@
     <string name="title_random_mac_settings" msgid="6685812569356353378">"గోప్యత"</string>
   <string-array name="random_mac_settings_entries">
     <item msgid="3457228452595715533">"ర్యాండమైజ్ చేయబడిన MACను ఉపయోగించండి (ఆటోమేటిక్)"</item>
-    <item msgid="2490415280467390067">"MAC పరికరాన్ని ఉపయోగించండి"</item>
+    <item msgid="2490415280467390067">"MAC డివైజ్‌ ను ఉపయోగించండి"</item>
   </string-array>
     <string name="mac_address_not_available" msgid="2992935344891853369">"అందుబాటులో లేదు"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"ర్యాండమైజ్ చేయబడిన MAC"</string>
@@ -451,7 +462,7 @@
     <string name="connected" msgid="4981532275162345997">"కనెక్ట్ చేయబడింది"</string>
     <string name="not_connected" msgid="475810896484271663">"కనెక్ట్ కాలేదు"</string>
     <string name="wifi_no_internet" msgid="27421689535934864">"ఇంటర్నెట్ లేదు"</string>
-    <string name="wifi_saved" msgid="4354792774811431829">"సేవ్ చేయబడింది"</string>
+    <string name="wifi_saved" msgid="4354792774811431829">"సేవ్ అయింది"</string>
     <string name="wifi_bad_password" msgid="8686375382346768922">"పాస్‌వర్డ్ తప్పు"</string>
     <string name="wifi_short_password" msgid="7658809378390032385">"Wi-Fi పాస్‌వర్డ్ చాలా చిన్నదిగా ఉంది"</string>
     <string name="wifi_captive_portal" msgid="8262150024660339529">"సైన్ ఇన్ అవసరం"</string>
@@ -490,7 +501,7 @@
     <string name="title_wifi_ip_settings_invalid" msgid="7283801973512992014">"IP సెట్టింగ్‌లు చెల్లవు"</string>
     <string name="title_wifi_known_network" msgid="6162483884727898697">"<xliff:g id="SSID">%1$s</xliff:g> సేవ్ చేయబడిన నెట్‌వర్క్"</string>
     <string name="title_wifi_scan_qr_code" msgid="7485605625055717874">"చేరడానికి QR కోడ్‌ను స్కాన్ చేయండి"</string>
-    <string name="wifi_action_try_again" msgid="8920677153891141148">"మళ్లీ ప్రయత్నించు"</string>
+    <string name="wifi_action_try_again" msgid="8920677153891141148">"మళ్లీ ట్రై చేయండి"</string>
     <string name="wifi_action_view_available_networks" msgid="609561604257828342">"అందుబాటులో ఉన్న నెట్‌వర్క్‌లను చూడండి"</string>
     <string name="wifi_connecting" msgid="4234341255109283018">"<xliff:g id="SSID">%1$s</xliff:g>కి కనెక్ట్ చేస్తోంది"</string>
     <string name="wifi_saving" msgid="320653339670641708">"<xliff:g id="SSID">%1$s</xliff:g> కాన్ఫిగరేషన్‌ను సేవ్ చేస్తోంది"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"విస్మరించండి"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g>‌ను విస్మరించాలా?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"ఇది సేవ్ చేసిన పాస్‌వర్డ్‌తో సహా ఈ నెట్‌వర్క్‌కి కనెక్ట్ చేయడా. ఉపయో. సమాచారాన్ని క్లియర్ చేస్తుంది"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" మీ మొబైల్ ఫోన్‌లో QR కోడ్‌ను స్కాన్ చేయడం ద్వారా Wi-Fiకి కనెక్ట్ అవండి, సూచనను ఫాలో చేయండి.\n \n Android ఫోన్ "<b>"లో"</b>" సెట్టింగ్‌లు -&gt; నెట్‌వర్క్ &amp; ఇంటర్నెట్ -&gt; Wi-Fiకి వెళ్లండి -&gt; Wi-Fi -&gt; అధునాతనంను ఎంచుకోండి -&gt; పరికరాన్ని జోడించి, ఆపై QR కోడ్‌ను స్కాన్ చేయండి."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" మీ మొబైల్ ఫోన్‌లో QR కోడ్‌ను స్కాన్ చేయడం ద్వారా Wi-Fiకి కనెక్ట్ అయి, సూచనలను ఫాలో అవ్వండి.\n \n "<b>"Android ఫోన్ నుండి"</b>" సెట్టింగ్‌లు -&gt; నెట్‌వర్క్ &amp; ఇంటర్నెట్ -&gt; ఇంటర్నెట్‌కు వెళ్లండి -&gt; Wi-Fiని ఎంచుకొని -&gt; డివైజ్‌ను జోడించి, ఆపై QR కోడ్‌ను స్కాన్ చేయండి."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"రద్దు చేయడానికి \'వెనుకకు\' బటన్‌ను నొక్కండి"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fiకి కనెక్ట్ అవ్వడానికి QR కోడ్"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"డివైజ్‌కు Thread ఆధారాలను షేర్ చేయండి"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"మీ <xliff:g id="DEVICE">%1$s</xliff:g> Thread నెట్‌వర్క్‌కు డివైజ్‌ను జోడించడానికి, ఈ QR కోడ్‌ను స్కాన్ చేయడానికి లేదా షేరింగ్ కోడ్‌ను ఎంటర్ చేయడానికి, డివైజ్ యాప్‌ను ఉపయోగించండి.\n \nగమనిక: ఈ కోడ్‌లను ఉపయోగించడం వలన ఈ Thread నెట్‌వర్క్‌కు డివైజ్‌లను అడ్మినిస్టర్ చేయడానికి, మేనేజ్ చేయడానికి, జోడించడానికి డివైజ్ యాప్‌ను అనుమతిస్తుంది. మీరు విశ్వసించని యాప్‌లతో కోడ్‌లను షేర్ చేయవద్దు.\n \ng.co/tv/thread లింక్‌లో మరింత తెలుసుకోండి"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"సరే"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"కొనసాగించండి"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"నెట్‌వర్క్‌ని మార్చండి"</string>
@@ -512,7 +526,7 @@
     <string name="wifi_action_dhcp" msgid="6172127495589802964">"DHCP"</string>
     <string name="wifi_action_static" msgid="8139559358727790887">"స్టాటిక్"</string>
     <string name="wifi_action_status_info" msgid="3947061894001350963">"స్టేటస్‌ సమాచారం"</string>
-    <string name="wifi_action_advanced_options_title" msgid="2863126553877147921">"అధునాతన ఎంపికలు"</string>
+    <string name="wifi_action_advanced_options_title" msgid="2863126553877147921">"అడ్వాన్స్‌డ్ ఆప్షన్‌లు"</string>
     <string name="wifi_ip_settings_invalid_ip_address" msgid="4051342269154914595">"చెల్లుబాటు అయ్యే IP అడ్రస్‌ను నమోదు చేయండి"</string>
     <string name="wifi_ip_settings_invalid_gateway" msgid="4511579679784872130">"చెల్లుబాటు అయ్యే గేట్‌వే అడ్రస్‌ను నమోదు చేయండి"</string>
     <string name="wifi_ip_settings_invalid_dns" msgid="5111100342560120360">"చెల్లుబాటు అయ్యే DNS అడ్రస్‌ను నమోదు చేయండి"</string>
@@ -624,7 +638,7 @@
     <string name="does_not_exist" msgid="4071082040759146781">"యాప్‌ ఉనికిలో లేదు."</string>
     <string name="invalid_location" msgid="5571789982293787489">"ఇన్‌స్టాల్ లొకేషన్ చెల్లదు."</string>
     <string name="system_package" msgid="8276098460517049146">"సిస్టమ్ అప్‌డేట్‌లను బాహ్య మీడియాలో ఇన్‌స్టాల్ చేయడం సాధ్యపడదు."</string>
-    <string name="move_error_device_admin" msgid="4144472536756635173">"పరికర నిర్వాహకుడిని బాహ్య మీడియాలో ఇన్‌స్టాల్ చేయలేరు."</string>
+    <string name="move_error_device_admin" msgid="4144472536756635173">"డివైజ్ అడ్మినిస్ట్రేటర్‌ను బాహ్య మీడియాలో ఇన్‌స్టాల్ చేయలేరు."</string>
     <string name="learn_more_action" msgid="7972102006620925604">"మరింత తెలుసుకోండి"</string>
     <string name="system_date" msgid="2503462662633178207">"తేదీ"</string>
     <string name="system_time" msgid="8434726081412227535">"సమయం"</string>
@@ -763,8 +777,10 @@
     <string name="captions_configure" msgid="711991018642931958">"కాన్ఫిగర్ చేయి"</string>
     <string name="captions_language" msgid="5905918439449912646">"భాష"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"ఆటోమేటిక్"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"సులభంగా చదవగలిగేది"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"సులభంగా అర్థం చేసుకోవడానికి సరళమైన క్యాప్షన్‌లు"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"వచన సైజ్‌"</string>
-    <string name="captions_captionstyle" msgid="6650139717545516071">"క్యాప్షన్‌ శైలి"</string>
+    <string name="captions_captionstyle" msgid="6650139717545516071">"క్యాప్షన్‌ స్టయిల్"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"అనుకూల ఎంపికలు"</string>
     <string name="captions_fontfamily" msgid="1026632786438880997">"ఫాంట్ కుటుంబం"</string>
     <string name="captions_textcolor" msgid="1566679779609140317">"వచనం రంగు"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"టెక్స్ట్ టు స్పీచ్"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"ఇంజిన్ కాన్ఫిగరేషన్"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"పాస్‌వర్డ్‌లను చదివి వినిపించండి"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"సిస్టమ్ ద్వారా డిజేబుల్ అయిన యాప్‌లు"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"సిస్టమ్ ఇంటర్నల్ మెమరీపై విపరీతమైన ఒత్తిడిని కలిగిస్తున్నందున, కింది యాప్‌లు డిజేబుల్ అయ్యాయి:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"ప్రస్తుతం యాప్‌లు ఏవీ డిజేబుల్ కాలేదు"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"ప్రస్తుతం డిజేబుల్ అయింది. ఈ యాప్‌ను మళ్లీ ఉపయోగించడానికి ఆన్ చేయండి."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"యాప్‌లను డిజేబుల్ చేయడానికి సిస్టమ్‌ను అనుమతించండి"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"టీవీ ఇంటర్నల్ మెమరీ త్వరగా పాడవకుండా కాపాడటానికి, యాప్‌లను ఆటోమేటిక్‌గా డిజేబుల్ చేయండి."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"ప్రాధాన్య ఇంజిన్"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"స్పీచ్ రేట్"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"నమూనాను ప్లే చేయి"</string>
@@ -817,7 +839,7 @@
     <string name="system_hdcp_checking" msgid="3757586362130048838">"HDCP తనిఖీ"</string>
     <string name="system_hdmi_optimization" msgid="4122753440620724144">"HDMI అనుకూలీకరణ"</string>
     <string name="system_reboot_confirm" msgid="7035370306447878560">"ఇప్పుడే రీస్టార్ట్ చేయాలా?"</string>
-    <string name="system_desc_reboot_confirm" msgid="1567738857421128179">"ఈ సెట్టింగ్‌ను అప్‌డేట్ చేయడానికి, మీ పరికరాన్ని పునఃప్రారంభించాలి"</string>
+    <string name="system_desc_reboot_confirm" msgid="1567738857421128179">"ఈ సెట్టింగ్‌ను అప్‌డేట్ చేయడానికి, మీ డివైజ్‌ ను రీస్టార్ట్ చేయాలి"</string>
     <string name="system_never_check" msgid="2860070727606369055">"ఎప్పటికీ తనిఖీ చేయవద్దు"</string>
     <string name="system_check_for_drm_content_only" msgid="6667617772587997533">"DRM కంటెంట్‌కు మాత్రమే చెక్ చేయండి"</string>
     <string name="system_always_check" msgid="384870282800221580">"ఎల్లప్పుడూ చెక్ చేయండి"</string>
@@ -938,7 +960,7 @@
     <string name="inputs_header_standby_input" msgid="600117963181008144">"{count,plural, =1{స్టాండ్‌బై ఇన్‌పుట్}other{స్టాండ్‌బై ఇన్‌పుట్‌లు}}"</string>
     <string name="inputs_header_disconnected_input" msgid="3852361100151289264">"{count,plural, =1{కనెక్ట్ చేయబడని ఇన్‌పుట్}other{కనెక్ట్ చేయబడని ఇన్‌పుట్‌లు}}"</string>
     <string name="user_add_profile_item_summary" msgid="3211866291940617804">"మీ ఖాతాలోని యాప్‌లు మరియు ఇతర కంటెంట్‌కి యాక్సెస్‌ను నియంత్రించండి"</string>
-    <string name="user_new_profile_name" msgid="6637593067318708353">"నియంత్రిత ప్రొఫైల్"</string>
+    <string name="user_new_profile_name" msgid="6637593067318708353">"పరిమితి ఉన్న ప్రొఫైల్"</string>
     <string name="user_restrictions_controlled_by" msgid="8124926446168030445">"<xliff:g id="APP">%1$s</xliff:g> ద్వారా నియంత్రించబడింది"</string>
     <string name="app_not_supported_in_limited" msgid="4046604594925826955">"నియంత్రిత ప్రొఫైల్‌ల్లో ఈ యాప్‌నకు మద్దతు లేదు"</string>
     <string name="app_sees_restricted_accounts" msgid="174038126799649152">"ఈ యాప్‌ మీ ఖాతాలను యాక్సెస్‌ చేయగలదు"</string>
@@ -951,7 +973,7 @@
     <string name="restricted_profile_configure_title" msgid="3327502517511010296">"సెట్టింగ్‌లు"</string>
     <string name="restricted_profile_configure_apps_title" msgid="2244201859522056827">"అనుమతించిన యాప్‌లు"</string>
     <string name="restricted_profile_allowed" msgid="970921490464867884">"అనుమతించబడింది"</string>
-    <string name="restricted_profile_not_allowed" msgid="8184983064118036268">"అనుమతించబడలేదు"</string>
+    <string name="restricted_profile_not_allowed" msgid="8184983064118036268">"అనుమతి లేదు"</string>
     <string name="restricted_profile_customize_restrictions" msgid="4723577877385636704">"పరిమితులను అనుకూలంగా మార్చండి"</string>
     <string name="restricted_profile_configure_apps_description_loading" msgid="3293508876131962699">"ఒక క్షణం…"</string>
     <string name="restricted_profile_change_password_title" msgid="6961384850606763601">"పిన్‌ను మార్చండి"</string>
@@ -978,7 +1000,7 @@
     <string name="label_done_key" msgid="8576286462300373440">"పూర్తయింది"</string>
     <string name="wifi_setup_connection_success" msgid="3301901673876973474">"విజయవంతంగా కనెక్ట్ చేయబడింది"</string>
     <string name="wifi_setup_already_connected" msgid="2135251990280273625">"ఇప్పటికే కనెక్ట్ అయ్యింది"</string>
-    <string name="wifi_setup_save_success" msgid="6862510218032734919">"విజయవంతంగా సేవ్ చేయబడింది"</string>
+    <string name="wifi_setup_save_success" msgid="6862510218032734919">"విజయవంతంగా సేవ్ అయింది"</string>
     <string name="device_apps_app_management_version" msgid="2119174719194899740">"వెర్షన్‌ <xliff:g id="APP_VERSION">%1$s</xliff:g>"</string>
     <string name="device_apps_app_management_open" msgid="4249743535677261897">"తెరువు"</string>
     <string name="device_apps_app_management_force_stop" msgid="4454221309989640309">"ఫోర్స్ స్టాప్"</string>
@@ -992,7 +1014,7 @@
     <string name="device_apps_app_management_enable" msgid="9173340340253029114">"ఎనేబుల్ చేయి"</string>
     <string name="device_apps_app_management_enable_desc" msgid="8686291003061136476">"మీరు ఈ యాప్‌ను ప్రారంభించాలనుకుంటున్నారా?"</string>
     <string name="device_apps_app_management_storage_used" msgid="6725789557993296433">"వినియోగించిన స్టోరేజ్"</string>
-    <string name="device_apps_app_management_storage_used_desc" msgid="8928632612101487179">"<xliff:g id="VOLUME">%2$s</xliff:g>లో <xliff:g id="SIZE">%1$s</xliff:g> ఉపయోగించబడింది"</string>
+    <string name="device_apps_app_management_storage_used_desc" msgid="8928632612101487179">"<xliff:g id="VOLUME">%2$s</xliff:g>లో <xliff:g id="SIZE">%1$s</xliff:g> ఉపయోగించారు"</string>
     <string name="device_apps_app_management_clear_data" msgid="7305471678286735600">"డేటాను తీసివేయండి"</string>
     <string name="device_apps_app_management_clear_data_desc" msgid="170972356946852847">"ఈ యాప్‌ డేటా మొత్తం శాశ్వతంగా తొలగించబడుతుంది.\nఇందులోని అన్ని ఫైళ్లు, సెట్టింగ్‌లు, ఖాతాలు, డేటాబేస్‌లు మొదలైనవి"</string>
     <string name="device_apps_app_management_clear_default" msgid="4566187319647111484">"ఆటోమేటిక్ సెట్టింగ్‌లను క్లియర్ చేయండి"</string>
@@ -1040,10 +1062,10 @@
     <string name="privacy_backup_data" msgid="3604057980102997914">"నా డేటాను బ్యాకప్ చేయి"</string>
     <string name="privacy_backup_account" msgid="4527813051841860610">"బ్యాకప్ చేయాల్సిన ఖాతా"</string>
     <string name="privacy_automatic_restore" msgid="7117805818589418118">"ఆటోమేటిక్ పున‌రుద్ధ‌ర‌ణ‌"</string>
-    <string name="factory_reset_device" msgid="6509900821515094361">"పరికరాన్ని రీసెట్ చేయండి"</string>
-    <string name="factory_reset_description" msgid="6697396335158766785">"ఇది మీ పరికరాన్ని ఆటోమేటిక్‌గా సెట్ చేయబడి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేయబడిన యాప్‌లు అన్నిటినీ తొలగిస్తుంది."</string>
-    <string name="factory_reset_info_description" msgid="5098454670833183487">"ఇది మీ పరికరాన్ని ఆటోమేటిక్‌గా సెట్ చేయబడి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేయబడిన యాప్‌లు అన్నిటినీ తొలగిస్తుంది."</string>
-    <string name="factory_reset_content_description" msgid="1677022688420116803">"ఫ్యాక్టరీ రీసెట్, ఇది మీ పరికరాన్ని ఆటోమేటిక్‌గా సెట్ చేయబడి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేయబడిన యాప్‌లు అన్నిటినీ తొలగిస్తుంది."</string>
+    <string name="factory_reset_device" msgid="6509900821515094361">"డివైజ్‌ ను రీసెట్ చేయండి"</string>
+    <string name="factory_reset_description" msgid="6697396335158766785">"ఇది మీ డివైజ్‌ ను ఆటోమేటిక్‌గా సెట్ చేసి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేసిన యాప్‌లు అన్నింటినీ తొలగిస్తుంది."</string>
+    <string name="factory_reset_info_description" msgid="5098454670833183487">"ఇది మీ డివైజ్‌ ను ఆటోమేటిక్‌గా సెట్ చేసి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేసిన యాప్‌లు అన్నింటినీ తొలగిస్తుంది."</string>
+    <string name="factory_reset_content_description" msgid="1677022688420116803">"ఫ్యాక్టరీ రీసెట్, ఇది మీ డివైజ్‌ ను ఆటోమేటిక్‌గా సెట్ చేసి ఉండే సెట్టింగ్‌లకు రీస్టోర్ చేస్తుంది, అలాగే డేటా, ఖాతాలు, ఫైళ్లు, డౌన్‌లోడ్ చేసిన యాప్‌లు అన్నింటినీ తొలగిస్తుంది."</string>
     <string name="confirm_factory_reset_description" msgid="1337483463207721713">"ఈ పరికరంలో మీ వ్యక్తిగత సమాచారం మొత్తాన్ని, డౌన్‌లోడ్ చేయబడిన యాప్‌లు అన్నింటిని తొలగించాలా? అమలు జరిగాక మీరు ఈ చర్యను తిరిగి రద్దు చేయలేరు!"</string>
     <string name="confirm_factory_reset_device" msgid="4308646529880718465">"అన్నింటినీ తొలగించండి"</string>
     <string name="select_device_name_title" msgid="3045019448327493634">"మీ <xliff:g id="DEVICEMODEL">%1$s</xliff:g> కోసం పేరును ఎంచుకోండి"</string>
@@ -1074,8 +1096,11 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"బగ్ రిపోర్ట్‌ను సంగ్రహిస్తోంది"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"అందుబాటులో ఉన్న వర్చువల్ కీబోర్డ్‌లు"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"కీబోర్డ్‌లను నిర్వహించండి"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"ఫిజికల్‌ కీబోర్డ్"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"కీబోర్డ్ లేఅవుట్‌ను ఎంచుకోండి"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ఆటోమేటిక్ సెట్టింగ్"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"అనుమతించబడింది"</string>
-    <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"అనుమతించబడలేదు"</string>
+    <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"అనుమతి లేదు"</string>
     <string name="usage_access" msgid="3555037254084707746">"యాప్ వినియోగ డేటా"</string>
     <string name="usage_access_description" msgid="6545638068710045735">"యాప్ వినియోగ డేటాతో ఒక యాప్‌ మీరు ఉపయోగించే ఇతర యాప్‌ల గురించి, వాటిని ఎంత తరచుగా ఉపయోగిస్తున్నారనే దాని గురించి అలాగే మీ క్యారియర్, భాష సెట్టింగ్‌లు, ఇతర వివరాలను ట్రాక్ చేయగలదు."</string>
     <string name="high_power_apps" msgid="5841073958519976562">"శక్తి అనుకూలీకరణ"</string>
@@ -1091,7 +1116,7 @@
     <string name="directory_access" msgid="7338555825237012006">"డైరెక్టరీ యాక్సెస్"</string>
     <string name="directory_access_description" msgid="3630855858552422012">"నిర్దిష్ట డైరెక్టరీలను యాక్సెస్ చేయడానికి ఈ యాప్‌లు అనుమతిని కలిగి ఉన్నాయి."</string>
     <string name="directory_on_volume" msgid="5628089584970521703">"<xliff:g id="VOLUME">%1$s</xliff:g> (<xliff:g id="DIRECTORY">%2$s</xliff:g>)"</string>
-    <string name="system_alert_window_settings" msgid="5790572489650085051">"ఇతర యాప్‌ల ఎగువన ప్రదర్శన"</string>
+    <string name="system_alert_window_settings" msgid="5790572489650085051">"ఇతర యాప్‌ల పైన డిస్‌ప్లే"</string>
     <string name="permit_draw_overlay" msgid="5312730681030266735">"ఇతర యాప్‌ల ఎగువన కనిపించడానికి అనుమతించండి"</string>
     <string name="allow_overlay_description" msgid="5152329837278240259">"మీరు ఉపయోగించే ఇతర యాప్‌లలో ఎగువ భాగంలో కనిపించడం కోసం ఒక యాప్‌ని అనుమతించండి. మీరు ఆ యాప్‌లను ఉపయోగించే సమయంలో ఇది అంతరాయం కలిగించవచ్చు లేదా అవి కనిపించే లేదా ప్రవర్తించే తీరును మార్చవచ్చు."</string>
     <string name="media_management_apps_title" msgid="4896585493944143777">"మీడియా మేనేజ్‌మెంట్ యాప్‌లు"</string>
@@ -1152,7 +1177,7 @@
     <string name="add_device_admin_msg" msgid="5390773166682603421">"డివైజ్ నిర్వాహకుల యాప్‌ను యాక్టివేట్‌ చేయాలా?"</string>
     <string name="add_device_admin" msgid="5078281377915844544">"ఈ పరికరం నిర్వాహకుల యాప్‌ను యాక్టివేట్‌ చేయి"</string>
     <string name="device_admin_warning" msgid="7399916080685200660">"ఈ \'అడ్మిన్‌ యాప్‌\'ను యాక్టివేట్‌ చేస్తే, <xliff:g id="APP_NAME">%1$s</xliff:g> యాప్, ఈ కింది పనులు చేయగలుగుతుంది:"</string>
-    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"ఈ పరికరం <xliff:g id="APP_NAME">%1$s</xliff:g> ద్వారా నిర్వహించబడుతుంది, పర్యవేక్షించబడుతుంది."</string>
+    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"ఈ డివైజ్ <xliff:g id="APP_NAME">%1$s</xliff:g> ద్వారా నిర్వహించబడుతుంది, పర్యవేక్షించబడుతుంది."</string>
     <string name="device_admin_status" msgid="5467001937240455367">"ఈ అడ్మిన్ యాప్ యాక్టివ్‌గా ఉంది. కింది చర్యలు చేయడానికి <xliff:g id="APP_NAME">%1$s</xliff:g> యాప్‌ను అనుమతిస్తుంది:"</string>
     <string name="adding_profile_owner_warning" msgid="3888867082224127564">"కొనసాగిస్తే, మీ యూజర్‌ను మీ అడ్మిన్ మేనేజ్ చేయగలరు, దాని వలన మీ వ్యక్తిగత డేటాతో పాటు అనుబంధితంగా ఉన్న డేటా కూడా స్టోర్ చేయబడవచ్చు.\n\nమీ అడ్మిన్ నెట్‌వర్క్ యాక్టివిటీ మరియు మీ పరికరం యొక్క లొకేషన్ సమాచారంతో పాటు ఈ యూజర్‌కు అనుబంధితంగా ఉన్న సెట్టింగ్‌లు, యాక్సెస్, యాప్‌లు మరియు డేటాను పర్యవేక్షించగలరు, మేనేజ్ చేయగలరు."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"బగ్ రిపోర్ట్‌ను షేర్ చేయాలా?"</string>
@@ -1164,7 +1189,7 @@
     <string name="network_connection_request_dialog_title" msgid="4103963119407212989">"<xliff:g id="APPNAME">%1$s</xliff:g>తో కలిపి ఉపయోగించే పరికరం"</string>
     <string name="network_connection_timeout_dialog_message" msgid="8408857135950230472">"పరికరాలు ఏవీ కనుగొనబడలేదు. పరికరాలు ఆన్‌లో ఉన్నాయని, కనెక్ట్ చేయడానికి అందుబాటులో ఉన్నాయని నిర్ధారించుకోండి."</string>
     <string name="network_connection_timeout_dialog_ok" msgid="5374522862360880609">"మళ్ళీ ట్రై చేయండి"</string>
-    <string name="network_connection_errorstate_dialog_message" msgid="3346121178275518630">"ఏదో తప్పు జరిగింది. పరికరాన్ని ఎంచుకునే రిక్వెస్ట్‌ను ఈ యాప్ రద్దు చేసింది."</string>
+    <string name="network_connection_errorstate_dialog_message" msgid="3346121178275518630">"ఏదో తప్పు జరిగింది. డివైజ్‌ ను ఎంచుకునే రిక్వెస్ట్‌ను ఈ యాప్ రద్దు చేసింది."</string>
     <string name="network_connection_connect_successful" msgid="2981223044343511313">"విజయవంతంగా కనెక్ట్ చేయబడింది"</string>
     <string name="network_connection_request_dialog_showall" msgid="2653775399674126208">"అన్నీ చూపించు"</string>
     <string name="progress_scanning" msgid="3323638586482686516">"వెతుకుతోంది"</string>
@@ -1185,7 +1210,7 @@
     <string name="menu_monitor" msgid="1132156256141628466">"పర్యవేక్షణ"</string>
     <string name="adb_pairing_device_dialog_ethernet_pairing_code_label" msgid="7551782499828944838">"ఈథర్‌నెట్ పెయిరింగ్ కోడ్"</string>
     <string name="energy_modes" msgid="1331693860386361744">"ఎనర్జీ మోడ్స్"</string>
-    <string name="energy_modes_summary" msgid="2324906343309484649">"ఉపయోగంలో లేనప్పుడు ఈ సెట్టింగ్‌లు పరికరాన్ని ప్రభావితం చేస్తాయి"</string>
+    <string name="energy_modes_summary" msgid="2324906343309484649">"ఉపయోగంలో లేనప్పుడు ఈ సెట్టింగ్‌లు డివైజ్‌ ను ప్రభావితం చేస్తాయి"</string>
     <string name="energy_mode_enables" msgid="357960364751477627">"ఎనేబుల్ చేయబడినవి:"</string>
     <string name="energy_mode_eco_hint" msgid="5280058011809503514">"మీరు ప్రారంభించే టీవీ ఫీచర్‌ల సంఖ్యతో విద్యుత్ వినియోగం పెరగవచ్చు."</string>
     <string name="energy_modes_confirmation_title" msgid="4520280098781914825">"\"<xliff:g id="ENERGYMODENAME">%s</xliff:g>\"ను ఎనేబుల్ చేయండి"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"డిఫాల్ట్ OpenGL ES డ్రైవర్‌గా ANGLEను ఎనేబుల్ చేయి"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"ప్రయోగాత్మక, రీబూట్ చేయడం అవసరం."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"సిస్టమ్ OpenGL ES డ్రైవర్‌ను మార్చడానికి రీబూట్ చేయడం అవసరం"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

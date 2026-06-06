@@ -55,11 +55,12 @@ import kotlinx.coroutines.launch
  * The "Display & sound" screen in TV Settings.
  */
 @Keep
-class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.DisplayListener,
+open class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.DisplayListener,
     SliceShard.Callbacks {
     lateinit var mAudioManager: AudioManager
-    lateinit var mHdmiControlManager: HdmiControlManager
     lateinit var mDisplayManager: DisplayManager
+    var mHdmiControlManager: HdmiControlManager? = null
+    lateinit var mDisplay: Display
     private var mCurrentDeviceName: String? = null
     private var mCurrentMode: Display.Mode? = null
     private var mSliceShard: SliceShard? = null
@@ -67,7 +68,7 @@ class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.Displa
     override fun onAttach(context: Context) {
         mAudioManager = context.getSystemService(AudioManager::class.java) as AudioManager
         mHdmiControlManager =
-            context.getSystemService(HdmiControlManager::class.java) as HdmiControlManager
+            context.getSystemService(HdmiControlManager::class.java) as? HdmiControlManager
         mDisplayManager = displayManager
         super.onAttach(context)
     }
@@ -117,10 +118,10 @@ class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.Displa
         mCurrentDeviceName = DeviceUtils.getDeviceName(context)
         updateVolumeChangePreference()
 
-        val display = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY)
-        if (display.systemPreferredDisplayMode != null) {
+        mDisplay = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY)
+        if (mDisplay.systemPreferredDisplayMode != null) {
             mDisplayManager.registerDisplayListener(this, null)
-            mCurrentMode = mDisplayManager.globalUserPreferredDisplayMode
+            mCurrentMode = updateCurrentMode()
             updateResolutionTitleDescription(ResolutionSelectionUtils.modeToString(
                 mCurrentMode, context))
         } else {
@@ -185,8 +186,8 @@ class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.Displa
     private fun updateCecPreference() {
         findPreference<Preference>(KEY_CEC)?.apply{
             if (this is SlicePreference && SliceUtils.isSliceProviderValid(
-                    context, this.uri)) {
-                val cecEnabled = (mHdmiControlManager.getHdmiCecEnabled()
+                    context, this.uri) && mHdmiControlManager != null) {
+                val cecEnabled = (mHdmiControlManager!!.getHdmiCecEnabled()
                         == HdmiControlManager.HDMI_CEC_CONTROL_ENABLED)
                 setSummary(if (cecEnabled) R.string.enabled else R.string.disabled)
                 isVisible = true
@@ -220,7 +221,7 @@ class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.Displa
     override fun onDisplayAdded(displayId: Int) {}
     override fun onDisplayRemoved(displayId: Int) {}
     override fun onDisplayChanged(displayId: Int) {
-        val newMode = mDisplayManager.globalUserPreferredDisplayMode
+        val newMode = updateCurrentMode()
         if (mCurrentMode != newMode) {
             updateResolutionTitleDescription(
                 ResolutionSelectionUtils.modeToString(newMode, context))
@@ -228,8 +229,26 @@ class DisplaySoundFragment : SettingsPreferenceFragment(), DisplayManager.Displa
         }
     }
 
+    private fun updateCurrentMode(): Display.Mode? {
+        val currentMode = mDisplay.mode
+        val userPreferredMode = mDisplayManager.globalUserPreferredDisplayMode
+
+        /*
+            - If no preferred mode is set → return null (automatic mode)
+            - If the preferred mode matches current resolution & refresh rate → return preferred mode
+            - Otherwise → return null (automatic mode)
+        */
+        return userPreferredMode?.takeIf {
+            it.matches(
+                currentMode.physicalWidth,
+                currentMode.physicalHeight,
+                currentMode.refreshRate
+            )
+        }
+    }
+
     @get:VisibleForTesting
-    val displayManager: DisplayManager
+    open val displayManager: DisplayManager
         get() = requireContext().getSystemService(DisplayManager::class.java) as DisplayManager
 
     private fun updateResolutionTitleDescription(summary: String) {

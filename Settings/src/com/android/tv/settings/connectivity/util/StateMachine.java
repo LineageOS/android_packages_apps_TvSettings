@@ -93,38 +93,40 @@ public class StateMachine extends ViewModel {
     public static final int RESULT_CAPTIVE_PORTAL = 26;
     public static final int RESTART = 27;
     public static final int FINISH_SECURITY_FLOW = 28;
+    public static final int IDENTITY = 29;
 
     @IntDef({
-            ADD_START,
-            CANCEL,
-            CONTINUE,
-            FAIL,
-            EARLY_EXIT,
-            CONNECT,
-            SELECT_WIFI,
-            PASSWORD,
-            OTHER_NETWORK,
-            KNOWN_NETWORK,
-            RESULT_REJECTED_BY_AP,
-            RESULT_TIMEOUT,
-            RESULT_BAD_AUTH,
-            RESULT_SUCCESS,
-            RESULT_FAILURE,
-            TRY_AGAIN,
-            ADD_PAGE_BASED_ON_NETWORK_CHOICE,
-            OPTIONS_OR_CONNECT,
-            IP_SETTINGS,
-            IP_SETTINGS_INVALID,
-            PROXY_HOSTNAME,
-            PROXY_SETTINGS_INVALID,
-            ADVANCED_FLOW_COMPLETE,
-            ENTER_ADVANCED_FLOW,
-            EXIT_ADVANCED_FLOW,
-            RESULT_CAPTIVE_PORTAL,
-            FINISH_SECURITY_FLOW})
+        ADD_START,
+        CANCEL,
+        CONTINUE,
+        FAIL,
+        EARLY_EXIT,
+        CONNECT,
+        SELECT_WIFI,
+        PASSWORD,
+        OTHER_NETWORK,
+        KNOWN_NETWORK,
+        RESULT_REJECTED_BY_AP,
+        RESULT_TIMEOUT,
+        RESULT_BAD_AUTH,
+        RESULT_SUCCESS,
+        RESULT_FAILURE,
+        TRY_AGAIN,
+        ADD_PAGE_BASED_ON_NETWORK_CHOICE,
+        OPTIONS_OR_CONNECT,
+        IP_SETTINGS,
+        IP_SETTINGS_INVALID,
+        PROXY_HOSTNAME,
+        PROXY_SETTINGS_INVALID,
+        ADVANCED_FLOW_COMPLETE,
+        ENTER_ADVANCED_FLOW,
+        EXIT_ADVANCED_FLOW,
+        RESULT_CAPTIVE_PORTAL,
+        IDENTITY,
+        FINISH_SECURITY_FLOW
+    })
     @Retention(RetentionPolicy.SOURCE)
-    public @interface Event {
-    }
+    public @interface Event {}
 
     public StateMachine() {
     }
@@ -191,6 +193,7 @@ public class StateMachine extends ViewModel {
             throw new IllegalArgumentException("Start state not set");
         }
         State currentState = getCurrentState();
+        Log.d(TAG, "stateMachine currentState " + currentState);
         if (movingForward) {
             currentState.processForward();
         } else {
@@ -233,6 +236,7 @@ public class StateMachine extends ViewModel {
     }
 
     private void updateState(@Event int event) {
+        Log.d(TAG, "stateMachine event " + event);
         // Handle early exits first.
         if (event == EARLY_EXIT) {
             finish(Activity.RESULT_OK);

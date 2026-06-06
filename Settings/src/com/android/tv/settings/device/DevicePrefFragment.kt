@@ -65,7 +65,7 @@ import kotlinx.coroutines.launch
  * The "Device Preferences" screen in TV settings.
  */
 @Keep
-class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnLongClickListener,
+open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnLongClickListener,
     SliceShard.Callbacks {
     private var mSoundsSwitchPref: TwoStatePreference? = null
     private var mInputSettingNeeded = false
@@ -138,6 +138,9 @@ class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnL
                 CustomizationConstants.DEVICE_SCREEN
             )
         }
+        updateDateTimeSettings()
+        updateSoundEffectsSettings()
+
         mSoundsSwitchPref = findPreference(KEY_SOUNDS_SWITCH)
         mSoundsSwitchPref?.isChecked = soundEffectsEnabled
         findPreference<Preference>(KEY_INPUTS)?.isVisible = mInputSettingNeeded
@@ -163,6 +166,28 @@ class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnL
                 updateInternalSettings()
                 updateAssistantBroadcastSlice()
             }
+        }
+    }
+
+    @VisibleForTesting
+    fun updateDateTimeSettings() {
+        val dateTimePref = findPreference<Preference>(KEY_DATE_TIME)
+        val dateTimeSlicePref = findPreference<SlicePreference>(KEY_DATE_TIME_SLICE)
+        if (dateTimeSlicePref != null) {
+            val isSliceValid = SliceUtils.isSliceProviderValid(context, dateTimeSlicePref.uri)
+            dateTimeSlicePref.isVisible = isSliceValid
+            dateTimePref?.isVisible = !isSliceValid
+        }
+    }
+
+    @VisibleForTesting
+    fun updateSoundEffectsSettings() {
+        val soundsSwitchPref = findPreference<Preference>(KEY_SOUNDS_SWITCH)
+        val soundsSwitchSlicePref = findPreference<SlicePreference>(KEY_SOUNDS_SWITCH_SLICE)
+        if (soundsSwitchSlicePref != null) {
+            val isSliceValid = SliceUtils.isSliceProviderValid(context, soundsSwitchSlicePref.uri)
+            soundsSwitchSlicePref.isVisible = isSliceValid
+            soundsSwitchPref?.isVisible = !isSliceValid
         }
     }
 
@@ -375,6 +400,7 @@ class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnL
         private const val KEY_INPUTS = "inputs"
         private const val KEY_SOUNDS = "sound_effects"
         private const val KEY_SOUNDS_SWITCH = "sound_effects_switch"
+        private const val KEY_SOUNDS_SWITCH_SLICE = "sound_effects_switch_slice"
         private const val KEY_GOOGLE_SETTINGS = "google_settings"
         private const val KEY_HOME_SETTINGS = "home"
         private const val KEY_REBOOT = "reboot"
@@ -388,5 +414,7 @@ class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreference.OnL
         private const val KEY_POWER_AND_ENERGY = "power_and_energy"
         private const val RES_TOP_LEVEL_ASSISTANT_SLICE_URI = "top_level_assistant_slice_uri"
         private const val KEY_SYSTEM_TV_SLICE = "menu_system_tv"
+        private const val KEY_DATE_TIME = "date_time"
+        private const val KEY_DATE_TIME_SLICE = "date_time_slice"
     }
 }

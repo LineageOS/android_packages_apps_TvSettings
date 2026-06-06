@@ -34,7 +34,7 @@
     <string name="allow" msgid="6982558814345894019">"Permitir"</string>
     <string name="deny" msgid="8291577308813053917">"Negar"</string>
     <string name="header_category_suggestions" msgid="106077820663753645">"Sugestões"</string>
-    <string name="header_category_quick_settings" msgid="3785334008768367890">"Configurações rápidas"</string>
+    <string name="header_category_quick_settings" msgid="3785334008768367890">"Configurações Rápidas"</string>
     <string name="header_category_general_settings" msgid="3897615781153506434">"Configurações gerais"</string>
     <string name="dismiss_suggestion" msgid="6200814545590126814">"Dispensar sugestão"</string>
     <string name="hotwording_title" msgid="2606899304616599026">"Detecção de \"Ok Google\""</string>
@@ -51,7 +51,7 @@
     <string name="accounts_category_summary_no_account" msgid="3053606166993074648">"Nenhuma conta"</string>
     <string name="accounts_category_summary" msgid="7617932110389860822">"{count,plural, =1{# conta}one{# conta}other{# contas}}"</string>
     <string name="accounts_slice_summary" msgid="1571012157154521119">"Serviços de mídia, Assistente, pagamentos"</string>
-    <string name="connectivity_network_category_title" msgid="8226264889892008114">"Rede e Internet"</string>
+    <string name="connectivity_network_category_title" msgid="8226264889892008114">"Rede e internet"</string>
     <string name="sound_category_title" msgid="7899816751041939518">"Som"</string>
     <string name="applications_category_title" msgid="7112019490898586223">"Apps"</string>
     <string name="device_pref_category_title" msgid="8292572846154873762">"Preferências do dispositivo"</string>
@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Verificação sempre disponível: permitir que o Serviço de localização do Google e outros apps procurem redes, mesmo que o Wi-Fi esteja desativado"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Rede Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"A rede Thread conecta localmente dispositivos de casa inteligente compatíveis, aumentando a eficiência e o desempenho.\n\nQuando ativada, o dispositivo vai criar ou entrar na sua rede Thread. As credenciais serão enviadas à nuvem de forma particular para facilitar a configuração dos seus futuros dispositivos de casa inteligente.\n\nQuando desativada, este dispositivo não conseguirá mais se comunicar com outros dispositivos na sua rede Thread. Certos dispositivos e serviços de casa inteligente podem não funcionar como esperado.\n\nSaiba mais em g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Compartilhar credenciais da rede Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Compartilhe as credenciais da rede Thread do <xliff:g id="DEVICE">%1$s</xliff:g> com novos dispositivos para que eles possam entrar nela"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Gerar novo código"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"O código será atualizado em &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g>min<xliff:g id="SECONDS">%2$02d</xliff:g>s&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Não foi possível compartilhar credenciais do Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Leia o novo QR code ou insira o novo código de compartilhamento no app do dispositivo"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Credenciais do Thread compartilhadas"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"O código expirou antes que qualquer dispositivo fosse adicionado à rede Thread"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Desativar a rede Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Se desativada, certos dispositivos e serviços de casa inteligente podem não funcionar como esperado. Quer continuar?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Mude o modo de energia para ativar a rede Thread"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos com Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Para ativar o som surround, acesse Configurações &gt; Controles remotos e acessórios &gt; Configurar os botões do controle remoto &gt; Controle de volume. Em seguida, selecione um dispositivo diferente deste."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Obs: \"Automático\" pode não funcionar se o dispositivo não informar os formatos compatíveis corretos."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Automático"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Ativar todos os formatos aceitos"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Desconectado"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Você não tem permissão para alterar as configurações de Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Usar para o áudio da TV"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Configurar o botão personalizável"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Atribuir ou reatribuir um recurso ao botão"</string>
     <string name="send_feedback" msgid="936698637869795473">"Enviar feedback"</string>
     <string name="launch_help" msgid="2607478763131952469">"Central de Ajuda"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Esquecer"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Esquecer <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Esta ação limpa as informações usadas para se conectar a esta rede, incluindo uma senha salva."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Leia o QR code em um smartphone e siga as instruções para se conectar a uma rede Wi-Fi.\n \n Em um "<b>"smartphone Android"</b>", acesse Configurações -&gt; Rede e Internet -&gt; Wi-Fi -&gt; Selecionar Wi-Fi -&gt; Avançado -&gt; adicione o dispositivo e leia o QR code."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Leia o código QR em um telefone e siga as instruções para se conectar a uma rede Wi-Fi.\n \n Em um "<b>"celular Android"</b>", acesse Configurações -&gt; Rede e Internet -&gt; Internet -&gt; Selecionar Wi-Fi -&gt; Adicionar dispositivo e leia o QR code."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Pressione o botão \"Voltar\" para cancelar"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR code para se conectar ao Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Compartilhar credenciais do Thread com o dispositivo"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Para adicionar um aparelho à sua rede Thread do <xliff:g id="DEVICE">%1$s</xliff:g>, use o app do dispositivo para ler deste QR code ou insira o código de compartilhamento.\n \nObservação: o uso desses códigos permite que o app do dispositivo administre, gerencie e adicione dispositivos a esta rede Thread. Não compartilhe códigos com apps em que você não confia.\n \nSaiba mais em g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Continuar"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Alterar rede"</string>
@@ -722,7 +736,7 @@
     <string name="color_correction_mode_protanomaly" msgid="8105793166015115037">"Protanomalia"</string>
     <string name="color_correction_mode_protanomaly_summary" msgid="3247619910784115563">"Vermelho-verde"</string>
     <string name="color_correction_mode_tritanomaly" msgid="757769418392736089">"Tritanomalia"</string>
-    <string name="color_correction_mode_tritanomaly_summary" msgid="137712354510881252">"Azul-amarelo"</string>
+    <string name="color_correction_mode_tritanomaly_summary" msgid="137712354510881252">"Azul e amarelo"</string>
     <string name="color_correction_mode_grayscale" msgid="2592973844160514484">"Escala de cinza"</string>
     <string name="palette_color_red" msgid="507196433434979086">"Vermelho"</string>
     <string name="palette_color_orange" msgid="6209196069366109835">"Laranja"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Configurar"</string>
     <string name="captions_language" msgid="5905918439449912646">"Idioma"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Padrão"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Simplificadas"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Legendas mais simples para facilitar a compreensão"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Tamanho do texto"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Estilo da legenda"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Opções de personalização"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Conversão de texto em voz"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuração do mecanismo"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Falar senhas"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps desativados pelo sistema"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Os apps a seguir foram desativados porque estavam sobrecarregando a memória interna do sistema:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Nenhum app está desativado no momento"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Desativado no momento. Ative para usar este app novamente."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Permitir que o sistema desative apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Desativar apps automaticamente para evitar a sobrecarga da memória interna da TV."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Mecanismo preferencial"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Velocidade da fala"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproduzir amostra"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Capturando relatório de bug"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teclados virtuais disponíveis"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Gerenciar teclados"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Teclado físico"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Escolha o layout do teclado"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Padrão"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Permitido"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Não permitido"</string>
     <string name="usage_access" msgid="3555037254084707746">"Dados de uso do app"</string>
@@ -1152,7 +1177,7 @@
     <string name="add_device_admin_msg" msgid="5390773166682603421">"Ativar app de admin. do dispositivo?"</string>
     <string name="add_device_admin" msgid="5078281377915844544">"Ativar o app de administrador deste dispositivo"</string>
     <string name="device_admin_warning" msgid="7399916080685200660">"A ativação deste administrador permitirá que o app <xliff:g id="APP_NAME">%1$s</xliff:g> execute as seguintes operações:"</string>
-    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"Este dispositivo será gerenciado e monitorado por <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="device_admin_warning_simplified" msgid="3310965971422346950">"Este dispositivo será gerenciado e monitorado pelo app <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="device_admin_status" msgid="5467001937240455367">"Este app de administrador está ativado e permite que o <xliff:g id="APP_NAME">%1$s</xliff:g> execute as seguintes operações:"</string>
     <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Ao prosseguir, o usuário será gerenciado pelo seu administrador, que também poderá armazenar dados associados, bem como dados pessoais.\n\nSeu administrador pode monitorar e gerenciar configurações, acesso, apps e dados associados a esse usuário, incluindo informações de atividade de rede e local do dispositivo."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"Compartilhar relatório de bug?"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Ativar o ANGLE como o driver do OpenGL ES padrão"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Experimental, exige uma reinicialização."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"É necessário reiniciar o dispositivo para mudar o driver do OpenGL ES do sistema"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

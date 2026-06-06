@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Doim tarmoqlarni qidirish, Wi-Fi oʻchiq boʻlsa ham Google va boshqa geolokatsiya xizmatlariga tarmoqlarni qidirish uchun ruxsat berish"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Thread tarmogʻi"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Thread tarmogʻi Thread bilan ishlaydigan smart uy qurilmalarini lokal doirada ulab, samaradorlik va unumdorlikni oshiradi.\n\nBu qurilma yoqilganida Thread tarmogʻini yaratadi yoki unga kiradi. Kelgusi smart uy qurilmalarini oson sozlash uchun hisob maʼlumotlari yopiq tarzda bulutga yuklanadi.\n\nOʻchirilsa, bu qurilma Thread tarmogʻidagi qurilmalarga ulana olmaydi. Ayrim smart uy qurilmalari va xizmatlari kutilganidek ishlamasligi mumkin.\n\nBatafsil: g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Thread tarmogʻi hisob maʼlumotlarini ulashish"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Yangi qurilmalar <xliff:g id="DEVICE">%1$s</xliff:g> Thread tarmogʻiga qoʻshilishi uchun tarmoq hisobi maʼlumotlarini ulashing"</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Yangi kod oling"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Kod &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> daqiqa <xliff:g id="SECONDS">%2$02d</xliff:g> soniyadan&lt;/b&gt; keyin yangilanadi"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Thread hisob maʼlumotlari ulashilmadi"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Qurilma ilovasida yangi QR kodni skanerlang yoki yangi ulashuv kodini kiriting"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Thread hisob maʼlumotlari ulashildi"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Kod muddati tugadi. Thread tarmogʻiga hech qaysi qurilma kiritilmadi."</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Thread tarmogʻi faolsizlantirilsinmi?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Faolsizlantirilsa, ayrim smart uy qurilmalari va xizmatlari kutilganidek ishlamasligi mumkin. Davom etasizmi?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Thread yoqilishi uchun energiya isteʼmoli rejimini oʻzgartiring"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos bilan Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Qamrovli ovozni yoqish uchun Sozlamalar &gt; Pultlar va Aksessuarlar &gt; Pult tugmalarni sozlash &gt; Tovushni boshqarish bandini oching va keyin ushbu qurilmadan boshqa variantni tanlang."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Eslatma: Qurilma qaysi format kerakligini xatosiz xabar qilmasa, avto-parametr ishlamasligi mumkin."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Avtomatik"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Dastaklanadigan barcha formatlarni yoqish"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Uzildi"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"Sizda Bluetooth sozlamalarini o‘zgartirish uchun ruxsat yo‘q."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"TV audiosi uchun foydalanish"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Sozlanadigan tugmani sozlash"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Tugmaga funksiya tayinlang yoki qayta tayinlang"</string>
     <string name="send_feedback" msgid="936698637869795473">"Fikr-mulohaza yuborish"</string>
     <string name="launch_help" msgid="2607478763131952469">"Yordam markazi"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Olib tashlash"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> qurilmasi olib tashlansinmi?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Bu ushbu tarmoqqa ulanish uchun foydalanilgan ma\'lumotlarni, jumladan saqlangan parolni o\'chiradi"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Mobil telefonda Wi-Fi tarmoqqa ulanish uchun QR kodni skanerlang va koʻrsatmalarni bajaring.\n \n "<b>"Android telefoni"</b>" orqali Sozlamalar -&gt; Tarmoq va internet -&gt; Wi-Fi -&gt; Wi-Fi tarmoqni tanlash -&gt; Kengaytirilgan -&gt; Qurilma kiritish sozlamasini oching va QR kodni skanerlang."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Mobil telefonda Wi-Fi tarmoqqa ulanish uchun QR kodni skanerlang va koʻrsatmalarni bajaring.\n \n "<b>"Android telefonda"</b>" Sozlamalar -&gt; Tarmoq va internet -&gt; Internet -&gt; Wi-Fi tarmogʻini tanlash -&gt; Qurilma qoʻshish rukniga kiring va QR kodni skanerlang."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Bekor qilish uchun Orqaga tugmasini bosing"</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-FI tarmoqqa ulanish QR kodi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Thread hisob maʼlumotlarini qurilmaga ulashish"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"<xliff:g id="DEVICE">%1$s</xliff:g> Thread tarmogʻiga qurilma qoʻshish uchun ushbu QR kodni skanerlash yoki ulashish kodini kiritish uchun qurilma ilovasidan foydalaning.\n \nEslatma: Bu kodlardan foydalanish qurilma ilovasiga ushbu Thread tarmogʻini boshqarish, boshqarish va qurilmalarni qoʻshish imkonini beradi. Kodlarni ishonchsiz ilovalarga ulashmang.\n \nBatafsil: g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Davom etish"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Tarmoqni almashtirish"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Sozlash"</string>
     <string name="captions_language" msgid="5905918439449912646">"Til"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Standart"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Oson oʻqiladigan"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Osonroq tushunish uchun oddiyroq tagyozuvlar"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Matn o‘lchami"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Taglavhalar uslubi"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Buyurtmali tanlamalar"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Matndan nutqqa"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Nutq tizimi konfiguratsiyasi"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Parollarni og‘zaki aytish"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Tizim faolsizlantirgan ilovalar"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Quyidagi ilovalar tizim ichki xotirasiga ortiqcha yuklama tushirgani uchun faolsizlantirildi."</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Hozirda hech qanday ilova faolsizlantirilmagan"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Hozirda faolsizlantirilgan. Bu ilovani qayta ishlatish uchun yoqing."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Tizim ilovalarni faolsizlantirishiga ruxsat berish"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Televizor ichki xotirasi tezda ishdan chiqmasligi uchun ilovalarni avtomatik faolsizlantirish."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Asosiy vosita"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Nutq tezligi"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Namunani o‘ynatish"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Xatoliklar hisoboti yozib olinmoqda"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Mavjud virtual klaviaturalar"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Klaviaturalar boshqaruvi"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Tashqi klaviatura"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Klaviatura sxemasini tanlang"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Asosiy"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Ruxsat berilgan"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ruxsat berilmagan"</string>
     <string name="usage_access" msgid="3555037254084707746">"Ilovadan foydalanish maʼlumotlari"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"ANGLE OpenGL ES drayveri sifatida yoqilsin"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Tajribaviy, qayta yoqish zarur."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Tizim OpenGL ES drayveri oʻzgarishi uchun qayta ishga tushirish zarur"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

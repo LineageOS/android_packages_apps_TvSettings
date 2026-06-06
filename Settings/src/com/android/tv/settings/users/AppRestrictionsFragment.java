@@ -50,7 +50,6 @@ import android.view.View;
 import android.widget.Checkable;
 import android.widget.CompoundButton;
 import android.widget.Switch;
-
 import androidx.annotation.NonNull;
 import androidx.collection.ArrayMap;
 import androidx.preference.ListPreference;
@@ -60,12 +59,10 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SwitchPreference;
-
 import com.android.settingslib.users.AppRestrictionsHelper;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.util.SafeIntents;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -161,7 +158,7 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
         }
     };
 
-    private static class AppRestrictionsPreference extends PreferenceGroup {
+  static class AppRestrictionsPreference extends PreferenceGroup {
         private final Listener mListener = new Listener();
         private ArrayList<RestrictionEntry> mRestrictions;
         private boolean mImmutable;
@@ -415,9 +412,9 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
         }
     }
 
-    private boolean isPlatformSigned(PackageInfo pi) {
-        return (pi != null && pi.signatures != null &&
-                mSysPackageInfo.signatures[0].equals(pi.signatures[0]));
+  private boolean isSystemApp(PackageInfo pi) {
+        return pi != null && pi.applicationInfo != null
+                && (pi.applicationInfo.uid == android.os.Process.SYSTEM_UID);
     }
 
     private boolean isAppEnabledForUser(PackageInfo pi) {
@@ -488,7 +485,7 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
             p.setPersistent(false);
             p.setOnPreferenceChangeListener(this);
             p.setSummary(getPackageSummary(pi, app));
-            if (pi.requiredForAllUsers || isPlatformSigned(pi)) {
+      if (pi.requiredForAllUsers || isSystemApp(pi)) {
                 p.setChecked(true);
                 p.setImmutable(true);
                 // If the app is required and has no restrictions, skip showing it
@@ -595,20 +592,31 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
         }
     }
 
-    private void assertSafeToStartCustomActivity(Intent intent, String packageName) {
+    private Intent assertSafeToStartCustomActivity(Intent intent, String packageName) {
         EventLog.writeEvent(0x534e4554, "223578534", -1 /* UID */, "");
+        final Intent vettedIntent = new Intent(intent);
         ResolveInfo resolveInfo = mPackageManager.resolveActivity(
-                intent, PackageManager.MATCH_DEFAULT_ONLY);
+                vettedIntent, PackageManager.MATCH_DEFAULT_ONLY);
 
         if (resolveInfo == null) {
             throw new ActivityNotFoundException("No result for resolving " + intent);
         }
+        if (!SafeIntents.isSafeToLaunch(vettedIntent)) {
+            throw new SecurityException("Intent " + intent + " is not safe to launch");
+        }
+
         // Prevent potential privilege escalation
         ActivityInfo activityInfo = resolveInfo.activityInfo;
         if (!packageName.equals(activityInfo.packageName)) {
             throw new SecurityException("Application " + packageName
                     + " is not allowed to start activity " + intent);
         }
+
+        // We were able to vet the given intent this time. Make a copy using the components
+        // that were used to do the vetting, since that's as much as we've verified is safe.
+        vettedIntent.setComponent(activityInfo.getComponentName());
+        vettedIntent.setPackage(activityInfo.packageName);
+        return vettedIntent;
     }
 
     @Override
@@ -634,9 +642,11 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
             }
             return true;
         } else if (preference.getIntent() != null) {
-
+            // We don't necessarily trust the given intent to launch its component.
+            // We will first check it, and only use parts of it that were indeed checked.
+            final Intent vettedIntent;
             try {
-                assertSafeToStartCustomActivity(preference.getIntent(),
+                vettedIntent = assertSafeToStartCustomActivity(preference.getIntent(),
                     getPackageFromKey(preference.getKey()));
             } catch (ActivityNotFoundException | SecurityException e) {
                 // return without startActivity
@@ -645,8 +655,7 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
                 return true;
             }
             try {
-                startActivityForResult(new Intent(preference.getIntent()
-                                .setPackage(preference.getKey())),
+                startActivityForResult(vettedIntent,
                         generateCustomActivityRequestCode(preference));
             } catch (ActivityNotFoundException e) {
                 Log.e(TAG, "Activity not found", e);
@@ -876,7 +885,8 @@ public class AppRestrictionsFragment extends SettingsPreferenceFragment implemen
         return selectedString;
     }
 
-    private Bundle getApplicationRestrictions(String packageName) {
+  @androidx.annotation.VisibleForTesting
+  Bundle getApplicationRestrictions(String packageName) {
         if (Flags.appRestrictionsCoexistence()) {
             DevicePolicyManager dpm = getDevicePolicyManager();
             if (dpm != null) {

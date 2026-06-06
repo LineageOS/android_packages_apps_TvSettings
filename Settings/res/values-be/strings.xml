@@ -94,6 +94,14 @@
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Пошук сетак заўсёды ўключаны. Гэта дзеянне дазволіць службе геалакацыі Google і іншым праграмам шукаць сеткі, нават калі Wi-Fi выключаны"</string>
     <string name="wifi_setting_thread_network" msgid="4625818815606838765">"Сетка Thread"</string>
     <string name="wifi_setting_thread_network_context" msgid="4923925562131564561">"Сетка Thread падключае прылады разумнага дома, якія падтрымліваюць гэту сетку, і гэтым павышае іх эфектыўнасць і прадукцыйнасць.\n\nПры ўключэнні прылада створыць сетку Thread або далучыцца да вашай сеткі. Уліковыя даныя будуць бяспечна запампаваны ў воблака. Гэта спросціць наладжванне новых прылад разумнага дома.\n\nПасля выключэння прылада больш не зможа ўзаемадзейнічаць з іншымі прыладамі ў сетцы Thread. Некаторыя прылады і сэрвісы разумнага дома могуць працаваць няправільна.\n\nДаведайцеся больш на старонцы g.co/tv/thread"</string>
+    <string name="share_thread_network" msgid="1976613832000966535">"Абагуліць сеткавыя ўліковыя даныя Thread"</string>
+    <string name="share_thread_network_description" msgid="4288391787128615463">"Абагульце ўліковыя даныя сеткі Thread з новымі прыладамі, каб яны маглі далучыцца да сеткі Thread прылады \"<xliff:g id="DEVICE">%1$s</xliff:g>\""</string>
+    <string name="thread_network_share_again" msgid="1164851319443381573">"Атрымаць новы код"</string>
+    <string name="share_thread_network_countdown" msgid="7747298870038480936">"Код абновіцца праз &lt;b&gt;<xliff:g id="MINUTES">%1$02d</xliff:g> хв <xliff:g id="SECONDS">%2$02d</xliff:g> с&lt;/b&gt;"</string>
+    <string name="thread_network_sharing_failed" msgid="7696975871112489720">"Не ўдаецца абагуліць уліковыя даныя Thread"</string>
+    <string name="thread_network_sharing_failure_user_tips" msgid="8379268618358441120">"Адсканіруйце новы QR-код або ўвядзіце новы код абагульвання ў праграме для прылады"</string>
+    <string name="thread_network_sharing_success" msgid="9080142738599803612">"Уліковыя даныя Thread абагулены"</string>
+    <string name="thread_network_sharing_timeout" msgid="4743147006270273127">"Тэрмін дзеяння кода скончыўся да таго, як дадаць прылады ў сетку Thread"</string>
     <string name="wifi_settings_thread_network_confirmation_title" msgid="887749419272239361">"Выключыць сетку Thread?"</string>
     <string name="wifi_settings_thread_network_confirmation_message" msgid="6306673413406344419">"Пасля выключэння некаторыя прылады і сэрвісы разумнага дома могуць працаваць няправільна. Працягнуць?"</string>
     <string name="wifi_settings_thread_network_energy_title" msgid="3231849555524744927">"Каб выкарыстоўваць сетку Thread, пераключыце рэжым спажывання энергіі"</string>
@@ -138,6 +146,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos з Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"Каб уключыць аб’ёмны гук, перайдзіце ў \"Налады &gt; Пульты і аксесуары &gt; Наладзіць кнопкі пульта дыстанцыйнага кіравання &gt; Кіраванне гучнасцю\" і выберыце іншую прыладу."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"Заўвага. Параметр \"Аўта\" можа не працаваць, калі няма даных аб фарматах, якія падтрымліваюцца."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"Аўтаматычна"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"Уключыць усе фарматы, якія падтрымліваюцца"</string>
@@ -277,7 +286,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Аксесуары"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Дыстанцыйнае кіраванне"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"Налады пульта дыстанцыйнага кіравання"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Наладзіць кнопкі пульта ДК"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Наладжванне кнопак пульта ДК"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"Кіраванне гучнасцю, сілкаваннем, уваходнымі сігналамі на тэлевізарах, рэсіверах і гукавых панэлях"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"Падключыць"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"Падключыцца да %1$s"</string>
@@ -292,6 +301,8 @@
     <string name="bluetooth_disconnected_status" msgid="7617866963193224775">"Адключана"</string>
     <string name="bluetooth_empty_list_user_restricted" msgid="1610743588460010736">"У вас няма дазволу на змяненне налад Bluetooth."</string>
     <string name="bluetooth_toggle_active_audio_output_title" msgid="3715722506642793944">"Выкарыстоўваць для вываду гуку з тэлевізара"</string>
+    <string name="custom_button_entry_title" msgid="5180799202176606097">"Наладжванне кнопкі"</string>
+    <string name="custom_button_entry_subtitle" msgid="4962930142904821459">"Прызначце або перапрызначце функцыю для кнопкі"</string>
     <string name="send_feedback" msgid="936698637869795473">"Адправіць водгук"</string>
     <string name="launch_help" msgid="2607478763131952469">"Даведачны цэнтр"</string>
     <string name="system_cast" msgid="6081391679828510058">"Google Cast"</string>
@@ -498,8 +509,11 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Забыць"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Ігнараваць сетку \"<xliff:g id="SSID">%1$s</xliff:g>\"?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Гэта ачышчае інфармацыю, якая выкарыстоўваецца для падключэння да гэтай сеткі, у тым ліку пароль"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Каб далучыцца да сеткі Wi-Fi, адсканіруйце QR-код з мабільнага тэлефона і выканайце інструкцыі.\n \n На "<b>"тэлефоне Android"</b>" адкрыйце Налады -&gt; Сетка &amp; інтэрнэт -&gt; Wi-Fi -&gt; выберыце Wi-Fi -&gt; Пашыраныя налады -&gt; Дадаць прыладу, а потым адсканіруйце QR-код."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Каб далучыцца да сеткі Wi-Fi, адсканіруйце QR-код з мабільнага тэлефона і выканайце інструкцыі.\n \n На "<b>"тэлефоне Android"</b>" адкрыйце Налады -&gt; Сетка і інтэрнэт -&gt; Інтэрнэт -&gt; Выберыце Wi-Fi -&gt; Дадаць прыладу, а потым адсканіруйце QR-код."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Каб скасаваць, націсніце кнопку \"Назад\""</string>
+    <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-код для падключэння да Wi-Fi"</string>
+    <string name="share_thread_title" msgid="62095604026690777">"Абагульванне ўліковых даных Thread з прыладай"</string>
+    <string name="share_thread_description" msgid="4612384761284266789">"Каб дадаць прыладу ў сетку Thread прылады \"<xliff:g id="DEVICE">%1$s</xliff:g>\", адсканіруйце гэты QR-код у праграме для прылады або ўвядзіце код абагульвання.\n \nЗаўвага. Выкарыстанне гэтых кодаў дазваляе праграме для прылады адміністраваць гэту сетку Thread, кіраваць ёю і дадаваць у яе прылады. Не абагульвайце коды з праграмамі, якім не давяраеце.\n \nДаведайцеся больш на старонцы g.co/tv/thread"</string>
     <string name="wifi_action_ok" msgid="6257483288047397880">"OK"</string>
     <string name="wifi_setup_action_dont_change_network" msgid="2999582059217623090">"Працягнуць"</string>
     <string name="wifi_setup_action_change_network" msgid="1603908238711710943">"Змяніць сетку"</string>
@@ -763,6 +777,8 @@
     <string name="captions_configure" msgid="711991018642931958">"Канфігураваць"</string>
     <string name="captions_language" msgid="5905918439449912646">"Мова"</string>
     <string name="captions_language_default" msgid="3894192926725192528">"Стандартнае"</string>
+    <string name="captions_easy_reader" msgid="5875452680577116736">"Простая мова"</string>
+    <string name="captions_easy_reader_subtext" msgid="5618704539662246401">"Больш простыя субцітры для лепшага разумення"</string>
     <string name="captions_textsize" msgid="7161136610669343510">"Памер тэксту"</string>
     <string name="captions_captionstyle" msgid="6650139717545516071">"Стыль цітраў"</string>
     <string name="captions_customoptions" msgid="7691004663572161126">"Карыстальніцкія параметры"</string>
@@ -802,6 +818,12 @@
     <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Сінтэз маўлення"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Канфігурацыя рухавіка"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Прамовіць паролі"</string>
+    <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Праграмы, адключаныя сістэмай"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Наступныя праграмы былі адключаны, бо яны празмерна нагружалі ўнутраную памяць сістэмы:"</string>
+    <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"У цяперашні час няма адключаных праграм"</string>
+    <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"У цяперашні час адключана. Уключыце, каб зноў выкарыстоўваць гэту праграму."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Дазволіць сістэме адключаць праграмы"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Аўтаматычна адключаць праграмы, каб абараніць унутраную памяць тэлевізара ад празмернага зносу."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Выбраны модуль"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Хуткасць гаворкі"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Прайграць узор"</string>
@@ -1074,6 +1096,9 @@
     <string name="capturing_bugreport" msgid="832512801903486821">"Ідзе збор даных для справаздачы пра памылку"</string>
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Віртуальныя клавіятуры"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Кіраванне клавіятурамі"</string>
+    <string name="physical_keyboard_title" msgid="6020503701629411371">"Фізічная клавіятура"</string>
+    <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Выбар раскладкі клавіятуры"</string>
+    <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Стандартна"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Ёсць дазвол"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Няма дазволу"</string>
     <string name="usage_access" msgid="3555037254084707746">"Даныя пра выкарыстанне праграм"</string>
@@ -1205,4 +1230,5 @@
     <string name="enable_angle_as_system_driver" msgid="2621814239122082069">"Уключыць ANGLE як стандартны драйвер OpenGL ES"</string>
     <string name="enable_angle_as_system_driver_summary" msgid="6941274244229799261">"Эксперыментальная функцыя, патрабуецца перазагрузка."</string>
     <string name="reboot_dialog_enable_angle_as_system_driver" msgid="5658387699421699408">"Каб змяніць сістэмны драйвер OpenGL ES, патрабуецца перазагрузка"</string>
+    <string name="accessibility_letterbox_wallpapers_component_name" msgid="6779159775165341059"></string>
 </resources>

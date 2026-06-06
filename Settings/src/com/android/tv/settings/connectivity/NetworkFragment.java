@@ -16,7 +16,6 @@
 
 package com.android.tv.settings.connectivity;
 
-import static com.android.tv.settings.device.eco.EnergyModesHelper.MODE_HIGH_ENERGY;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_CLASSIC;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_TWO_PANEL;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_VENDOR;
@@ -58,23 +57,23 @@ import androidx.preference.TwoStatePreference;
 
 import com.android.settingslib.RestrictedPreference;
 import com.android.tv.settings.FullScreenConfirmationActivity;
-import com.android.tv.twopanelsettings.FullScreenDialogFragment;
 import com.android.tv.settings.MainFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RestrictedPreferenceAdapter;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.basic.BasicModeFeatureProvider;
+import com.android.tv.settings.connectivity.thread.ShareThreadNetworkActivity;
+import com.android.tv.settings.connectivity.util.ThreadNetworkHelper;
 import com.android.tv.settings.device.eco.EnergyModeConfirmationActivity;
-import com.android.tv.settings.device.eco.EnergyModesActivity;
 import com.android.tv.settings.device.eco.EnergyModesHelper;
 import com.android.tv.settings.device.eco.EnergyModesHelper.EnergyMode;
-import com.android.tv.settings.basic.BasicModeFeatureProvider;
-import com.android.tv.settings.connectivity.util.ThreadNetworkHelper;
 import com.android.tv.settings.library.network.AccessPoint;
 import com.android.tv.settings.overlay.FlavorUtils;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.settings.widget.AccessPointPreference;
 import com.android.tv.settings.widget.CustomContentDescriptionSwitchPreference;
 import com.android.tv.settings.widget.TvAccessPointPreference;
+import com.android.tv.twopanelsettings.FullScreenDialogFragment;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
 import com.android.wifitrackerlib.WifiEntry;
@@ -105,6 +104,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private static final String KEY_WIFI_ALWAYS_SCAN = "wifi_always_scan";
     private static final String KEY_ETHERNET = "ethernet";
     private static final String KEY_WIFI_THREAD_NETWORK = "wifi_thread_network";
+    private static final String KEY_SHARE_THREAD_NETWORK = "share_thread_network";
     private static final String KEY_ETHERNET_STATUS = "ethernet_status";
     private static final String KEY_ETHERNET_PROXY = "ethernet_proxy";
     private static final String KEY_ETHERNET_DHCP = "ethernet_dhcp";
@@ -116,29 +116,31 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             "com.android.tv.settings.network.NETWORK_DIAGNOSTICS";
     private static final String NETWORK_HOOK_RESTRICT_WIFI_ACTION =
             "com.android.tv.settings.HOOK_RESTRICT_WIFI_FOR_ERP";
+    private static final String NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION =
+            "com.android.tv.settings.HOOK_UNCONNECTED_WIFI_CLICK";
 
     private final Preference.OnPreferenceChangeListener mThreadNetworkPreferenceChangeListener =
             new Preference.OnPreferenceChangeListener() {
                 @Override
                 public boolean onPreferenceChange(Preference preference, Object newValue) {
                     Boolean isChecked = (Boolean) newValue;
+                    EnergyModesHelper energyModesHelper = new EnergyModesHelper(getContext());
 
                     if (isChecked) {
-                        EnergyModesHelper energyModesHelper = new EnergyModesHelper(getContext());
                         EnergyMode currentEnergyMode = energyModesHelper.updateEnergyMode();
                         if (currentEnergyMode == null) {
-                            mThreadNetworkHelperOptional.get().setEnabled(true);
+                            Optional.ofNullable(ThreadNetworkHelper.getInstance(getContext()))
+                                    .ifPresent(helper -> helper.setEnabled(true));
                             logToggleInteracted(
                                     TvSettingsEnums.NETWORK_T_N, true);
                         } else {
                             if (energyModesHelper.getEnergyMode(currentEnergyMode.identifierRes)
-                                    != MODE_HIGH_ENERGY) {
+                                    != EnergyModesHelper.MODE_HIGH_ENERGY) {
                                 enableThreadNetworkIntentLauncher
                                         .launch(getEnableThreadNetworkConfirmationIntent());
                             } else {
-                                mThreadNetworkHelperOptional.get().setEnabled(true);
-                                logToggleInteracted(
-                                        TvSettingsEnums.NETWORK_T_N, true);
+                                Optional.ofNullable(ThreadNetworkHelper.getInstance(getContext()))
+                                        .ifPresent(helper -> helper.setEnabled(true));
                             }
                         }
                     } else {
@@ -154,6 +156,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 @Override
                 public void isEnabled(boolean enabled) {
                     mThreadNetworkPref.setChecked(enabled);
+                    updateThreadShareVisibility(enabled);
                 }
             };
     private final ActivityResultLauncher<Intent> enableThreadNetworkIntentLauncher =
@@ -169,9 +172,6 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                                 intent.putExtra(EnergyModeConfirmationActivity.EXTRA_ENERGY_MODE_ID,
                                         getContext().getString(
                                                 R.string.energy_mode_high_identifier));
-                                intent.putExtra(
-                                        EnergyModeConfirmationActivity.EXTRA_SHOULD_ENABLE_THREAD,
-                                        true);
                                 getContext().startActivity(intent);
                             }
                         }
@@ -183,10 +183,10 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                         @Override
                         public void onActivityResult(ActivityResult result) {
                             if (result.getResultCode() == Activity.RESULT_OK) {
-                                mThreadNetworkHelperOptional.get().setEnabled(false);
+                                Optional.ofNullable(ThreadNetworkHelper.getInstance(getContext()))
+                                    .ifPresent(helper -> helper.setEnabled(false));
                                 logToggleInteracted(
                                         TvSettingsEnums.NETWORK_T_N, false);
-
                             }
                         }
                     });
@@ -205,6 +205,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private TwoStatePreference mAlwaysScan;
     private PreferenceCategory mEthernetCategory;
     private TwoStatePreference mThreadNetworkPref;
+    private Preference mShareThreadNetworkPref;
     private Preference mEthernetStatusPref;
     private Preference mEthernetProxyPref;
     private Preference mEthernetDhcpPref;
@@ -230,6 +231,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private final List<AccessPoint> mCurrentAccessPoints = new ArrayList<>();
 
     private ActivityResultLauncher<Intent> mRestrictWifiHookLauncher;
+    private ActivityResultLauncher<Intent> mUnconnectedWifiClickHookLauncher;
+    private AccessPoint mPendingAccessPointToConnect;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -251,18 +254,40 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 }
             }else if(result.getResultCode() == Activity.RESULT_CANCELED){
                 // we should let user connect Wifi in default/fallback case
+                if (mEnableWifiPref != null) {
+                    mEnableWifiPref.setChecked(true);
+                }
                 updateWifiEnable();
             }
         });
+        mUnconnectedWifiClickHookLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        if (mPendingAccessPointToConnect != null) {
+                            connectToAccessPoint(mPendingAccessPointToConnect);
+                        }
+                    }
+                    mPendingAccessPointToConnect = null;
+                });
         super.onCreate(savedInstanceState);
     }
 
     @Override
     public void onStart() {
         super.onStart();
+        mConnectivityListener.setListener(this);
         mConnectivityListener.setWifiListener(this);
         mNoWifiUpdateBeforeMillis = SystemClock.elapsedRealtime() + INITIAL_UPDATE_DELAY;
         updateWifiList();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // There doesn't seem to be an API to listen to everything this could cover, so
+        // tickle it here and hope for the best.
+        updateConnectivity();
         mThreadNetworkHelperOptional.ifPresent(threadNetworkHelper ->  {
             threadNetworkHelper.registerStateCallback();
             if (mThreadNetworkPref != null) {
@@ -274,18 +299,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        // There doesn't seem to be an API to listen to everything this could cover, so
-        // tickle it here and hope for the best.
-        updateConnectivity();
-    }
-
-
-    @Override
-    public void onStop() {
-        mConnectivityListener.setListener(null);
-        clearCurrentAccessPoints();
+    public void onPause() {
+        super.onPause();
         mThreadNetworkHelperOptional.ifPresent(threadNetworkHelper ->  {
             if (mThreadNetworkPref != null) {
                 mThreadNetworkPref
@@ -294,6 +309,13 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             threadNetworkHelper.unregisterStateCallback();
             threadNetworkHelper.setOnStateChangeListener(null);
         });
+    }
+
+
+    @Override
+    public void onStop() {
+        mConnectivityListener.setListener(null);
+        clearCurrentAccessPoints();
         super.onStop();
     }
 
@@ -351,6 +373,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         mAddEasyConnectPref = (RestrictedPreference) findPreference(KEY_WIFI_ADD_EASYCONNECT);
         mAlwaysScan = (TwoStatePreference) findPreference(KEY_WIFI_ALWAYS_SCAN);
         mThreadNetworkPref = (SwitchPreference) findPreference(KEY_WIFI_THREAD_NETWORK);
+        mShareThreadNetworkPref = findPreference(KEY_SHARE_THREAD_NETWORK);
 
         mEthernetCategory = (PreferenceCategory) findPreference(KEY_ETHERNET);
         mEthernetStatusPref = findPreference(KEY_ETHERNET_STATUS);
@@ -361,6 +384,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             mEnableWifiPref.setVisible(false);
         }
         mThreadNetworkPref.setVisible(mThreadNetworkHelperOptional.isPresent());
+        updateThreadShareVisibility(mThreadNetworkPref.isChecked());
         Preference networkDiagnosticsPref = findPreference(KEY_NETWORK_DIAGNOSTICS);
         Intent networkDiagnosticsIntent = makeNetworkDiagnosticsIntent();
         if (networkDiagnosticsIntent != null) {
@@ -405,6 +429,12 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         updateConnectivity();
     }
 
+    private void updateThreadShareVisibility(boolean isThreadsEnabled) {
+        mShareThreadNetworkPref.setVisible(
+                getContext().getResources().getBoolean(
+                        R.bool.config_share_thread_network_enabled) && isThreadsEnabled);
+    }
+
     private Intent getRestrictWifiHookIntent(){
         Intent intent = new Intent();
         intent.setAction(NETWORK_HOOK_RESTRICT_WIFI_ACTION);
@@ -416,6 +446,33 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
 
         intent.setPackage(resolveInfo.activityInfo.packageName);
         return intent;
+    }
+
+    private Intent getUnconnectedWifiClickHookIntent(AccessPoint accessPoint) {
+        Intent intent = new Intent();
+        intent.setAction(NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION);
+        if (accessPoint != null) {
+            Bundle networkDetails = new Bundle();
+            networkDetails.putString("ssid", accessPoint.getSsidStr());
+            networkDetails.putInt("security", accessPoint.getSecurity());
+            networkDetails.putInt("level", accessPoint.getLevel());
+            networkDetails.putString("key", accessPoint.getKey());
+            networkDetails.putBoolean("is_saved", accessPoint.isSaved());
+            networkDetails.putBoolean("is_passpoint", accessPoint.isPasspoint());
+            intent.putExtra("network_details", networkDetails);
+        }
+
+        ResolveInfo resolveInfo = MainFragment.systemIntentIsHandled(getContext(), intent);
+        if (resolveInfo == null || resolveInfo.activityInfo == null) {
+            return null;
+        }
+
+        intent.setPackage(resolveInfo.activityInfo.packageName);
+        return intent;
+    }
+
+    private void connectToAccessPoint(AccessPoint accessPoint) {
+        startActivity(WifiConnectionActivity.createIntent(getContext(), accessPoint));
     }
 
     private void updateWifiEnable(){
@@ -482,6 +539,9 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 break;
             case KEY_WIFI_ADD_EASYCONNECT:
                 startActivity(AddWifiNetworkActivity.createEasyConnectIntent(getContext()));
+                break;
+            case KEY_SHARE_THREAD_NETWORK:
+                startActivity(new Intent(getContext(), ShareThreadNetworkActivity.class));
                 break;
         }
         return super.onPreferenceTreeClick(preference);
@@ -625,11 +685,18 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 pref.setIntent(null);
             } else {
                 pref.setFragment(null);
-                pref.setIntent(WifiConnectionActivity.createIntent(getContext(), accessPoint));
+                pref.setIntent(null);
                 pref.setOnPreferenceClickListener(
                         preference -> {
                             logEntrySelected(TvSettingsEnums.NETWORK_NOT_CONNECTED_AP);
-                            return false;
+                            Intent hookIntent = getUnconnectedWifiClickHookIntent(accessPoint);
+                            if (hookIntent != null) {
+                                mPendingAccessPointToConnect = accessPoint;
+                                mUnconnectedWifiClickHookLauncher.launch(hookIntent);
+                            } else {
+                                connectToAccessPoint(accessPoint);
+                            }
+                            return true;
                         });
             }
             pref.setVisible(!restrictedPref.isRestricted() || accessPoint.isSaved());
@@ -737,6 +804,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                         .getString(
                                 R.string.wifi_settings_thread_network_confirmation_button_confirm))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }
@@ -751,6 +819,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 .setPositiveButton(getContext()
                         .getString(R.string.wifi_settings_thread_network_button_change_energy_mode))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }
