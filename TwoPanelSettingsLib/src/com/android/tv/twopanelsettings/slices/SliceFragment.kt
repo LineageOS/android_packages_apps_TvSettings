@@ -177,9 +177,8 @@ open class SliceFragment :
       newTitleContainer.outlineProvider = null
     }
 
-    val newContainer = themedInflater.inflate(R.layout.tv_settings_progress_bar, container, false)
-    (newContainer as ViewGroup).addView(view)
-    return newContainer
+    themedInflater.inflate(R.layout.tv_settings_progress_bar, view, true)
+    return view
   }
 
   val screenTitle: CharSequence?
