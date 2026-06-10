@@ -19,7 +19,6 @@ import android.app.slice.Slice
 import android.content.Context
 import android.graphics.drawable.Icon
 import android.net.Uri
-import android.os.Bundle
 import android.text.TextUtils
 import android.util.Log
 import android.util.Pair
@@ -50,10 +49,6 @@ object SlicePreferencesUtil {
             return null
         }
         val data = extract(item)
-        val bundle = data.mPropertiesItem?.bundle
-        val extras = bundle?.getParcelable("extras", Bundle::class.java)
-        bundle?.remove("extras")
-
         if (item.subType != null) {
             val subType = item.subType!!
             if (isPreferenceSubType(subType)) {
@@ -65,7 +60,10 @@ object SlicePreferencesUtil {
                         )
                             .create(
                                 context,
-                                bundle
+                                if (data.mPropertiesItem != null)
+                                    data.mPropertiesItem!!.bundle
+                                else
+                                    null
                             )
                     } catch (e: Exception) {
                         Log.e(TAG, "Unable to create preference", e)
@@ -171,14 +169,6 @@ object SlicePreferencesUtil {
         }
 
         if (preference != null) {
-            if (extras != null) {
-                preference.extras.putAll(extras)
-            }
-
-            if (false == data.mPropertiesItem?.bundle?.getBoolean("isPreferenceVisible")) {
-                preference.isVisible = false
-            }
-
             if (preference is PreferenceGroup && !data.mChildPreferences.isEmpty()) {
                 val group = preference
                 parent?.addPreference(preference)

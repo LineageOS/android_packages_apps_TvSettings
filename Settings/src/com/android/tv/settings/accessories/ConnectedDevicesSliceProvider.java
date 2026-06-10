@@ -215,44 +215,7 @@ public class ConnectedDevicesSliceProvider extends TvSettingsSliceProvider imple
         updateOfficialRemoteSettings(psb);
         updateFmr(psb);
         updateBacklight(psb);
-
-        // createTestPreferences(psb); // Illustrates various slice features.
         return true;
-    }
-
-    /**
-     * Sample code to illustrate various features of slice preferences. Method is not compiled into
-     * settings by default but kept uncommented to guard against dependency breakage.
-     */
-    private void createTestPreferences(PreferenceSliceBuilder psb) {
-        // Illustrates creating a slice preference with a keyboard shortcut. These can be hidden
-        // to enable triggering actions when a key combo is pressed.
-        try {
-            Bundle properties = new Bundle();
-            Bundle extras = new Bundle();
-            extras.putIntArray("PreferenceKeyboardShortcut", new int[]{
-                    android.view.KeyEvent.KEYCODE_6, android.view.KeyEvent.KEYCODE_7
-            });
-            extras.putBoolean("PreferenceKeyboardShortcutSequential", true);
-            properties.putBundle("extras", extras);
-            properties.putBoolean("isPreferenceVisible", false);
-
-            Intent playStoreIntent = getContext().getPackageManager()
-                    .getLaunchIntentForPackage("com.android.vending");
-            if (playStoreIntent != null) {
-                PendingIntent pendingIntent = PendingIntent.getActivity(getContext(), 0,
-                        playStoreIntent,
-                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-                RowBuilder shortcutRow = new RowBuilder()
-                        .setKey("test_play_store_shortcut")
-                        .setTitle("Play Store Shortcut")
-                        .setProperties(properties)
-                        .setPendingIntent(pendingIntent);
-                psb.addPreference(shortcutRow);
-            }
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to add test shortcut preference", e);
-        }
     }
 
     // The slice page that shows detail information of a particular device.
