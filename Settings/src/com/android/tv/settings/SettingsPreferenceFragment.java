@@ -70,6 +70,7 @@ import com.android.tv.settings.util.SettingsPreferenceUtil;
 import com.android.tv.settings.widget.SettingsViewModel;
 import com.android.tv.settings.widget.TsPreference;
 import com.android.tv.twopanelsettings.TwoPanelSettingsFragment;
+import com.android.tv.twopanelsettings.SettingsPreferenceFragmentBase;
 import com.android.tv.twopanelsettings.slices.SliceSeekbarPreference;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 
@@ -79,7 +80,7 @@ import java.util.Collections;
  * A {@link LeanbackPreferenceFragmentCompat} that has hooks to observe fragment lifecycle events
  * and allow for instrumentation.
  */
-public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceFragment
+public abstract class SettingsPreferenceFragment extends SettingsPreferenceFragmentBase
         implements LifecycleOwner,
         TwoPanelSettingsFragment.PreviewableComponentCallback,
         TwoPanelSettingsFragment.SliceFragmentCallback {
@@ -154,10 +155,8 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
             Bundle savedInstanceState) {
         View view = super.onCreateView(inflater, container, savedInstanceState);
         LayoutInflater themedInflater = LayoutInflater.from(view.getContext());
-        ViewGroup newContainer = (ViewGroup)  themedInflater.inflate(
-                R.layout.tv_settings_progress_bar, container, false);
-        newContainer.addView(view);
-        return newContainer;
+        themedInflater.inflate(R.layout.tv_settings_progress_bar, (ViewGroup) view, true);
+        return view;
     }
 
     public void showProgressBar(boolean toShow) {
@@ -376,11 +375,6 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     public void onResume() {
         super.onResume();
         mLifecycle.handleLifecycleEvent(ON_RESUME);
-        if (getCallbackFragment() instanceof TwoPanelSettingsFragment) {
-            TwoPanelSettingsFragment parentFragment =
-                    (TwoPanelSettingsFragment) getCallbackFragment();
-            parentFragment.addListenerForFragment(this);
-        }
     }
 
     // This should only be invoked if the parent Fragment is TwoPanelSettingsFragment.

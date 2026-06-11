@@ -170,16 +170,21 @@ open class SliceFragment :
     val view = super.onCreateView(inflater, container, savedInstanceState) as ViewGroup
     val themedInflater = LayoutInflater.from(view.context)
     val newTitleContainer = themedInflater.inflate(R.layout.slice_title_container, container, false)
-    view.removeView(view.findViewById(R.id.decor_title_container))
-    view.addView(newTitleContainer, 0)
+    val decorTitleContainer = view.findViewById<View>(R.id.decor_title_container)
+    if (decorTitleContainer != null) {
+      val parent = decorTitleContainer.parent as ViewGroup
+      parent.removeView(decorTitleContainer)
+      parent.addView(newTitleContainer, 0)
+    } else {
+      view.addView(newTitleContainer, 0)
+    }
 
     if (newTitleContainer != null) {
       newTitleContainer.outlineProvider = null
     }
 
-    val newContainer = themedInflater.inflate(R.layout.tv_settings_progress_bar, container, false)
-    (newContainer as ViewGroup).addView(view)
-    return newContainer
+    themedInflater.inflate(R.layout.tv_settings_progress_bar, view, true)
+    return view
   }
 
   val screenTitle: CharSequence?
