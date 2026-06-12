@@ -702,7 +702,8 @@ open class MainFragment : PreferenceControllerFragment(),
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         if ((preference.key == KEY_ACCOUNTS_AND_SIGN_IN && !mHasAccounts
                     && !AccountsUtil.isAdminRestricted(context))
-            || (preference.key == KEY_ACCESSORIES && !mHasBtAccessories)
+            || (preference.key == KEY_ACCESSORIES && !mHasBtAccessories
+                    && preference.intent != null)
             || (preference.key == KEY_DISPLAY_AND_SOUND
                     && preference.intent != null)
             || (preference.key == KEY_CHANNELS_AND_INPUTS
