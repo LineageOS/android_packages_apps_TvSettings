@@ -39,6 +39,7 @@ import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.view.View;
 
@@ -108,6 +109,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private static final String KEY_ETHERNET_STATUS = "ethernet_status";
     private static final String KEY_ETHERNET_PROXY = "ethernet_proxy";
     private static final String KEY_ETHERNET_DHCP = "ethernet_dhcp";
+    private static final String KEY_ETHERNET_VPN_IP_ADDRESS = "ethernet_vpn_ip_address";
     private static final String KEY_NETWORK_DIAGNOSTICS = "network_diagnostics";
 
     private static final int INITIAL_UPDATE_DELAY = 500;
@@ -209,6 +211,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private Preference mEthernetStatusPref;
     private Preference mEthernetProxyPref;
     private Preference mEthernetDhcpPref;
+    private Preference mEthernetVpnIpAddressPref;
     private Map<WifiEntry, RestrictedPreferenceAdapter<TvAccessPointPreference>> mPrefMap =
             Collections.emptyMap();
 
@@ -379,6 +382,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         mEthernetStatusPref = findPreference(KEY_ETHERNET_STATUS);
         mEthernetProxyPref = findPreference(KEY_ETHERNET_PROXY);
         mEthernetDhcpPref = findPreference(KEY_ETHERNET_DHCP);
+        mEthernetVpnIpAddressPref = findPreference(KEY_ETHERNET_VPN_IP_ADDRESS);
 
         if (!mIsWifiHardwarePresent) {
             mEnableWifiPref.setVisible(false);
@@ -615,6 +619,28 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             mEthernetStatusPref.setTitle(ethernetConnected
                     ? R.string.connected : R.string.not_connected);
             mEthernetStatusPref.setSummary(mConnectivityListener.getEthernetIpAddress());
+        }
+
+        String vpnIpAddress = mConnectivityListener.getVpnIpAddress();
+        boolean showVpn = ethernetAvailable && ethernetConnected
+                && !TextUtils.isEmpty(vpnIpAddress);
+        if (mEthernetVpnIpAddressPref != null) {
+            mEthernetVpnIpAddressPref.setVisible(showVpn);
+            if (showVpn) {
+                if (FlavorUtils.isTwoPanel(getContext())) {
+                    mEthernetVpnIpAddressPref.setSummary(
+                            WifiUtils.truncateIpAddress(vpnIpAddress));
+                    mEthernetVpnIpAddressPref.setFragment(
+                            WifiUtils.IpAddressInfoFragment.class.getName());
+                    mEthernetVpnIpAddressPref.getExtras().putString(
+                            WifiUtils.IpAddressInfoFragment.ARG_IP_ADDRESS_EXTRA, vpnIpAddress);
+                    mEthernetVpnIpAddressPref.getExtras().putString(
+                            WifiUtils.IpAddressInfoFragment.ARG_TITLE_EXTRA,
+                            getContext().getString(R.string.title_vpn_ip_address));
+                } else {
+                    mEthernetVpnIpAddressPref.setSummary(vpnIpAddress);
+                }
+            }
         }
 
         mEnableWifiPref.setSummary(ethernetConnected ?
