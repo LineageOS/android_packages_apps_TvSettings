@@ -29,6 +29,7 @@ import android.net.IpConfiguration;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
 import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiInfo;
@@ -331,6 +332,23 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
             return null;
         }
         return formatIpAddresses(network);
+    }
+
+    /**
+     * Returns the formatted IP addresses of the VPN connection or null
+     * if none available.
+     */
+    public String getVpnIpAddress() {
+        final Network[] networks = mConnectivityManager.getAllNetworks();
+        for (final Network network : networks) {
+            final NetworkCapabilities capabilities =
+                    mConnectivityManager.getNetworkCapabilities(network);
+            if (capabilities != null
+                    && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
+                return formatIpAddresses(network);
+            }
+        }
+        return null;
     }
 
 
