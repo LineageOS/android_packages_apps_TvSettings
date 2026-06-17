@@ -87,12 +87,15 @@ public class FontScalePreviewFragment extends InfoFragment implements OnLayoutCh
             sampleText.setMaxLines(lines);
 
             // Ellipsize after the max line change
-            int lineEndIndex = sampleText.getLayout().getLineEnd(lines - 1);
-            if (lineEndIndex >= ELLIPSIS.length()) {
-                String ellipsizedText =
-                        sampleText.getText().subSequence(0, lineEndIndex - ELLIPSIS.length())
-                        + ELLIPSIS;
-                sampleText.setText(ellipsizedText);
+            if (sampleText.getLayout() != null && lines > 0
+                    && lines < sampleText.getLayout().getLineCount()) {
+                int lineEndIndex = sampleText.getLayout().getLineEnd(lines - 1);
+                if (lineEndIndex >= ELLIPSIS.length()) {
+                    String ellipsizedText =
+                            sampleText.getText().subSequence(0, lineEndIndex - ELLIPSIS.length())
+                            + ELLIPSIS;
+                    sampleText.setText(ellipsizedText);
+                }
             }
         }
     }

@@ -72,6 +72,9 @@
             android:key="ethernet_status"
             android:title="@string/not_connected" />
         <Preference
+            android:key="ethernet_vpn_ip_address"
+            android:title="@string/title_vpn_ip_address" />
+        <Preference
             android:key="ethernet_proxy"
             android:title="@string/title_wifi_proxy_settings" />
         <Preference
