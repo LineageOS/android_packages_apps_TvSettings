@@ -367,7 +367,8 @@ public class BluetoothScanner {
                 // When discovery finds a device
 
                 // Get the BluetoothDevice object from the Intent
-                BluetoothDevice btDevice = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice btDevice = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 final String address = btDevice.getAddress();
                 String name = btDevice.getName();
 
