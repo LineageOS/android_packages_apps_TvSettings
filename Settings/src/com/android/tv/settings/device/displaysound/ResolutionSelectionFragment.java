@@ -327,6 +327,8 @@ public class ResolutionSelectionFragment extends PreferenceControllerFragment im
                     );
                 }
             }, DIALOG_START_MILLIS);
+
+            return true;
         }
 
         return super.onPreferenceTreeClick(preference);
