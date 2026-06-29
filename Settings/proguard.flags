@@ -56,3 +56,8 @@
 -dontwarn org.bouncycastle.jce.provider.BouncyCastleProvider
 -dontwarn androidx.arch.core.executor.ArchTaskExecutor
 -dontwarn androidx.arch.core.util.Function
+
+# Keep TvSettingsEnums for telemetry broadcast lookup
+-keep class android.app.tvsettings.TvSettingsEnums {
+    *;
+}

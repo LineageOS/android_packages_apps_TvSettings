@@ -17,8 +17,14 @@
 package com.android.tv.settings.util;
 
 import android.app.tvsettings.TvSettingsEnums;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
 import android.util.Log;
+import android.util.SparseArray;
+import java.lang.reflect.Field;
 
+import com.android.tv.settings.R;
 import com.android.tv.twopanelsettings.slices.TvSettingsStatsLog;
 
 /**
@@ -27,6 +33,64 @@ import com.android.tv.twopanelsettings.slices.TvSettingsStatsLog;
 public final class InstrumentationUtils {
 
     private static final String TAG = "InstrumentationUtils";
+
+    private static Context sContext;
+    private static Intent sBaseIntent;
+    private static final SparseArray<String> sSettingIdToNameMap = new SparseArray<>();
+
+    static {
+        try {
+            for (Field field : TvSettingsEnums.class.getFields()) {
+                if (field.getType() == int.class) {
+                    sSettingIdToNameMap.put(field.getInt(null), field.getName());
+                }
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to populate setting ID name map", e);
+        }
+    }
+
+    /**
+     * Initialize the static context for sending broadcasts.
+     */
+    public static void initialize(Context context) {
+        if (context == null) {
+            sContext = null;
+            sBaseIntent = null;
+            return;
+        }
+        sContext = context.getApplicationContext();
+        String packageName = sContext.getString(R.string.config_loggingBroadcastPackage);
+        String actionName = sContext.getString(R.string.config_loggingBroadcastAction);
+        if (TextUtils.isEmpty(packageName) || TextUtils.isEmpty(actionName)) {
+            sBaseIntent = null;
+            return;
+        }
+        sBaseIntent = new Intent(actionName).setPackage(packageName);
+    }
+
+    private static String getSettingName(int value) {
+        String name = sSettingIdToNameMap.get(value);
+        return name != null ? name : String.valueOf(value);
+    }
+
+    private static void maybeSendBroadcast(String actionType, int settingId, Boolean extraVal) {
+        if (sBaseIntent == null) {
+            return;
+        }
+        try {
+            Intent intent = new Intent(sBaseIntent);
+            intent.putExtra("action_type", actionType);
+            intent.putExtra("setting_id", settingId);
+            intent.putExtra("setting_name", getSettingName(settingId));
+            if (extraVal != null) {
+                intent.putExtra("new_value", extraVal);
+            }
+            sContext.sendBroadcast(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "Error sending telemetry broadcast", e);
+        }
+    }
 
     /**
      * Log the PAGE_FOCUSED event to statsd.
@@ -49,6 +113,7 @@ public final class InstrumentationUtils {
         } catch (Exception e) {
             Log.e(TAG, "Unable to log PAGE_FOCUSED for id: " + pageId + " " + e);
         }
+        maybeSendBroadcast("PAGE_FOCUSED", pageId, forward);
     }
 
     /**
@@ -66,6 +131,7 @@ public final class InstrumentationUtils {
         } catch (Exception e) {
             Log.e(TAG, "Unable to log ENTRY_SELECTED for id: " + entryId + " " + e);
         }
+        maybeSendBroadcast("ENTRY_SELECTED", entryId, null);
     }
 
     /**
@@ -82,15 +148,17 @@ public final class InstrumentationUtils {
                     toggledOn != null
                             ? (toggledOn
                                     ? TvSettingsEnums.TOGGLED_ON
-                                    : TvSettingsEnums.TOGGLED_OFF)
+                                     : TvSettingsEnums.TOGGLED_OFF)
                             : TvSettingsEnums.TOGGLE_INTERACTED,
                     toggleId);
         } catch (Exception e) {
             Log.e(TAG, "Unable to log TOGGLE_INTERACTED for id: " + toggleId + " " + e);
         }
+        maybeSendBroadcast("TOGGLE_INTERACTED", toggleId, toggledOn);
     }
 
     /** Prevent this class from being accidentally instantiated. */
     private InstrumentationUtils() {
     }
 }
+
