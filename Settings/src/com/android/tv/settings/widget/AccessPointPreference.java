@@ -39,13 +39,8 @@ public class AccessPointPreference extends Preference {
       R.attr.wifi_friction
   };
 
-  private static final int[] WIFI_CONNECTION_STRENGTH = {
-      R.string.accessibility_no_wifi,
-      R.string.accessibility_wifi_one_bar,
-      R.string.accessibility_wifi_two_bars,
-      R.string.accessibility_wifi_three_bars,
-      R.string.accessibility_wifi_signal_full
-  };
+  private static final int[] WIFI_CONNECTION_STRENGTH =
+      com.android.settingslib.AccessibilityContentDescriptions.WIFI_CONNECTION_STRENGTH;
 
   @Nullable
   private final StateListDrawable mFrictionSld;
