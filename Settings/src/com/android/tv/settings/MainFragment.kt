@@ -648,7 +648,7 @@ open class MainFragment : PreferenceControllerFragment(),
         }
     }
 
-    fun updateMonitorPref() {
+    internal fun updateMonitorPref() {
         val monitorSlicePref = findPreference<SlicePreference>(
             KEY_MONITOR_SLICE
         )
