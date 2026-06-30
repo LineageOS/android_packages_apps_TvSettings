@@ -115,7 +115,7 @@ public class ActionDisabledByAdminDialog extends FragmentActivity
             return intent.getParcelableExtra(DevicePolicyManager.EXTRA_ENFORCING_ADMIN);
         }
         ComponentName componentName = intent.getParcelableExtra(
-                DevicePolicyManager.EXTRA_DEVICE_ADMIN);
+                DevicePolicyManager.EXTRA_DEVICE_ADMIN, ComponentName.class);
         UserHandle userHandle = getUserFromIntent(intent);
         String restriction = getRestrictionFromIntent(intent);
 

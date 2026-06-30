@@ -91,7 +91,8 @@ public class EditIpSettingsActivity extends InstrumentedActivity implements
         NetworkConfiguration netConfig;
         if (networkId == NETWORK_ID_ETHERNET) {
             final String iface = intent.getStringExtra(EXTRA_IFACE);
-            final IpConfiguration initialConfig = intent.getParcelableExtra(EXTRA_IP_CONFIG);
+            final IpConfiguration initialConfig = intent.getParcelableExtra(
+                    EXTRA_IP_CONFIG, IpConfiguration.class);
             netConfig = new EthernetConfig(this, iface, initialConfig);
         } else {
             final UserManager userManager = UserManager.get(this);
