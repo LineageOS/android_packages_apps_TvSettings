@@ -290,4 +290,10 @@
              <item>content://com.google.android.apps.tv.launcherx.sliceprovider/about_device_slice_uri|content://com.vendor.slices/custom_about_slice_uri</item>
          </string-array>
     -->
+    <!-- Logging broadcast package. If empty or not set, no broadcast will be sent. -->
+    <string name="config_loggingBroadcastPackage" translatable="false"></string>
+
+    <!-- Logging broadcast action. If empty or not set, no broadcast will be sent. -->
+    <string name="config_loggingBroadcastAction" translatable="false"></string>
 </resources>
+
