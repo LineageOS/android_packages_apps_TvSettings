@@ -43,8 +43,8 @@ public final class BluetoothPairingRequest extends BroadcastReceiver {
         if (action.equals(BluetoothDevice.ACTION_PAIRING_REQUEST)) {
 
             // convert broadcast intent into activity intent (same action string)
-            BluetoothDevice device =
-                    intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             int type = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_VARIANT,
                     BluetoothDevice.ERROR);
             Intent pairingIntent = new Intent();
@@ -68,7 +68,8 @@ public final class BluetoothPairingRequest extends BroadcastReceiver {
                 && TextUtils.equals(action,
                    BluetoothCsipSetCoordinator.ACTION_CSIS_SET_MEMBER_AVAILABLE)) {
             Log.d(TAG, "Received ACTION_CSIS_SET_MEMBER_AVAILABLE");
-            BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             LocalBluetoothManager bluetoothManager =
                 AccessoryUtils.getLocalBluetoothManager(context);
             if (device == null) {

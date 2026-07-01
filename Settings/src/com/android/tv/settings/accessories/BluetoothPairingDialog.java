@@ -95,7 +95,8 @@ public class BluetoothPairingDialog extends DialogActivity {
                     dismiss();
                 }
             } else if (BluetoothDevice.ACTION_PAIRING_CANCEL.equals(action)) {
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice device = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (device == null || device.equals(mDevice)) {
                     dismiss();
                 }

@@ -77,8 +77,8 @@ public class BluetoothLeAudioConnector implements BluetoothDevicePairer.Bluetoot
     private BroadcastReceiver mConnectionStateReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            BluetoothDevice device =
-                    (BluetoothDevice) intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = (BluetoothDevice) intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             if (DEBUG) {
                 Log.d(TAG, "There was a connection status change for: " + device.getAddress());
             }
