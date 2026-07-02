@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.oemlink;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static com.android.tv.settings.overlay.FlavorUtils.X_EXPERIENCE_FLAVORS_MASK;
 
 import android.app.Activity;
@@ -45,6 +47,7 @@ public class FactoryResetActivity extends Activity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if ((FlavorUtils.getFlavor(this) & X_EXPERIENCE_FLAVORS_MASK) == 0) {
             Log.w(TAG, "OEM factory reset activity is not available in this flavor.");
             finish();

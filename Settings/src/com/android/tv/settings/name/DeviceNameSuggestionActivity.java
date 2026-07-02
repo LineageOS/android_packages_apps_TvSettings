@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.name;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.annotation.Nullable;
 import android.os.Bundle;
 
@@ -31,6 +33,7 @@ public class DeviceNameSuggestionActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             GuidedStepSupportFragment.addAsRoot(this, DeviceNameSetFragment.newInstance(),
                     android.R.id.content);

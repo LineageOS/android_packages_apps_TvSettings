@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.connectivity;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
@@ -39,6 +41,7 @@ public class NetworkRequestDialogActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         final UserManager userManager = UserManager.get(this);
         for (var restriction : Arrays.asList(UserManager.DISALLOW_CONFIG_WIFI,

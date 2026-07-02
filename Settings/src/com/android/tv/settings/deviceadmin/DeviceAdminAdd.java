@@ -58,6 +58,7 @@ import com.android.settingslib.RestrictedLockUtils.EnforcedAdmin;
 import com.android.settingslib.RestrictedLockUtilsInternal;
 import com.android.tv.settings.EventLogTags;
 import com.android.tv.settings.R;
+import com.android.tv.settings.TvSettingsActivityUtils;
 
 import org.xmlpull.v1.XmlPullParserException;
 
@@ -109,7 +110,7 @@ public class DeviceAdminAdd extends FragmentActivity {
         super.onCreate(icicle);
 
         mDPM = getSystemService(DevicePolicyManager.class);
-        getWindow().setHideOverlayWindows(true);
+        TvSettingsActivityUtils.onCreate(this);
         PackageManager packageManager = getPackageManager();
 
         if ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0) {

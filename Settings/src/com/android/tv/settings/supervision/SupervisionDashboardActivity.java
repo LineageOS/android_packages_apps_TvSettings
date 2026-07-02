@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.supervision;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.app.supervision.SupervisionManager;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
@@ -42,6 +44,7 @@ public class SupervisionDashboardActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         Intent supervisionSettingsIntent = getSupervisionSettingsIntent();
         if (supervisionSettingsIntent != null) {

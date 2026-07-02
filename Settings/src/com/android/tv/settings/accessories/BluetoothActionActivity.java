@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accessories;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static com.android.tv.settings.accessories.ConnectedDevicesSliceProvider.KEY_BLUETOOTH_TOGGLE;
 import static com.android.tv.settings.accessories.ConnectedDevicesSliceProvider.KEY_CONNECT;
 import static com.android.tv.settings.accessories.ConnectedDevicesSliceProvider.KEY_DISCONNECT;
@@ -63,6 +65,7 @@ public class BluetoothActionActivity extends Activity implements BluetoothAction
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         mDevice = getIntent().getParcelableExtra(KEY_EXTRAS_DEVICE);
         bindService(new Intent(this, AccessoryUtils.getBluetoothDeviceServiceClass()),
                 mBtDeviceServiceConnection, Context.BIND_AUTO_CREATE);

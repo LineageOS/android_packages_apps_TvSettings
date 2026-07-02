@@ -21,6 +21,8 @@ import android.os.Bundle;
 import androidx.fragment.app.FragmentActivity;
 
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 /**
  * Instrumented activity that logs visibility state.
  */
@@ -29,5 +31,6 @@ public abstract class InstrumentedActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
     }
 }

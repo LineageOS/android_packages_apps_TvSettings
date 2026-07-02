@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accounts;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static com.android.tv.settings.accounts.AccountsUtil.ACCOUNTS_FRAGMENT_DEFAULT;
 
 import android.accounts.AccountManager;
@@ -94,6 +96,7 @@ public class AddAccountWithTypeActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         // Show AccountsFragment if DO is active and this activity was started through
         // ADD_ACCOUNT_SETTINGS intent. This ensures that organization info. is displayed and
         // restrictions are enforced, if present.

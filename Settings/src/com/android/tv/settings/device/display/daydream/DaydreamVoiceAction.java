@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.display.daydream;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -35,6 +37,7 @@ public class DaydreamVoiceAction extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         View view = new View(this);
         view.setBackgroundColor(Color.BLACK);
         setContentView(view);

@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.storage;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -65,6 +67,7 @@ public class UnmountActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         mUnmountVolumeId = getIntent().getStringExtra(VolumeInfo.EXTRA_VOLUME_ID);
         mUnmountVolumeDesc = getIntent().getStringExtra(EXTRA_VOLUME_DESC);

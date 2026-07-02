@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.apps;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.annotation.Nullable;
 import android.content.Context;
 import android.content.Intent;
@@ -73,6 +75,7 @@ public class MoveAppActivity extends FragmentActivity implements MoveAppStepFrag
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         mPackageManager = getPackageManager();
         mPackageManager.registerMoveCallback(mMoveCallback, new Handler());
