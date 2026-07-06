@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accessories;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
@@ -44,6 +46,7 @@ public class BluetoothRequestPermissionActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         mBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
         if (mBluetoothAdapter == null) {

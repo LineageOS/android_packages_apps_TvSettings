@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.system.development;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.annotation.Nullable;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -49,6 +51,7 @@ public class AppPicker extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             final String permissionName = getIntent().getStringExtra(EXTRA_REQUESTIING_PERMISSION);
             final Boolean debuggableOnly = getIntent().getBooleanExtra(EXTRA_DEBUGGABLE, false);

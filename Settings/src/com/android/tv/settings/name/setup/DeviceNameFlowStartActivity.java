@@ -13,6 +13,8 @@
  */
 package com.android.tv.settings.name.setup;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.animation.Animator;
 import android.animation.AnimatorInflater;
 import android.annotation.Nullable;
@@ -36,6 +38,7 @@ public class DeviceNameFlowStartActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             GuidedStepSupportFragment.addAsRoot(this, DeviceNameSetFragment.newInstance(),
                     android.R.id.content);

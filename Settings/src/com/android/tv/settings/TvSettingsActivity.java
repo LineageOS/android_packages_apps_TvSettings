@@ -16,7 +16,6 @@
 
 package com.android.tv.settings;
 
-import static android.view.WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS;
 import static com.android.tv.settings.overlay.FlavorUtils.ALL_FLAVORS_MASK;
 
 import android.content.Intent;
@@ -69,7 +68,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getWindow().addSystemFlags(SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
+        TvSettingsActivityUtils.onCreate(this);
 
         // Prevent activity exit if we still have parent panels to display.
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(

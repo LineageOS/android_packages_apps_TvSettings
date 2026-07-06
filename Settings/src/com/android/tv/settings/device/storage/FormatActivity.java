@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.storage;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -112,6 +114,7 @@ public class FormatActivity extends FragmentActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         mPackageManager = getPackageManager();
         mStorageManager = getSystemService(StorageManager.class);

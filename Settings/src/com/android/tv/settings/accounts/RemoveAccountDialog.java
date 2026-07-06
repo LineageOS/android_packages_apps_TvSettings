@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accounts;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.accounts.AccountManagerCallback;
@@ -51,6 +53,7 @@ public class RemoveAccountDialog extends FragmentActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             GuidedStepSupportFragment.addAsRoot(this, RemoveAccountFragment.newInstance(
                     getIntent().getStringExtra(AccountSyncActivity.EXTRA_ACCOUNT)),

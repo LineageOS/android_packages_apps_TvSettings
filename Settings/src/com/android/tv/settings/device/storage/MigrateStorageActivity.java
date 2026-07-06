@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.storage;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -87,6 +89,7 @@ public class MigrateStorageActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         final Intent intent = getIntent();
         final String volumeId = intent.getStringExtra(VolumeInfo.EXTRA_VOLUME_ID);

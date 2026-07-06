@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.apps;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -43,6 +45,7 @@ public class ConfirmationActivity extends FragmentActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             GuidedStepSupportFragment
                     .addAsRoot(this, ConfirmationFragment.newInstance(

@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.system;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.os.Bundle;
 
 import androidx.fragment.app.FragmentActivity;
@@ -24,6 +26,7 @@ public class CaptionSetupActivity extends FragmentActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .add(android.R.id.content, CaptionSettingsFragment.newInstance())

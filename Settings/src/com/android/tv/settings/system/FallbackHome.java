@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.system;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static android.os.UserHandle.USER_SYSTEM;
 
 import android.content.BroadcastReceiver;
@@ -60,6 +62,7 @@ public class FallbackHome extends FragmentActivity implements PinDialogFragment.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         registerReceiver(mReceiver, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
 
         maybeStartPinDialog();
