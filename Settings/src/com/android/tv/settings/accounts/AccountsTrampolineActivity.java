@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accounts;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static com.android.tv.settings.accounts.AccountsUtil.ACCOUNTS_BASIC_MODE_FRAGMENT;
 import static com.android.tv.settings.accounts.AccountsUtil.ACCOUNTS_FRAGMENT_DEFAULT;
 import static com.android.tv.settings.accounts.AccountsUtil.ACCOUNTS_FRAGMENT_RESTRICTED;
@@ -35,6 +37,7 @@ public class AccountsTrampolineActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         startActivity(getActivityToStart());
         finish();

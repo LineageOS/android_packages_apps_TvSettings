@@ -15,6 +15,8 @@
  */
 package com.android.tv.settings.autofill;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
@@ -34,6 +36,7 @@ public class AutofillPickerTrampolineActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         // First check if the current user's service already belongs to the app...
         final Intent intent = getIntent();

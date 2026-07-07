@@ -42,6 +42,7 @@ public class ActionDisabledByAdminDialog extends FragmentActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
         if (android.app.admin.flags.Flags.policyTransparencyRefactorEnabled()) {
             final EnforcingAdmin enforcingAdmin = getEnforcingAdmin(getIntent());
             final String restriction = getRestrictionFromIntent(getIntent());

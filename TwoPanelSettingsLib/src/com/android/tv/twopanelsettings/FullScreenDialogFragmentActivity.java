@@ -40,6 +40,9 @@ public abstract class FullScreenDialogFragmentActivity extends FragmentActivity 
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    getWindow()
+        .addSystemFlags(
+            android.view.WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
     if (savedInstanceState == null) {
       setTheme(R.style.TvSettingsDialog_FullScreen);
       getSupportFragmentManager()

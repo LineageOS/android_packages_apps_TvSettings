@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accessories;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
 import android.hardware.hdmi.HdmiControlManager;
@@ -205,6 +207,7 @@ public class AddAccessoryActivity extends FragmentActivity
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         RestrictedLockUtils.EnforcedAdmin admin =
                 RestrictedLockUtilsInternal.checkIfRestrictionEnforced(this,

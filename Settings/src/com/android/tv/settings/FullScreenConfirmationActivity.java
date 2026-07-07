@@ -34,6 +34,7 @@ public class FullScreenConfirmationActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         if (savedInstanceState == null) {
             Bundle args = getIntent().getExtras();

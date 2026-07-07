@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.storage;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.annotation.Nullable;
 import android.app.ActivityManager;
 import android.content.Context;
@@ -48,6 +50,7 @@ public class ResetActivity extends FragmentActivity {
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
     if (savedInstanceState == null) {
       getSupportFragmentManager()
           .beginTransaction()
