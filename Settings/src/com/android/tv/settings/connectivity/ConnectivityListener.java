@@ -31,6 +31,7 @@ import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
+import android.net.NetworkRequest;
 import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
@@ -95,6 +96,63 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
     private LinkProperties mLateLp = null;
     private final InterfaceStateListener mEthernetListener;
     private final ArrayMap<String, IpConfiguration> mAvailableInterfaces = new ArrayMap<>();
+    private boolean mEthernetValidated;
+    private boolean mWifiValidated;
+
+    private final NetworkCallback mEthernetValidationCallback = new NetworkCallback() {
+        @Override
+        public void onCapabilitiesChanged(Network network, NetworkCapabilities nc) {
+            boolean validated = nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+            if (validated != mEthernetValidated) {
+                mEthernetValidated = validated;
+                mUiHandler.post(() -> {
+                    if (mListener != null) {
+                        mListener.onConnectivityChange();
+                    }
+                });
+            }
+        }
+
+        @Override
+        public void onLost(Network network) {
+            if (mEthernetValidated) {
+                mEthernetValidated = false;
+                mUiHandler.post(() -> {
+                    if (mListener != null) {
+                        mListener.onConnectivityChange();
+                    }
+                });
+            }
+        }
+    };
+
+    private final NetworkCallback mWifiValidationCallback = new NetworkCallback() {
+        @Override
+        public void onCapabilitiesChanged(Network network, NetworkCapabilities nc) {
+            boolean validated = nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+            if (validated != mWifiValidated) {
+                mWifiValidated = validated;
+                mUiHandler.post(() -> {
+                    if (mListener != null) {
+                        mListener.onConnectivityChange();
+                    }
+                });
+            }
+        }
+
+        @Override
+        public void onLost(Network network) {
+            if (mWifiValidated) {
+                mWifiValidated = false;
+                mUiHandler.post(() -> {
+                    if (mListener != null) {
+                        mListener.onConnectivityChange();
+                    }
+                });
+            }
+        }
+    };
+
     private final Handler mUiHandler = ThreadUtils.getUiThreadHandler();
 
     public ConnectivityListener(Context context, Listener listener, Lifecycle lifecycle) {
@@ -150,6 +208,18 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
                     PhoneStateListener.LISTEN_SIGNAL_STRENGTHS);
         }
         mConnectivityManager.registerDefaultNetworkCallback(mNetworkCallback, mUiHandler);
+        mConnectivityManager.registerNetworkCallback(
+                new NetworkRequest.Builder()
+                        .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        .build(),
+                mEthernetValidationCallback, mUiHandler);
+        mConnectivityManager.registerNetworkCallback(
+                new NetworkRequest.Builder()
+                        .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        .build(),
+                mWifiValidationCallback, mUiHandler);
         if (mEthernetManager != null) {
             mEthernetManager.addInterfaceStateListener(mContext.getMainExecutor(),
                     mEthernetListener);
@@ -165,6 +235,8 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
             telephonyManager.listen(mPhoneStateListener, PhoneStateListener.LISTEN_NONE);
         }
         mConnectivityManager.unregisterNetworkCallback(mNetworkCallback);
+        mConnectivityManager.unregisterNetworkCallback(mEthernetValidationCallback);
+        mConnectivityManager.unregisterNetworkCallback(mWifiValidationCallback);
         if (mEthernetManager != null) {
             mEthernetManager.removeInterfaceStateListener(mEthernetListener);
         }
@@ -255,6 +327,20 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
         return mNetworkType == ConnectivityManager.TYPE_ETHERNET;
     }
 
+    /**
+     * Return whether the Ethernet network has validated internet access.
+     */
+    public boolean isEthernetValidated() {
+        return mEthernetValidated;
+    }
+
+    /**
+     * Return whether the Wi-Fi network has validated internet access.
+     */
+    public boolean isWifiValidated() {
+        return mWifiValidated;
+    }
+
     public boolean isWifiConnected() {
         if (mNetworkType == ConnectivityManager.TYPE_WIFI) {
             return true;
@@ -287,7 +373,7 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
      */
     public boolean isEthernetAvailable() {
         ensureRunningOnUiThread();
-        return isEthernetEnabled() && (mAvailableInterfaces.size() > 0);
+        return isEthernetEnabled() && !mEthernetManager.getInterfaceList().isEmpty();
     }
 
     private Network getFirstEthernet() {
