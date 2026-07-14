@@ -246,7 +246,8 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
                     }
                 }
 
-                final List<Pair<String, Locale>> entryPairs = voices == null ? Collections.emptyList()
+                final List<Pair<String, Locale>> entryPairs =
+                        voices == null ? Collections.emptyList()
                         : voices.stream()
                                 .map(Voice::getLocale)
                                 .filter(Objects::nonNull)
