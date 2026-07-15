@@ -116,6 +116,7 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
 
     private TextToSpeech mTts = null;
     private TtsEngines mEnginesHelper = null;
+    private boolean mTtsInitialized = false;
 
     private String mSampleText = null;
 
@@ -227,11 +228,15 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
 
             @Override
             public void onPostExecute(Locale ttsDefaultLocale) {
-                if (ttsDefaultLocale != null
-                        && !ttsDefaultLocale.equals(mCurrentDefaultLocale)
-                        && isAdded()) {
-                    updateWidgetState(false);
-                    checkDefaultLocale();
+                if (ttsDefaultLocale != null && isAdded()) {
+                    Locale normalized = mEnginesHelper != null
+                            ? mEnginesHelper.parseLocaleString(ttsDefaultLocale.toString())
+                            : null;
+                    if (normalized != null
+                            && !normalized.equals(mCurrentDefaultLocale)) {
+                        updateWidgetState(false);
+                        checkDefaultLocale();
+                    }
                 }
             }
         }.execute();
@@ -318,7 +323,9 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
 
     @Override
     public void onNavigateToPreview() {
-        checkDefaultLocale();
+        if (mTtsInitialized) {
+            checkDefaultLocale();
+        }
     }
 
     @Override
@@ -340,9 +347,11 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
         }
         if (status == TextToSpeech.SUCCESS) {
             if (DBG) Log.d(TAG, "TTS engine for settings screen initialized.");
+            mTtsInitialized = true;
             checkDefaultLocale();
         } else {
             if (DBG) Log.d(TAG, "TTS engine for settings screen failed to initialize successfully.");
+            mTtsInitialized = false;
             updateWidgetState(false);
         }
     }
@@ -377,12 +386,29 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
                     }
                 }
 
-                final List<String> availableStrLocals = voices == null ? Collections.emptyList()
-                        : voices.stream()
-                                .map(Voice::getLocale)
-                                .filter(Objects::nonNull)
-                                .map(Locale::toString)
-                                .collect(Collectors.toList());
+                final List<String> availableStrLocals = new ArrayList<>();
+                if (voices != null && mEnginesHelper != null) {
+                    for (Voice voice : voices) {
+                        Locale locale = voice.getLocale();
+                        if (locale != null) {
+                            Locale normalized = mEnginesHelper.parseLocaleString(locale.toString());
+                            if (normalized != null) {
+                                try {
+                                    String iso3 = normalized.getISO3Language();
+                                    if (!TextUtils.isEmpty(normalized.getISO3Country())) {
+                                        iso3 += "-" + normalized.getISO3Country();
+                                    }
+                                    if (!TextUtils.isEmpty(normalized.getVariant())) {
+                                        iso3 += "-" + normalized.getVariant();
+                                    }
+                                    availableStrLocals.add(iso3);
+                                } catch (MissingResourceException e) {
+                                    Log.w(TAG, "Failed to get ISO3 for locale: " + normalized, e);
+                                }
+                            }
+                        }
+                    }
+                }
 
                 return new CheckDefaultLocaleResult(availableStrLocals, defaultAvailable);
             }
@@ -618,6 +644,7 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
 
     private void updateDefaultEngine(String engine) {
         if (DBG) Log.d(TAG, "Updating default synth to : " + engine);
+        mTtsInitialized = false;
 
         // Disable the "play sample text" preference and the speech
         // rate preference while the engine is being swapped.
@@ -667,9 +694,11 @@ public class TextToSpeechFragment extends SettingsPreferenceFragment implements
                 TtsEngineSettingsFragment.prepareArgs(mEngineSettingsPref.getExtras(),
                         engineInfo.name, engineInfo.label);
             }
+            mTtsInitialized = true;
             checkDefaultLocale();
         } else {
             if (DBG) Log.d(TAG, "Updating engine: Failed to bind to engine, reverting.");
+            mTtsInitialized = false;
             if (mPreviousEngine != null) {
                 // This is guaranteed to at least bind, since mPreviousEngine would be
                 // null if the previous bind to this engine failed.
