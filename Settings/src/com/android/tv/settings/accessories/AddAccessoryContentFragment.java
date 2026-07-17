@@ -38,8 +38,6 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
 
     private static final String BUTTON1_TOKEN = "button1_token";
     private static final String BUTTON2_TOKEN = "button2_token";
-    private static final String FIRST_PARTY_DEVICE_FEATURE =
-            "com.google.android.feature.GOOGLE_BUILD";
 
     public static AddAccessoryContentFragment newInstance() {
         return new AddAccessoryContentFragment();
@@ -145,10 +143,7 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
 
     private static boolean isSingleButtonPairing(Context context) {
         return context != null
-                && context.getPackageManager().hasSystemFeature(FIRST_PARTY_DEVICE_FEATURE)
-                && context.getPackageManager().hasSystemFeature(
-                        "com.google.android.feature.AMATI_EXPERIENCE")
-                && context.getPackageManager().hasSystemFeature(
-                        "com.google.android.feature.ALWAYS_ON");
+                && context.getResources().getBoolean(
+                        R.bool.config_single_button_bluetooth_pairing);
     }
 }
