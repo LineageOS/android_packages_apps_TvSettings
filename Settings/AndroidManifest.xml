@@ -1329,6 +1329,13 @@
             </intent-filter>
         </provider>
 
+        <provider
+            android:name=".slice.SliceAccessContentProvider"
+            android:authorities="com.android.tv.settings.sliceaccessprovider"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+        </provider>
+
         <receiver
             android:name=".accessories.ConnectedDevicesSliceBroadcastReceiver"
             android:exported="false">
