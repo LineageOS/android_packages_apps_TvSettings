@@ -63,6 +63,9 @@
         be able to turn it back on and have to perform FDR. -->
     <bool name="show_bluetooth_toggle">false</bool>
 
+    <!-- Whether to use single-button Bluetooth device pairing instructions. -->
+    <bool name="config_single_button_bluetooth_pairing" translatable="false">false</bool>
+
     <!-- The key code for the custom button. Default is 313 (KEYCODE_MACRO_1). -->
     <integer name="config_custom_button_key_code">313</integer>
 
