@@ -255,10 +255,7 @@ open class MainFragment : PreferenceControllerFragment(),
         }
         mSuggestionQuickSettingPrefsContainer!!.onCreatePreferences()
         updateSoundSettings()
-        SliceUtils.maybeUseSlice(
-            findPreference(KEY_DISPLAY_AND_SOUND),
-            findPreference(KEY_DISPLAY_AND_SOUND_SLICE)
-        )
+        updateDisplayAndSoundSettings()
         mSuggestionQuickSettingPrefsContainer!!.showOrHideQuickSettings()
         updateAccountPref()
         updateAccessoryPref()
@@ -351,6 +348,40 @@ open class MainFragment : PreferenceControllerFragment(),
         } else {
             networkPref.setIcon(R.drawable.ic_wifi_signal_off_white)
             networkPref.setSummary(R.string.connectivity_summary_wifi_disabled)
+        }
+    }
+
+    fun updateDisplayAndSoundSettings() {
+        val displaySoundPref = findPreference<Preference>(KEY_DISPLAY_AND_SOUND)
+        val displaySoundSlicePref = findPreference<SlicePreference>(KEY_DISPLAY_AND_SOUND_SLICE)
+        val displaySoundIntentActionPref =
+            findPreference<Preference>(KEY_DISPLAY_AND_SOUND_INTENT_ACTION)
+
+        val usingSlice = displaySoundSlicePref != null
+                && FlavorUtils.isTwoPanel(requireContext())
+                && SliceUtils.isSliceProviderValid(requireContext(), displaySoundSlicePref.uri)
+
+        fun isIntentHandled(): Boolean {
+            val intent = displaySoundIntentActionPref?.intent ?: return false
+            return systemIntentIsHandled(context, intent) != null
+        }
+
+        when {
+            usingSlice -> {
+                displaySoundSlicePref?.isVisible = true
+                displaySoundIntentActionPref?.isVisible = false
+                displaySoundPref?.isVisible = false
+            }
+            isIntentHandled() -> {
+                displaySoundSlicePref?.isVisible = false
+                displaySoundIntentActionPref?.isVisible = true
+                displaySoundPref?.isVisible = false
+            }
+            else -> {
+                displaySoundSlicePref?.isVisible = false
+                displaySoundIntentActionPref?.isVisible = false
+                displaySoundPref?.isVisible = true
+            }
         }
     }
 
@@ -711,6 +742,14 @@ open class MainFragment : PreferenceControllerFragment(),
         ) {
             context!!.startActivity(preference.intent)
             return true
+        } else if (preference.key == KEY_DISPLAY_AND_SOUND_INTENT_ACTION
+                && preference.intent != null
+        ) {
+            context!!.startActivity(preference.intent)
+            if (resources.getBoolean(R.bool.config_move_display_sound_task_to_back)) {
+                activity!!.moveTaskToBack(true)
+            }
+            return true
         } else if (preference.key == KEY_BASIC_MODE_EXIT
             && FlavorUtils.getFeatureFactory(context)
                 .basicModeFeatureProvider.isBasicMode(context!!)
@@ -830,6 +869,7 @@ open class MainFragment : PreferenceControllerFragment(),
         @VisibleForTesting
         const val KEY_DISPLAY_AND_SOUND: String = "display_and_sound"
         private const val KEY_DISPLAY_AND_SOUND_SLICE = "display_and_sound_slice"
+        private const val KEY_DISPLAY_AND_SOUND_INTENT_ACTION = "display_and_sound_intent_action"
         private const val KEY_CHANNELS_AND_INPUTS = "channels_and_inputs"
         private const val KEY_CHANNELS_AND_INPUTS_SLICE = "channels_and_inputs_slice"
 
@@ -854,7 +894,7 @@ open class MainFragment : PreferenceControllerFragment(),
          */
         @JvmStatic
         fun systemIntentIsHandled(context: Context?, intent: Intent?): ResolveInfo? {
-            if (intent == null || context == null) {
+            if (intent == null || context == null || intent.action.isNullOrEmpty()) {
                 return null
             }
 

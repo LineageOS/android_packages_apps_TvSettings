@@ -72,6 +72,13 @@
             custom:isPreferenceVisible="false"
             custom:uri="@string/display_and_sound_slice_uri">
         </com.android.tv.twopanelsettings.slices.SlicePreference>
+        <Preference
+            android:icon="@drawable/ic_photo_size_select_actual"
+            android:key="display_and_sound_intent_action"
+            android:title="@string/device_display_sound"
+            custom:isPreferenceVisible="false">
+            <intent android:action="@string/display_and_sound_intent_action" />
+        </Preference>
 
         <Preference
             android:icon="@drawable/ic_network"
