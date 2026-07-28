@@ -27,6 +27,7 @@ import com.android.tv.twopanelsettings.slices.SlicePreference;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Reads the preference meta-data provided in the customization apk and builds
@@ -53,18 +54,18 @@ final class PartnerResourcesParser {
 
     public List<Preference> buildPreferences() {
         final Integer numberOfPreferences = Partner.getInstance(mContext)
-                .getInteger(String.format("%s_num_prefs", mSettingsScreen));
+                .getInteger(String.format(Locale.ROOT, "%s_num_prefs", mSettingsScreen));
         if (numberOfPreferences == null) {
             Log.i(TAG, "Number of new preferences not provided");
             return new ArrayList<>();
         }
         final List<Preference> preferences = new ArrayList<>(numberOfPreferences);
         for (int i = 1; i <= numberOfPreferences; i++) {
-            final String name = String.format("%s_pref%d", mSettingsScreen, i);
+            final String name = String.format(Locale.ROOT, "%s_pref%d", mSettingsScreen, i);
             final String uri = Partner.getInstance(mContext).getString(
-                    String.format("%s_uri", name));
+                    String.format(Locale.ROOT, "%s_uri", name));
             final String action = Partner.getInstance(mContext).getString(
-                    String.format("%s_intent_action", name));
+                    String.format(Locale.ROOT, "%s_intent_action", name));
             if (uri == null && action == null) {
                 Log.i(TAG, "Invalid preference, missing uri and action");
                 continue;
@@ -82,7 +83,7 @@ final class PartnerResourcesParser {
         SlicePreference slicePreference = new SlicePreference(mContext);
         slicePreference.setUri(uri);
         final String contentDescription = Partner.getInstance(mContext).getString(
-                String.format("%s_content_description", name));
+                String.format(Locale.ROOT, "%s_content_description", name));
         if (contentDescription != null) {
             slicePreference.setContentDescription(contentDescription);
         }
@@ -92,19 +93,19 @@ final class PartnerResourcesParser {
 
     private void parseGenericPreferenceAttributes(String name, Preference preference) {
         preference.setKey(Partner.getInstance(mContext).getString(
-                String.format("%s_key", name)));
+                String.format(Locale.ROOT, "%s_key", name)));
         final Drawable icon = Partner.getInstance(mContext).getDrawable(
-                String.format("%s_icon", name), mContext.getTheme());
+                String.format(Locale.ROOT, "%s_icon", name), mContext.getTheme());
         if (icon != null) {
             preference.setIcon(icon);
         }
         final String title = Partner.getInstance(mContext).getString(
-                String.format("%s_title", name));
+                String.format(Locale.ROOT, "%s_title", name));
         if (title != null) {
             preference.setTitle(title);
         }
         final String summary = Partner.getInstance(mContext).getString(
-                String.format("%s_summary", name));
+                String.format(Locale.ROOT, "%s_summary", name));
         if (summary != null) {
             preference.setSummary(summary);
         }
@@ -114,11 +115,11 @@ final class PartnerResourcesParser {
         final Intent intent = new Intent();
         intent.setAction(action);
         final String targetPackage = Partner.getInstance(mContext).getString(
-                String.format("%s_intent_target_package", name));
+                String.format(Locale.ROOT, "%s_intent_target_package", name));
         if (targetPackage != null) {
             intent.setPackage(targetPackage);
             final String targetClass = Partner.getInstance(mContext).getString(
-                    String.format("%s_intent_target_class", name));
+                    String.format(Locale.ROOT, "%s_intent_target_class", name));
             if (targetClass != null) {
                 intent.setClassName(targetPackage, targetClass);
             }
@@ -132,7 +133,7 @@ final class PartnerResourcesParser {
     String[] getOrderedPreferences() {
         final List<String> orderedPreferences = new ArrayList<>();
         iteratePreferences(orderedPreferences,
-                String.format("%s_preferences", mSettingsScreen));
+                String.format(Locale.ROOT, "%s_preferences", mSettingsScreen));
         return orderedPreferences.toArray(String[]::new);
     }
 
@@ -147,7 +148,7 @@ final class PartnerResourcesParser {
             // Check to see if it is a PreferenceGroup, in which case, recursively
             // iterate through the PreferenceGroup to list all its Preferences
             final String nestedPreferencesResource = String.format(
-                    "%s_%s_preferences", mSettingsScreen, preference);
+                    Locale.ROOT, "%s_%s_preferences", mSettingsScreen, preference);
             final String[] nestedPreferences = Partner.getInstance(mContext)
                     .getArray(nestedPreferencesResource);
             if (nestedPreferences != null && nestedPreferences.length > 0) {
