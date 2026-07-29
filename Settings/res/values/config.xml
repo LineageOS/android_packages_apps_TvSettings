@@ -298,5 +298,8 @@
 
     <!-- Logging broadcast action. If empty or not set, no broadcast will be sent. -->
     <string name="config_loggingBroadcastAction" translatable="false"></string>
+
+    <!-- Whether to move TvSettings task to back when launching Display & Sound intent action -->
+    <bool name="config_move_display_sound_task_to_back">false</bool>
 </resources>
 
