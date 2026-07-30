@@ -115,15 +115,6 @@ public class ActionDisabledByAdminDialogHelper {
         // same profile group. Otherwise the admin package and its policies are not accessible to
         // the current user.
         final UserManager um = UserManager.get(mActivity.getApplicationContext());
-        if (um.isSameProfileGroup(
-                getEnforcementAdminUserId(mEnforcedAdmin), um.getProcessUserId())) {
-            builder.setNeutralButton(
-                    R.string.learn_more,
-                    (dialog, which) -> {
-                        showAdminPolicies(mEnforcedAdmin, mActivity);
-                        mActivity.finish();
-                    });
-        }
         if (mEnforcingAdmin != null) {
             if (um.isSameProfileGroup(
                     getEnforcingAdminUserId(mEnforcingAdmin), um.getProcessUserId())) {
