@@ -127,6 +127,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     private boolean mBackDownSeen;
     private boolean mCheckVerticalGridViewScrollState;
     private Preference mFocusedPreference;
+    private Preference mCurrentPreviewPreference;
     private PostShowPreviewRunnable mPostShowPreviewRunnable;
     private AudioManager mAudioManager;
     private InputMethodManager mInputMethodManager;
@@ -308,12 +309,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             return false;
         }
 
-        if (mPostShowPreviewRunnable != null) {
-            mPostShowPreviewRunnable.showPreview();
-        }
-
-        Fragment preview = getChildFragmentManager().findFragmentById(
-                frameResIds[mPrefPanelIdx + 1]);
+        Fragment preview = getSynchronizedPreviewFragment(caller, pref);
         if (preview != null && !(preview instanceof DummyFragment)) {
             if (!(preview instanceof InfoFragment)) {
                 navigateToPreviewFragment();
@@ -354,11 +350,9 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
 
     /** Navigate into current preview fragment */
     public void navigateToPreviewFragment() {
-        if (mPostShowPreviewRunnable != null) {
-            mPostShowPreviewRunnable.showPreview();
-        }
-        Fragment previewFragment = getChildFragmentManager().findFragmentById(
-                frameResIds[mPrefPanelIdx + 1]);
+        Fragment previewFragment = getSynchronizedPreviewFragment(
+                getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx]),
+                mFocusedPreference);
         if (previewFragment instanceof NavigationCallback) {
             ((NavigationCallback) previewFragment).onNavigateToPreview();
         }
@@ -498,8 +492,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             throw new IllegalArgumentException("Cannot display dialog for preference " + pref
                     + ", Caller must not be null!");
         }
-        Fragment preview = getChildFragmentManager().findFragmentById(
-                frameResIds[mPrefPanelIdx + 1]);
+        Fragment preview = getSynchronizedPreviewFragment(caller, pref);
         if (preview != null && !(preview instanceof DummyFragment)) {
             if (preview instanceof NavigationCallback) {
                 ((NavigationCallback) preview).onNavigateToPreview();
@@ -518,6 +511,37 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             return true;
         }
         return false;
+    }
+
+    /**
+     * Ensures that the preview fragment in the right-side panel synchronously matches
+     * the preference about to be navigated into, and returns that fragment.
+     * Fast-paths in O(1) time when up-to-date.
+     */
+    private Fragment getSynchronizedPreviewFragment(Fragment caller, Preference pref) {
+        if (pref == null) {
+            return getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx + 1]);
+        }
+        if (mCurrentPreviewPreference == pref) {
+            // Fast path: O(1) reference equality check.
+            // Preview is already up-to-date; return current fragment.
+            return getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx + 1]);
+        }
+
+        // Slow path: Race condition detected (user clicked before debounced preview finished).
+        if (mPostShowPreviewRunnable != null) {
+            mPostShowPreviewRunnable.cancel();
+            mPostShowPreviewRunnable = null;
+        }
+        Fragment expectedPreview = onCreatePreviewFragment(caller, pref);
+        if (expectedPreview == null) {
+            expectedPreview = new DummyFragment();
+        }
+        getChildFragmentManager().beginTransaction()
+                .replace(frameResIds[mPrefPanelIdx + 1], expectedPreview)
+                .commitNowAllowingStateLoss();
+        mCurrentPreviewPreference = pref;
+        return expectedPreview;
     }
 
     private boolean equalArguments(Bundle a, Bundle b) {
@@ -678,6 +702,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                         mOnGlobalLayoutListener);
             }
             if (!forceRefresh) {
+                mCurrentPreviewPreference = pref;
                 return;
             }
         }
@@ -696,6 +721,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                 R.animator.fade_out_preview_panel);
         transaction.replace(frameResIds[mPrefPanelIdx + 1], previewFragment);
         transaction.commitNowAllowingStateLoss();
+        mCurrentPreviewPreference = pref;
 
         // Some fragments may steal focus on creation. Reclaim focus on main fragment.
         if (getView() != null && getView().getViewTreeObserver() != null) {
