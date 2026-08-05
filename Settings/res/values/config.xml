@@ -301,5 +301,8 @@
 
     <!-- Whether to move TvSettings task to back when launching Display & Sound intent action -->
     <bool name="config_move_display_sound_task_to_back">false</bool>
+
+    <!-- Whether the HDMI-CEC settings preference is visible by default in preview. -->
+    <bool name="config_show_cec_settings_default">false</bool>
 </resources>
 
