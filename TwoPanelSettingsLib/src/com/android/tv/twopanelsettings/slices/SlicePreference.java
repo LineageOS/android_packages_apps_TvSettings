@@ -22,6 +22,7 @@ import android.util.AttributeSet;
 import android.view.View;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
@@ -42,6 +43,8 @@ public class SlicePreference extends Preference implements HasSliceAction, HasSl
     private SliceActionImpl mAction;
     private SliceActionImpl mFollowUpAction;
     private String mContentDescription;
+
+    public EmbeddedSlicePreferenceHelper mHelper;
 
     public SlicePreference(Context context) {
         super(context);
@@ -65,6 +68,9 @@ public class SlicePreference extends Preference implements HasSliceAction, HasSl
         if (attrs != null) {
             initStyleAttributes(attrs);
         }
+        if (isEmbedded() && mUri != null) {
+            mHelper = new EmbeddedSlicePreferenceHelper(this, mUri);
+        }
     }
 
     private void initStyleAttributes(AttributeSet attrs) {
@@ -79,12 +85,98 @@ public class SlicePreference extends Preference implements HasSliceAction, HasSl
         }
     }
 
+    protected boolean isEmbedded() {
+        if (TextUtils.isEmpty(mUri)) {
+            return false;
+        }
+        try {
+            return android.net.Uri.parse(mUri).getBooleanQueryParameter(
+                    "is_embedded_slice_preference", false);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    @Override
+    public void onAttached() {
+        super.onAttached();
+        if (mHelper != null) {
+            mHelper.onAttached();
+        }
+    }
+
+    @Override
+    public void onDetached() {
+        super.onDetached();
+        if (mHelper != null) {
+            mHelper.onDetached();
+        }
+    }
+
+    public void addListener(EmbeddedSlicePreferenceHelper.SlicePreferenceListener listener) {
+        if (mHelper != null) {
+            mHelper.setMListener(listener);
+        }
+    }
+
+    public void removeListener(EmbeddedSlicePreferenceHelper.SlicePreferenceListener listener) {
+        if (mHelper != null) {
+            mHelper.setMListener(null);
+        }
+    }
+
+    public void update() {
+        if (mHelper == null || mHelper.getMNewPref() == null) {
+            return;
+        }
+        Preference newPref = mHelper.getMNewPref();
+        setEnabled(newPref.isEnabled());
+        setTitle(newPref.getTitle());
+        setSummary(newPref.getSummary());
+        setIcon(newPref.getIcon());
+        getExtras().putAll(newPref.getExtras());
+        if (newPref instanceof HasSliceAction
+                && ((HasSliceAction) newPref).getSliceAction() != null) {
+            setSliceAction(((HasSliceAction) newPref).getSliceAction());
+        }
+    }
+
     public void setUri(String uri) {
-        mUri = uri;
+        if (!TextUtils.equals(uri, mUri)) {
+            mUri = uri;
+            if (mHelper != null) {
+                mHelper.onDetached();
+            }
+            if (isEmbedded() && uri != null) {
+                mHelper = new EmbeddedSlicePreferenceHelper(this, uri);
+            } else {
+                mHelper = null;
+            }
+        }
     }
 
     public String getUri() {
-        return mUri;
+        if (mHelper != null) {
+            String redirectUri = mHelper.getRedirectUri();
+            if (redirectUri != null) {
+                return redirectUri;
+            }
+            if (mHelper.getMNewPref() instanceof HasSliceUri) {
+                return ((HasSliceUri) mHelper.getMNewPref()).getUri();
+            }
+        }
+        if (!TextUtils.isEmpty(mUri)) {
+            return mUri;
+        }
+        return null;
+    }
+
+    public EmbeddedSlicePreferenceHelper getMHelper() {
+        return mHelper;
+    }
+
+    public void setMHelper(EmbeddedSlicePreferenceHelper helper) {
+        this.mHelper = helper;
     }
 
     @Override
