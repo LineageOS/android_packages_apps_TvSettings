@@ -16,100 +16,24 @@
 package com.android.tv.twopanelsettings.slices
 
 import android.content.Context
-import android.text.TextUtils
 import android.util.AttributeSet
-import androidx.annotation.VisibleForTesting
-
-import com.android.tv.twopanelsettings.slices.EmbeddedSlicePreferenceHelper.SlicePreferenceListener
 
 /**
  * An embedded slice preference which would be embedded in common TvSettings preference
  * items, but will automatically update its status and communicates with external apps through
  * slice api.
  */
-open class EmbeddedSlicePreference : SlicePreference,
-    HasCustomContentDescription {
-    @VisibleForTesting
-    var mHelper: EmbeddedSlicePreferenceHelper? = null
-
-    private var mContentDescription: String? = null
+open class EmbeddedSlicePreference : SlicePreference {
 
     constructor(context: Context?, uri: String?) : super(context) {
         setUri(uri)
     }
 
     constructor(context: Context?, attrs: AttributeSet?) : super(context, attrs) {
-        if (super.getUri() != null) {
-            mHelper = EmbeddedSlicePreferenceHelper(this, super.getUri())
-        }
     }
 
-    override fun onAttached() {
-        super.onAttached()
-        mHelper!!.onAttached()
-    }
-
-    override fun onDetached() {
-        super.onDetached()
-        mHelper!!.onDetached()
-    }
-
-    fun addListener(listener: SlicePreferenceListener?) {
-        mHelper!!.mListener = listener
-    }
-
-    fun removeListener(listener: SlicePreferenceListener?) {
-        mHelper!!.mListener = null
-    }
-
-    fun update() {
-        val newPref = mHelper!!.mNewPref!!
-        isEnabled = newPref.isEnabled
-        title = newPref.title
-        summary = newPref.summary
-        icon = newPref.icon
-        extras.putAll(newPref.extras)
-        if (newPref is HasSliceAction
-            && newPref.sliceAction != null
-        ) {
-            sliceAction = newPref.sliceAction
-        }
-    }
-
-
-    /**
-     * Sets the accessibility content description that will be read to the TalkBack users when they
-     * focus on this preference.
-     */
-    override fun setContentDescription(contentDescription: String) {
-        this.mContentDescription = contentDescription
-    }
-
-    override fun getContentDescription(): String {
-        return mContentDescription!!
-    }
-
-    override fun setUri(uri: String?) {
-        if (uri != super.getUri()) {
-            super.setUri(uri)
-            mHelper?.onDetached() // Remove old slice observer.
-            mHelper = if (uri != null) EmbeddedSlicePreferenceHelper(this, uri) else null
-        }
-    }
-
-    override fun getUri(): String? {
-        val redirectUri = mHelper?.getRedirectUri()
-        if (redirectUri != null) {
-            return redirectUri
-        }
-        if (mHelper != null && mHelper?.mNewPref != null && mHelper?.mNewPref is HasSliceUri) {
-            return (mHelper?.mNewPref as HasSliceUri).uri
-        }
-        var uri = super.getUri()
-        if(!TextUtils.isEmpty(uri)){
-            return uri
-        }
-        return null
+    override fun isEmbedded(): Boolean {
+        return true
     }
 
     companion object {
