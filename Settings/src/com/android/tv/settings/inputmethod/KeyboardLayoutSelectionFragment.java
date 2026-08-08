@@ -168,6 +168,11 @@ public class KeyboardLayoutSelectionFragment extends SettingsPreferenceFragment
             radioPreference.setRadioGroup(LAYOUT_RADIO_GROUP);
             radioPreference.setLayoutResource(
                     com.android.tv.settings.R.layout.preference_reversed_widget);
+            if (Flags.enablePhysicalKeyboardLayoutsPerImeSubtype()) {
+                radioPreference.setFragment(KeyboardLayoutPreviewFragment.class.getName());
+                radioPreference.getExtras().putString(
+                        KeyboardLayoutPreviewFragment.EXTRA_LAYOUT_DESCRIPTOR, kl.getDescriptor());
+            }
             if (TextUtils.equals(kl.getDescriptor(), currentLayoutIdentifier)) {
                 radioPreference.setChecked(true);
                 activePreference = radioPreference;
