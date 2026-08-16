@@ -754,7 +754,7 @@ open class MainFragment : PreferenceControllerFragment(),
             && FlavorUtils.getFeatureFactory(context)
                 .basicModeFeatureProvider.isBasicMode(context!!)
         ) {
-            if (activity != null) {
+            activity?.let { activity ->
                 FlavorUtils.getFeatureFactory(context)
                     .basicModeFeatureProvider.startBasicModeExitActivity(activity)
             }
@@ -798,7 +798,7 @@ open class MainFragment : PreferenceControllerFragment(),
     }
 
     private fun supportBluetooth(): Boolean {
-        return activity.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)
+        return activity?.packageManager?.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH) == true
     }
 
     private fun updateConnectedDevicePref(pkgName: String, pref: Preference) {

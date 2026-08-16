@@ -29,9 +29,9 @@ import com.android.tv.twopanelsettings.slices.InfoFragment
 @Keep
 class ShareThreadNetworkInfoFragment : InfoFragment() {
     override fun onCreateView(
-        inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
-        val view = super.onCreateView(inflater!!, container, savedInstanceState)!!
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View? {
+        val view = super.onCreateView(inflater, container, savedInstanceState)!!
         val infoTitleIconImageView = view.requireViewById<ImageView>(R.id.info_title_icon)
         val infoSummaryTextView = view.requireViewById<TextView>(R.id.info_summary)
 
