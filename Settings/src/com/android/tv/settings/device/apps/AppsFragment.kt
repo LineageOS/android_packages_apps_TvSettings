@@ -80,8 +80,8 @@ class AppsFragment : PreferenceControllerFragment(), SliceShard.Callbacks {
             }
         }
 
-        findPreference<Preference>(KEY_TV_WATCHDOG_DISABLED_APPS)?.isVisible =
-            Flags.enableTvWatchdogEmmcProtection()
+        // Monitor-Only Mode: Keep UI menu hidden while app disablement is disabled
+        findPreference<Preference>(KEY_TV_WATCHDOG_DISABLED_APPS)?.isVisible = false
 
         viewLifecycleOwner.lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
