@@ -17,12 +17,17 @@
 package com.android.tv.settings.device.displaysound;
 
 import static com.google.common.truth.Truth.assertThat;
+
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 
 import android.hardware.display.DisplayManager;
 import android.view.Display;
+
 import androidx.preference.Preference;
+
+import com.android.tv.settings.R;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -34,6 +39,7 @@ import org.robolectric.shadows.androidx.fragment.FragmentController;
 @RunWith(RobolectricTestRunner.class)
 public class DisplaySoundFragmentTest {
     private static final String KEY_RESOLUTION_TITLE = "resolution_selection";
+    private static final String KEY_CEC = "cec";
 
     @Mock
     private DisplayManager mDisplayManager;
@@ -55,6 +61,22 @@ public class DisplaySoundFragmentTest {
         Preference resolutionPreference =
                 fragment.getPreferenceScreen().findPreference(KEY_RESOLUTION_TITLE);
         assertThat(resolutionPreference).isNotEqualTo(null);
+    }
+
+    @Test
+    public void testCecPreference_initialVisibilityMatchesConfig() {
+        Display.Mode[] modes = new Display.Mode[] {
+                new Display.Mode(0, 800, 600, 120),
+                new Display.Mode(1, 800, 600, 60)
+        };
+        DisplaySoundFragment fragment =
+                createDisplaySoundFragmentWith(modes, modes[1], modes[1]);
+
+        Preference cecPreference = fragment.getPreferenceScreen().findPreference(KEY_CEC);
+        assertThat(cecPreference).isNotNull();
+        boolean expectedVisibility = fragment.requireContext().getResources()
+                .getBoolean(R.bool.config_show_cec_settings_default);
+        assertThat(cecPreference.isVisible()).isEqualTo(expectedVisibility);
     }
 
     private DisplaySoundFragment createDisplaySoundFragmentWith(
