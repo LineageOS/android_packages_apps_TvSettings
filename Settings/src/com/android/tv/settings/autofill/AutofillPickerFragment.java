@@ -36,6 +36,7 @@ import com.android.settingslib.applications.DefaultAppInfo;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.List;
 
@@ -43,6 +44,7 @@ import java.util.List;
  * Picker Fragment to select Autofill service
  */
 @Keep
+@DirectOpenable
 public class AutofillPickerFragment extends SettingsPreferenceFragment {
 
     private static final String AUTOFILL_SERVICE_RADIO_GROUP = "autofill_service_group";

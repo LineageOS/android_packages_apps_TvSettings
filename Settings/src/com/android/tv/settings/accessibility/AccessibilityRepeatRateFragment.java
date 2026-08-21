@@ -31,8 +31,10 @@ import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.accessibility.viewmodel.KeyRepeatViewModel;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 @Keep
+@DirectOpenable
 public class AccessibilityRepeatRateFragment extends SettingsPreferenceFragment
         implements Preference.OnPreferenceChangeListener {
     private int mCurrentRepeatRate;

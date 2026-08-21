@@ -45,6 +45,7 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -55,6 +56,7 @@ import java.util.Set;
  * {@link HdrConversionMode#HDR_CONVERSION_FORCE} is selected.
  */
 @Keep
+@DirectOpenable
 public class PreferredDynamicRangeForceFragment extends SettingsPreferenceFragment {
     static final String KEY_HDR_FORMAT_PREFIX = "hdr_format_";
 

@@ -21,6 +21,7 @@ import static com.android.tv.settings.overlay.FlavorUtils.ALL_FLAVORS_MASK;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.transition.Scene;
 import android.transition.Slide;
 import android.transition.Transition;
@@ -36,6 +37,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import java.util.List;
 
 public abstract class TvSettingsActivity extends FragmentActivity {
@@ -43,6 +45,19 @@ public abstract class TvSettingsActivity extends FragmentActivity {
 
     private static final String SETTINGS_FRAGMENT_TAG =
             "com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT";
+
+    /**
+     * When starting this activity, the invoking Intent can contain this extra string to specify
+     * which fragment should be initially displayed. The fragment must be annotated with
+     * {@link DirectOpenable}.
+     */
+    public static final String EXTRA_SHOW_FRAGMENT = ":settings:show_fragment";
+
+    /**
+     * When starting this activity and using {@link #EXTRA_SHOW_FRAGMENT}, this extra can also be
+     * specified to supply a {@link Bundle} of arguments to pass to that fragment.
+     */
+    public static final String EXTRA_SHOW_FRAGMENT_ARGUMENTS = ":settings:show_fragment_args";
 
     private static final int REQUEST_CODE_STARTUP_VERIFICATION = 1;
     private static final String EXTRA_START_ACTIVITY_ELAPSED_REALTIME =
@@ -64,6 +79,37 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         return null;
     }
 
+    private Fragment getInitialSettingsFragment() {
+        if (FlavorUtils.isTwoPanel(this)) {
+            Intent intent = getIntent();
+            if (intent != null && intent.hasExtra(EXTRA_SHOW_FRAGMENT)) {
+                String fragmentClassName = intent.getStringExtra(EXTRA_SHOW_FRAGMENT);
+                if (isDirectOpenable(fragmentClassName)) {
+                    Bundle args = intent.getBundleExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS);
+                    return FlavorUtils.getFeatureFactory(this)
+                            .getSettingsFragmentProvider()
+                            .newSettingsFragment(fragmentClassName, args);
+                } else {
+                    Log.e(TAG, "Unsupported activity / fragment name combo: activity="
+                            + getClass().getName() + ", fragment=" + fragmentClassName);
+                }
+            }
+        }
+        return createSettingsFragment();
+    }
+
+    private boolean isDirectOpenable(String className) {
+        if (TextUtils.isEmpty(className)) {
+            return false;
+        }
+        try {
+            Class<?> clazz = Class.forName(className);
+            return clazz.isAnnotationPresent(DirectOpenable.class);
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -79,7 +125,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
             finish();
         }
         if (savedInstanceState == null) {
-            final Fragment fragment = createSettingsFragment();
+            final Fragment fragment = getInitialSettingsFragment();
             if (fragment == null) {
                 return;
             }
@@ -207,7 +253,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                 Log.v(TAG, "Startup verification succeeded.");
                 if (FlavorUtils.getFlavor(this) == FlavorUtils.FLAVOR_X
                         || FlavorUtils.getFlavor(this) == FlavorUtils.FLAVOR_VENDOR) {
-                    if (createSettingsFragment() == null) {
+                    final Fragment fragment = getInitialSettingsFragment();
+                    if (fragment == null) {
                         Log.e(TAG, "Fragment is null.");
                         finish();
                         return;
@@ -217,7 +264,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                                     android.R.animator.fade_in, android.R.animator.fade_out)
                             .add(
                                     android.R.id.content,
-                                    createSettingsFragment(),
+                                    fragment,
                                     SETTINGS_FRAGMENT_TAG)
                             .commitNowAllowingStateLoss();
                 }

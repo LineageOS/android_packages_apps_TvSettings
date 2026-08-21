@@ -42,6 +42,7 @@ import com.android.tv.settings.util.TimeZoneUtils;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RestrictedPreferenceAdapter;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
@@ -53,6 +54,7 @@ import java.util.Date;
  * The date and time screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class DateTimeFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener, SliceShard.Callbacks {
 

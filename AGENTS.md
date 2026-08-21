@@ -48,7 +48,20 @@ To maintain clean architecture and ensure platform stability, **generic AOSP cod
 
 ---
 
-## 4. Mandatory Test-Driven Development (TDD) Workflow
+## 4. Direct-Openable Settings Fragments for AI Agents & AppFunctions (`@DirectOpenable`)
+
+In two-panel `TvSettings`, `TvSettingsActivity` supports opening sub-pages directly using the Intent extra `:settings:show_fragment` (`TvSettingsActivity.EXTRA_SHOW_FRAGMENT`) and optional `:settings:show_fragment_args` (`TvSettingsActivity.EXTRA_SHOW_FRAGMENT_ARGUMENTS`).
+
+To ensure safe navigation by AI agents, AppFunctions, and external system callers:
+* **Annotate Safe Fragments with `@DirectOpenable`:** Any settings fragment that can be safely opened directly as an entry point and does not take parametric extras (i.e., self-contained preference subpages like `PowerAndEnergyFragment`, `AccessibilityShortcutFragment`, `NetworkFragment`, `FontScalePreferenceFragment`) **MUST** be annotated with `@com.android.tv.settings.util.DirectOpenable`.
+* **Runtime Verification & Fallback:** `TvSettingsActivity` verifies at runtime that the requested fragment class exists and has `@DirectOpenable`. If a caller supplies an unannotated fragment class or an invalid class name:
+  * `TvSettingsActivity` logs an error via `Log.e(TAG, "Unsupported activity / fragment name combo: activity=" + getClass().getName() + ", fragment=" + fragmentClassName)`.
+  * It gracefully falls back to the default `createSettingsFragment()` without crashing.
+* **Non-Direct-Openable Fragments:** Fragments that require parent state, session contexts, specific runtime parameters (like individual app details, account management flows, or setup wizards), or internal dialogs should **NOT** be annotated with `@DirectOpenable`.
+
+---
+
+## 5. Mandatory Test-Driven Development (TDD) Workflow
 
 When fixing bugs or adding new settings capabilities, you **MUST** follow a strict Test-Driven Development workflow:
 
@@ -61,9 +74,9 @@ When fixing bugs or adding new settings capabilities, you **MUST** follow a stri
 
 ---
 
-## 5. Testing Workflows: Unit & On-Device Testing
+## 6. Testing Workflows: Unit & On-Device Testing
 
-### 5.1 Host Unit Tests (`atest`)
+### 6.1 Host Unit Tests (`atest`)
 
 `TvSettings` uses Robolectric for host-side unit tests, which can be executed on host machines without requiring an attached physical device or running emulator.
 
@@ -85,7 +98,7 @@ When fixing bugs or adding new settings capabilities, you **MUST** follow a stri
 > [!NOTE]
 > External contributors working on AOSP can setup their environment with standard open-source lunch targets (e.g. `lunch aosp_tv_arm64-trunk_staging-userdebug` or `lunch sdk_car_x86_64-trunk_staging-userdebug`) before invoking `atest`.
 
-### 5.2 On-Device & Emulator UI Testing ([skills/UIAUTOMATOR.md](https://cs.android.com/android/platform/superproject/main/+/main:packages/apps/TvSettings/skills/UIAUTOMATOR.md))
+### 6.2 On-Device & Emulator UI Testing ([skills/UIAUTOMATOR.md](https://cs.android.com/android/platform/superproject/main/+/main:packages/apps/TvSettings/skills/UIAUTOMATOR.md))
 
 When requested by the user or when validating complex TV UI interactions (focus states, remote D-Pad navigation, slice layout rendering), test your changes on a physical TV device or emulator using **Android UI Automator**.
 
@@ -98,7 +111,7 @@ When requested by the user or when validating complex TV UI interactions (focus 
 
 ---
 
-## 6. Post-Execution Subagent Code Review Workflow
+## 7. Post-Execution Subagent Code Review Workflow
 
 To prevent context overload and attention dilution in long-running agent sessions, perform a dedicated multi-perspective code review step once implementation and unit testing are complete.
 
@@ -116,7 +129,7 @@ To prevent context overload and attention dilution in long-running agent session
 
 ---
 
-## 7. Git Commit & Submission Workflow
+## 8. Git Commit & Submission Workflow
 
 Follow these standards when committing changes and uploading them to source control:
 

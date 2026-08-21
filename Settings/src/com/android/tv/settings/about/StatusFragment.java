@@ -29,6 +29,7 @@ import com.android.tv.settings.NopePreferenceController;
 import com.android.tv.settings.PreferenceControllerFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.accessories.util.bluetooth.BluetoothAddressPreferenceController;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
@@ -42,6 +43,7 @@ import java.util.List;
  * Fragment for showing device hardware info, such as MAC addresses and serial numbers
  */
 @Keep
+@DirectOpenable
 public class StatusFragment extends PreferenceControllerFragment implements SliceShard.Callbacks {
 
     private static final String KEY_BATTERY_STATUS = "battery_status";

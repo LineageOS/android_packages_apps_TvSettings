@@ -51,6 +51,7 @@ import com.android.tv.settings.PreferenceControllerFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,6 +65,7 @@ import java.util.stream.Collectors;
  * supported by device.
  */
 @Keep
+@DirectOpenable
 public class HdrFormatSelectionFragment extends PreferenceControllerFragment {
     static final String KEY_HDR_FORMAT_SELECTION = "hdr_format_selection_option";
     static final String KEY_SUPPORTED_HDR_FORMATS = "supported_formats";

@@ -49,6 +49,7 @@ import com.android.settingslib.accessibility.AccessibilityUtils;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.SliceSwitchPreference;
@@ -63,6 +64,7 @@ import java.util.Set;
  * Fragment for Accessibility settings
  */
 @Keep
+@DirectOpenable
 public class AccessibilityFragment extends SettingsPreferenceFragment
         implements SliceShard.Callbacks {
     private static final String TOGGLE_HIGH_TEXT_CONTRAST_KEY = "toggle_high_text_contrast";

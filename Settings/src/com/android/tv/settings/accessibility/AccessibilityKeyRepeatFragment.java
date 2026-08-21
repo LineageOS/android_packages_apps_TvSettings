@@ -29,8 +29,10 @@ import androidx.preference.PreferenceCategory;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.accessibility.viewmodel.KeyRepeatViewModel;
+import com.android.tv.settings.util.DirectOpenable;
 
 @Keep
+@DirectOpenable
 public class AccessibilityKeyRepeatFragment extends SettingsPreferenceFragment {
     private KeyRepeatViewModel viewModel;
 

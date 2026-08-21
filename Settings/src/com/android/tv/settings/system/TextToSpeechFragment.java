@@ -42,6 +42,7 @@ import androidx.preference.PreferenceCategory;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.twopanelsettings.TwoPanelSettingsFragment;
 import com.android.tv.twopanelsettings.KtAsyncTask;
 
@@ -59,6 +60,7 @@ import java.util.stream.Collectors;
  * Fragment for TextToSpeech settings
  */
 @Keep
+@DirectOpenable
 public class TextToSpeechFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener, Preference.OnPreferenceClickListener,
         TtsEnginePreference.RadioButtonGroupState,

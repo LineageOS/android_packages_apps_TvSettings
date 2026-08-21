@@ -46,6 +46,7 @@ import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.autofill.AutofillHelper;
 import com.android.tv.settings.library.util.ThreadUtils;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.tv.twopanelsettings.slices.SliceShard;
@@ -60,6 +61,7 @@ import java.util.Set;
  * Fragment for managing IMEs, Autofills and physical keyboards
  */
 @Keep
+@DirectOpenable
 public class KeyboardFragment extends SettingsPreferenceFragment implements
         InputManager.InputDeviceListener, SliceShard.Callbacks {
     private static final String TAG = "KeyboardFragment";
