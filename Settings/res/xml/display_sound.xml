@@ -24,7 +24,7 @@
         android:title="@string/hdmi_cec_settings_title"
         android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
         custom:uri="@string/cec_settings_slice_uri"
-        custom:isPreferenceVisible="false" />
+        custom:isPreferenceVisible="@bool/config_show_cec_settings_default" />
     <PreferenceCategory
         android:key="display_category"
         android:title="@string/display_category_title" />
