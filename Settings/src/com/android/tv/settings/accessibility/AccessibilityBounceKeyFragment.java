@@ -38,8 +38,10 @@ import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
 import androidx.lifecycle.ViewModelProvider;
 import com.android.tv.settings.accessibility.viewmodel.BounceKeyViewModel;
+import com.android.tv.settings.util.DirectOpenable;
 
 @Keep
+@DirectOpenable
 public class AccessibilityBounceKeyFragment extends SettingsPreferenceFragment
         implements Preference.OnPreferenceChangeListener {
     private int mCurrentBounceKeyTimeout;

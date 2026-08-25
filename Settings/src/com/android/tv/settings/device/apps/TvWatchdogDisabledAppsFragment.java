@@ -36,12 +36,14 @@ import androidx.preference.SwitchPreference;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.twopanelsettings.KtAsyncTask;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** A fragment that displays apps disabled by TvWatchdogService and allows re-enabling them. */
+@DirectOpenable
 public class TvWatchdogDisabledAppsFragment extends SettingsPreferenceFragment {
 
     private static final String TAG = "TvWatchdogDisabledAppsFragment";

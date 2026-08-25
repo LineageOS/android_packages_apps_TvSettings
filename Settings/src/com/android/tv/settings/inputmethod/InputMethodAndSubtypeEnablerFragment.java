@@ -25,11 +25,13 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settingslib.inputmethod.InputMethodAndSubtypeEnablerManagerCompat;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * Fragment for android.settings.INPUT_METHOD_SUBTYPE_SETTINGS
  */
 @Keep
+@DirectOpenable
 public class InputMethodAndSubtypeEnablerFragment extends SettingsPreferenceFragment {
     private InputMethodAndSubtypeEnablerManagerCompat mManager;
 

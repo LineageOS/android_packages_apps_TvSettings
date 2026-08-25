@@ -34,6 +34,7 @@ import androidx.preference.TwoStatePreference;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.List;
 
@@ -41,6 +42,7 @@ import java.util.List;
  * Fragment for configuring the accessibility shortcut
  */
 @Keep
+@DirectOpenable
 public class AccessibilityShortcutFragment extends SettingsPreferenceFragment {
     private static final String KEY_ENABLE = "enable";
     private static final String KEY_SERVICE = "service";

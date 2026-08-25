@@ -32,11 +32,13 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * The "Text scaling" screen in TV Settings.
  */
 @Keep
+@DirectOpenable
 public class FontScalePreferenceFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
     /** Value of FONT_SCALE. */

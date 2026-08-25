@@ -32,11 +32,13 @@ import androidx.preference.TwoStatePreference;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * Fragment for configuring the accessibility color correction
  */
 @Keep
+@DirectOpenable
 public class AccessibilityColorCorrectionPreferenceFragment extends SettingsPreferenceFragment {
     private static final String TOGGLE_COLOR_CORRECTION_KEY = "toggle_color_correction";
     private static final String COLOR_MODE_GROUP_KEY = "color_correction_mode";

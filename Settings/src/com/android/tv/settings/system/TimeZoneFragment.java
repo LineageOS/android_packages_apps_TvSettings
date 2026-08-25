@@ -35,6 +35,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settingslib.datetime.ZoneGetter;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.TimeZoneUtils;
 import com.android.tv.twopanelsettings.TwoPanelSettingsFragment;
 
@@ -45,6 +46,7 @@ import java.util.Map;
 import java.util.TimeZone;
 
 @Keep
+@DirectOpenable
 public class TimeZoneFragment extends SettingsPreferenceFragment {
 
     private BroadcastReceiver mIntentReceiver = new BroadcastReceiver() {

@@ -33,11 +33,13 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.device.util.DeviceUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * The "Device volume" screen in TV Settings.
  */
 @Keep
+@DirectOpenable
 public class VolumeChangePreferenceFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
     private SharedPreferences mSharedPreferences;

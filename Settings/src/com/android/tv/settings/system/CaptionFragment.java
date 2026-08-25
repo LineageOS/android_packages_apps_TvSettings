@@ -41,6 +41,7 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
@@ -50,6 +51,7 @@ import java.util.List;
 /**
  * The "Captions" screen in TV settings.
  */
+@DirectOpenable
 public class CaptionFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener, SliceShard.Callbacks {
 

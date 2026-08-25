@@ -39,12 +39,14 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * This Fragment is responsible for allowing the user to express a preference for matching the
  * display frame rate to to the frame rate of a video being played.
  */
 @Keep
+@DirectOpenable
 public class MatchContentFrameRateFragment extends SettingsPreferenceFragment {
 
     private static final String KEY_MATCH_CONTENT_FRAME_RATE = "match_content_frame_rate_option";

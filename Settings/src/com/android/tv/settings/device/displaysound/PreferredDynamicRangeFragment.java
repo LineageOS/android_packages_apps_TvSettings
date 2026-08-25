@@ -38,11 +38,13 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * This Fragment is responsible for selecting the dynamic range or HDR conversion preference.
  */
 @Keep
+@DirectOpenable
 public class PreferredDynamicRangeFragment  extends SettingsPreferenceFragment {
     static final String PREFERRED_DYNAMIC_RANGE_FORCE_FRAGMENT =
             "com.android.tv.settings.device.displaysound.PreferredDynamicRangeForceFragment";
