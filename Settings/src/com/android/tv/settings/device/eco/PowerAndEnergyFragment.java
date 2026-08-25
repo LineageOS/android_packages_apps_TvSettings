@@ -37,12 +37,14 @@ import com.android.tv.settings.customization.PartnerPreferencesMerger;
 import com.android.tv.settings.device.LimitNetworkInStandbyConfirmationDialogActivity;
 import com.android.tv.settings.library.util.SliceUtils;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
 
 /** Power and energy settings. */
 @Keep
+@DirectOpenable
 public class PowerAndEnergyFragment extends SettingsPreferenceFragment
         implements SliceShard.Callbacks {
     private static final String KEY_LIMIT_NETWORK = "limit_network_in_standby";

@@ -30,6 +30,7 @@ import androidx.preference.PreferenceGroup;
 import com.android.tv.settings.R;
 import com.android.tv.settings.users.AppRestrictionsFragment;
 import com.android.tv.settings.users.RestrictedProfileModel;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
@@ -40,6 +41,7 @@ import java.util.List;
  * The security settings screen in Tv settings.
  */
 @Keep
+@DirectOpenable
 public class SecurityFragment extends BaseSecurityFragment implements SliceShard.Callbacks {
     private Preference mUnknownSourcesPref;
     private PreferenceGroup mRestrictedProfileGroup;

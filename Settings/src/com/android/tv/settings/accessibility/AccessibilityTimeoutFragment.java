@@ -32,8 +32,10 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 @Keep
+@DirectOpenable
 public class AccessibilityTimeoutFragment extends SettingsPreferenceFragment
         implements Preference.OnPreferenceChangeListener {
     private int mCurrentA11yTimeout;

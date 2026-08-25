@@ -48,6 +48,7 @@ import com.android.tv.settings.PreferenceControllerFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.ResolutionSelectionUtils;
 
 import java.util.Arrays;
@@ -63,6 +64,7 @@ import java.util.concurrent.TimeUnit;
  * from the list of resolution and refresh rates which are supported by device.
  */
 @Keep
+@DirectOpenable
 public class ResolutionSelectionFragment extends PreferenceControllerFragment implements
     DisplayManager.DisplayListener {
     static final String KEY_MODE_SELECTION = "resolution_selection_option";

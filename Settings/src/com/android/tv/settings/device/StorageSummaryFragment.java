@@ -45,6 +45,7 @@ import com.android.tv.settings.device.storage.NewStorageActivity;
 import com.android.tv.settings.device.storage.StorageFragment;
 import com.android.tv.settings.device.storage.StoragePreference;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.twopanelsettings.KtAsyncTask;
 
 import java.io.File;
@@ -56,6 +57,7 @@ import java.util.Set;
  * The "Storage" screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class StorageSummaryFragment extends SettingsPreferenceFragment {
     private static final String TAG = "StorageSummaryFragment";
 

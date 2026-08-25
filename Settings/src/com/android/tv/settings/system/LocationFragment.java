@@ -48,6 +48,7 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.device.apps.AppManagementFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.widget.SwitchWithSoundPreference;
 import com.android.tv.twopanelsettings.SummaryListPreference;
 
@@ -59,6 +60,7 @@ import java.util.List;
  * The location settings screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class LocationFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 

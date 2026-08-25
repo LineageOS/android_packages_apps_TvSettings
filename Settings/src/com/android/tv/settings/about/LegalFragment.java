@@ -35,11 +35,13 @@ import com.android.tv.settings.PreferenceUtils;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
 
 @Keep
+@DirectOpenable
 public class LegalFragment extends SettingsPreferenceFragment implements SliceShard.Callbacks {
 
   private static final String KEY_TERMS = "terms";

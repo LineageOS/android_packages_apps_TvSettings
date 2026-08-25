@@ -25,9 +25,11 @@ import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.customization.CustomizationConstants;
 import com.android.tv.settings.customization.Partner;
 import com.android.tv.settings.customization.PartnerPreferencesMerger;
+import com.android.tv.settings.util.DirectOpenable;
 
 /** A vendor sample of Channels And Inputs settings. */
 @Keep
+@DirectOpenable
 public class ChannelsAndInputFragment  extends SettingsPreferenceFragment {
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {

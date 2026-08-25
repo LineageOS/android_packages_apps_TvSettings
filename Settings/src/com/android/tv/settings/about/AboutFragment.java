@@ -65,6 +65,7 @@ import com.android.tv.settings.customization.Partner;
 import com.android.tv.settings.customization.PartnerPreferencesMerger;
 import com.android.tv.settings.name.DeviceManager;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.CustomContentDescriptionPreference;
 import com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference;
@@ -81,6 +82,7 @@ import java.util.stream.Collectors;
  * The "About" screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class AboutFragment extends SettingsPreferenceFragment implements SliceShard.Callbacks {
     private static final String TAG = "AboutFragment";
 

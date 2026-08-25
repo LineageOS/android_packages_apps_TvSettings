@@ -42,6 +42,7 @@ import com.android.tv.settings.PreferenceControllerFragment;
 import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +51,7 @@ import java.util.Map;
  * The "Advanced sound settings" screen in TV Settings.
  */
 @Keep
+@DirectOpenable
 public class AdvancedVolumeFragment extends PreferenceControllerFragment {
     static final String KEY_ADVANCED_SOUND_OPTION = "advanced_sound_settings_option";
     static final String KEY_SURROUND_SOUND_AUTO = "surround_sound_auto";

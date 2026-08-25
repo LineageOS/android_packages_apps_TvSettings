@@ -41,6 +41,7 @@ import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.customization.CustomizationContentProvider;
 import com.android.tv.settings.library.util.ThreadUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,6 +57,7 @@ import java.util.stream.Collectors;
 
 /** Language picker settings screen for locale selection. */
 @Keep
+@DirectOpenable
 public class LanguagePickerFragment extends SettingsPreferenceFragment {
     private static final String TAG = "LanguagePickerFragment";
     private static final String LANGUAGE_PICKER_RADIO_GROUP = "language_picker_group";

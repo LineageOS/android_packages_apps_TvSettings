@@ -44,6 +44,7 @@ import com.android.settingslib.inputmethod.InputMethodPreference;
 import com.android.settingslib.inputmethod.InputMethodSettingValuesWrapper;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.twopanelsettings.slices.SliceShard;
 import com.android.tv.twopanelsettings.slices.compat.Slice;
@@ -56,6 +57,7 @@ import java.util.List;
  * Fragment for enabling/disabling virtual keyboard IMEs
  */
 @Keep
+@DirectOpenable
 public final class AvailableVirtualKeyboardFragment extends SettingsPreferenceFragment
         implements InputMethodPreference.OnSavePreferenceListener, SliceShard.Callbacks {
     private static final String VIRTUAL_KEYBOARD_LIST_KEY = "virtual_keyboard_list";

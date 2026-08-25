@@ -21,11 +21,13 @@ import android.os.Bundle;
 import androidx.annotation.Keep;
 import androidx.preference.PreferenceCategory;
 
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference;
 import com.android.tv.twopanelsettings.slices.EmbeddedSlicePreferenceHelper;
 
 /** The "Storage" screen in TV settings that can be utilized by res overlay package. */
 @Keep
+@DirectOpenable
 public class StorageSummaryFragmentX extends StorageSummaryFragment implements
         EmbeddedSlicePreferenceHelper.SlicePreferenceListener {
     private static final String KEY_AMBIENT_STORAGE = "ambient_storage";

@@ -33,11 +33,13 @@ import androidx.preference.SwitchPreference;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 /**
  * The "Advanced display settings" screen in TV Settings.
  */
 @Keep
+@DirectOpenable
 public class AdvancedDisplayFragment extends SettingsPreferenceFragment {
     private static final String KEY_GAME_MODE = "game_mode";
 

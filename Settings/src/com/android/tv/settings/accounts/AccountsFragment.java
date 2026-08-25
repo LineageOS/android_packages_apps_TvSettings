@@ -46,6 +46,7 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
 import com.android.tv.settings.system.SecurityFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.ArrayList;
 import java.util.Set;
@@ -54,6 +55,7 @@ import java.util.Set;
  * The "Accounts and Sign in" screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class AccountsFragment extends SettingsPreferenceFragment {
     private static final String TAG = "AccountsFragment";
     private static final String KEY_ADD_ACCOUNT = "add_account";
