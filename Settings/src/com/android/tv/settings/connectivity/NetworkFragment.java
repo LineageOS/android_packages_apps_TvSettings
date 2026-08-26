@@ -589,16 +589,20 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         final boolean wifiEnabled = mIsWifiHardwarePresent
                 && mConnectivityListener.isWifiEnabledOrEnabling();
         final boolean ethernetConnected = mConnectivityListener.isEthernetConnected();
+        final boolean ethernetHasInternet = ethernetConnected
+                && mConnectivityListener.isEthernetValidated();
         mEnableWifiPref.setChecked(wifiEnabled);
 
-        mWifiNetworksCategory.setVisible(wifiEnabled);
-        mCollapsePref.setVisible(wifiEnabled && mWifiNetworksCategory.shouldShowCollapsePref());
+        final boolean showWifiResults = wifiEnabled && !ethernetHasInternet;
+
+        mWifiNetworksCategory.setVisible(showWifiResults);
+        mCollapsePref.setVisible(showWifiResults && mWifiNetworksCategory.shouldShowCollapsePref());
         if (mAddPrefAdapter != null) {
-            mAddPrefAdapter.updatePreference(pref -> pref.setVisible(wifiEnabled));
+            mAddPrefAdapter.updatePreference(pref -> pref.setVisible(showWifiResults));
         }
         if (mAddEasyConnectPrefAdapter != null) {
             mAddEasyConnectPrefAdapter.updatePreference(
-                    pref -> pref.setVisible(isEasyConnectEnabled()));
+                    pref -> pref.setVisible(showWifiResults && isEasyConnectEnabled()));
         }
 
         if (!wifiEnabled) {
@@ -680,8 +684,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             }
         }
 
-        if (wifiEnabled && mConnectivityListener.isWifiValidated()
-                && mConnectivityListener.isEthernetValidated()) {
+        if (wifiEnabled && ethernetHasInternet) {
             mEnableWifiPref.setSummary(R.string.wifi_warning_both_connected);
         } else {
             mEnableWifiPref.setSummary(null);

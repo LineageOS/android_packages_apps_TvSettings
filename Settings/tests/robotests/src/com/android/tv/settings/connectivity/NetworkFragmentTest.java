@@ -89,9 +89,9 @@ public class NetworkFragmentTest {
     }
 
     @Test
-    public void testWifiWarning_bothValidated_warningShown() {
+    public void testWifiWarning_ethernetValidated_wifiEnabled_warningShown() {
         when(mConnectivityListener.isWifiEnabledOrEnabling()).thenReturn(true);
-        when(mConnectivityListener.isWifiValidated()).thenReturn(true);
+        when(mConnectivityListener.isEthernetConnected()).thenReturn(true);
         when(mConnectivityListener.isEthernetValidated()).thenReturn(true);
 
         mController.start();
@@ -106,9 +106,9 @@ public class NetworkFragmentTest {
     }
 
     @Test
-    public void testWifiWarning_onlyWifiValidated_noWarning() {
+    public void testWifiWarning_ethernetNotValidated_noWarning() {
         when(mConnectivityListener.isWifiEnabledOrEnabling()).thenReturn(true);
-        when(mConnectivityListener.isWifiValidated()).thenReturn(true);
+        when(mConnectivityListener.isEthernetConnected()).thenReturn(true);
         when(mConnectivityListener.isEthernetValidated()).thenReturn(false);
 
         mController.start();
@@ -122,9 +122,9 @@ public class NetworkFragmentTest {
     }
 
     @Test
-    public void testWifiWarning_onlyEthernetValidated_noWarning() {
+    public void testWifiResults_hiddenWhenEthernetHasInternet() {
         when(mConnectivityListener.isWifiEnabledOrEnabling()).thenReturn(true);
-        when(mConnectivityListener.isWifiValidated()).thenReturn(false);
+        when(mConnectivityListener.isEthernetConnected()).thenReturn(true);
         when(mConnectivityListener.isEthernetValidated()).thenReturn(true);
 
         mController.start();
@@ -132,8 +132,20 @@ public class NetworkFragmentTest {
         mController.resume();
         ShadowLooper.idleMainLooper();
 
-        TwoStatePreference enableWifiPref = mFragment.findPreference("wifi_enable");
-        assertThat(enableWifiPref).isNotNull();
-        assertThat(enableWifiPref.getSummary()).isNull();
+        assertThat(mFragment.findPreference("wifi_list").isVisible()).isFalse();
+    }
+
+    @Test
+    public void testWifiResults_visibleWhenEthernetHasNoInternet() {
+        when(mConnectivityListener.isWifiEnabledOrEnabling()).thenReturn(true);
+        when(mConnectivityListener.isEthernetConnected()).thenReturn(true);
+        when(mConnectivityListener.isEthernetValidated()).thenReturn(false);
+
+        mController.start();
+        injectConnectivityListener();
+        mController.resume();
+        ShadowLooper.idleMainLooper();
+
+        assertThat(mFragment.findPreference("wifi_list").isVisible()).isTrue();
     }
 }

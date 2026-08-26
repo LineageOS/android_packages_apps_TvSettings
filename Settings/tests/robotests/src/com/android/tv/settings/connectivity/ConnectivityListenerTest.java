@@ -179,4 +179,56 @@ public class ConnectivityListenerTest {
         assertFalse(mConnectivityListener.isWifiValidated());
         verify(mListener, times(2)).onConnectivityChange();
     }
+
+    @Test
+    public void testWifiRequestNetworkOnStartWhenWifiEnabled() {
+        when(mWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_ENABLED);
+
+        mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START);
+
+        verify(mConnectivityManager).requestNetwork(
+                any(NetworkRequest.class),
+                any(ConnectivityManager.NetworkCallback.class)
+        );
+    }
+
+    @Test
+    public void testWifiRequestNetworkUnregisteredOnStop() {
+        when(mWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_ENABLED);
+        ArgumentCaptor<ConnectivityManager.NetworkCallback> callbackCaptor =
+                ArgumentCaptor.forClass(ConnectivityManager.NetworkCallback.class);
+
+        mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START);
+        verify(mConnectivityManager).requestNetwork(
+                any(NetworkRequest.class),
+                callbackCaptor.capture()
+        );
+
+        mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_STOP);
+        verify(mConnectivityManager).unregisterNetworkCallback(callbackCaptor.getValue());
+    }
+
+    @Test
+    public void testWifiRequestNetworkToggled() {
+        when(mWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_DISABLED);
+        mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START);
+
+        ArgumentCaptor<ConnectivityManager.NetworkCallback> callbackCaptor =
+                ArgumentCaptor.forClass(ConnectivityManager.NetworkCallback.class);
+
+        mConnectivityListener.setWifiEnabled(true);
+        when(mWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_ENABLED);
+        mConnectivityListener.onWifiStateChanged(WifiManager.WIFI_STATE_ENABLED);
+
+        verify(mConnectivityManager).requestNetwork(
+                any(NetworkRequest.class),
+                callbackCaptor.capture()
+        );
+
+        mConnectivityListener.setWifiEnabled(false);
+        when(mWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_DISABLED);
+        mConnectivityListener.onWifiStateChanged(WifiManager.WIFI_STATE_DISABLED);
+
+        verify(mConnectivityManager).unregisterNetworkCallback(callbackCaptor.getValue());
+    }
 }

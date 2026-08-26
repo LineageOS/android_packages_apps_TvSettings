@@ -98,6 +98,10 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
     private final ArrayMap<String, IpConfiguration> mAvailableInterfaces = new ArrayMap<>();
     private boolean mEthernetValidated;
     private boolean mWifiValidated;
+    private final ConnectivityManager.NetworkCallback mWifiRequestCallback =
+            new ConnectivityManager.NetworkCallback() {};
+    private boolean mIsStarted;
+    private boolean mWifiRequested;
 
     private final NetworkCallback mEthernetValidationCallback = new NetworkCallback() {
         @Override
@@ -192,8 +196,32 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
         updateConnectivityStatus();
     }
 
+    private void updateWifiNetworkRequest() {
+        boolean shouldRequestWifi = mIsStarted && isWifiEnabledOrEnabling();
+        if (shouldRequestWifi && !mWifiRequested) {
+            NetworkRequest wifiRequest = new NetworkRequest.Builder()
+                    .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                    .build();
+            try {
+                mConnectivityManager.requestNetwork(wifiRequest, mWifiRequestCallback);
+                mWifiRequested = true;
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to request Wi-Fi network", e);
+            }
+        } else if (!shouldRequestWifi && mWifiRequested) {
+            try {
+                mConnectivityManager.unregisterNetworkCallback(mWifiRequestCallback);
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to unregister Wi-Fi network request", e);
+            }
+            mWifiRequested = false;
+        }
+    }
+
     private void start() {
+        mIsStarted = true;
         updateConnectivityStatus();
+        updateWifiNetworkRequest();
         IntentFilter networkIntentFilter = new IntentFilter();
         networkIntentFilter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
         networkIntentFilter.addAction(WifiManager.RSSI_CHANGED_ACTION);
@@ -227,6 +255,8 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
     }
 
     private void stop() {
+        mIsStarted = false;
+        updateWifiNetworkRequest();
         mContext.unregisterReceiver(mNetworkReceiver);
         mWifiListener = null;
         final TelephonyManager telephonyManager = mContext
@@ -490,6 +520,7 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
         if (mWifiManager != null) {
             mWifiManager.setWifiEnabled(enable);
         }
+        updateWifiNetworkRequest();
     }
 
     private void updateConnectivityStatus() {
@@ -545,6 +576,7 @@ public class ConnectivityListener implements WifiTracker.WifiListener {
     @Override
     public void onWifiStateChanged(int state) {
         updateConnectivityStatus();
+        updateWifiNetworkRequest();
         if (mListener != null) {
             mListener.onConnectivityChange();
         }
