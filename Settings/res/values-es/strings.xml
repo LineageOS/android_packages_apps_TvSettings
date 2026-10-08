@@ -180,7 +180,7 @@
     <string name="preferred_dynamic_range_title" msgid="3216820729147940951">"Formato de rango dinámico preferido"</string>
     <string name="preferred_dynamic_range_selection_system_title" msgid="4505030483876080996">"Conversión preferida por el sistema"</string>
     <string name="preferred_dynamic_range_selection_system_desc" msgid="5622795479042469982">"Permitir que el sistema gestione la conversión del formato"</string>
-    <string name="preferred_dynamic_range_selection_system_summary" msgid="4509062596428781094">"Al seleccionar esta opción, el sistema determinará un rango dinámico adecuado para que se envíe a tu pantalla y convertirá el contenido en dicho rango dinámico según sea necesario."</string>
+    <string name="preferred_dynamic_range_selection_system_summary" msgid="4509062596428781094">"Cuando esta opción está seleccionada, el sistema determina un intervalo dinámico apropiado para enviar a tu pantalla y convierte el contenido a este rango dinámico según sea necesario."</string>
     <string name="preferred_dynamic_range_selection_passthrough_desc" msgid="885503418469834735">"Adaptarse siempre al formato del contenido"</string>
     <string name="preferred_dynamic_range_selection_force_title" msgid="4448836594133973103">"Forzar conversión"</string>
     <string name="preferred_dynamic_range_selection_force_desc" msgid="1965870548185816252">"Forzar la conversión al formato preferido"</string>
@@ -207,7 +207,7 @@
     <string name="match_content_frame_rate_title" msgid="153291168560947689">"Adaptarse a la velocidad de fotogramas del contenido"</string>
     <string name="match_content_frame_rate_seamless" msgid="5577846750811067585">"Solo transición fluida"</string>
     <string name="match_content_frame_rate_seamless_summary" msgid="2737466163964133210">"Si la aplicación lo solicita, tu dispositivo intentará hacer coincidir la imagen con la velocidad de fotogramas original del contenido que veas, pero SOLO si tu televisor puede mostrar una transición fluida."</string>
-    <string name="match_content_frame_rate_seamless_not_supported_summary" msgid="98559950465123792">"La pantalla que has conectado no es compatible con las transiciones de tasa de refresco fluidas. Esta opción no tendrá ningún efecto a menos que cambies a una pantalla compatible."</string>
+    <string name="match_content_frame_rate_seamless_not_supported_summary" msgid="98559950465123792">"La pantalla conectada no admite las transiciones de frecuencia de actualización fluidas. Esta opción no tendrá efecto, a menos que cambies a una pantalla que las admita."</string>
     <string name="match_content_frame_rate_non_seamless" msgid="2702658727234710031">"Siempre"</string>
     <string name="match_content_frame_rate_non_seamless_summary" msgid="6831699459487130055">"Si la aplicación lo solicita, tu dispositivo intentará mostrar el contenido que veas en su velocidad de fotogramas original. Esto puede provocar que la pantalla se ponga en blanco durante un segundo al iniciar o terminar la reproducción del vídeo."</string>
     <string name="match_content_frame_rate_never" msgid="1678354793095148423">"Nunca"</string>
@@ -587,7 +587,7 @@
     <string name="storage_free_up" msgid="5719667150891467122">"Liberar espacio de almacenamiento"</string>
     <string name="storage_free_up_clear_cached_data" msgid="858596875459698634">"Borrar datos almacenados en caché"</string>
     <string name="storage_free_up_clear_cached_data_summary" msgid="3111860361699185304">"Liberar <xliff:g id="SPACE">%1$s</xliff:g>"</string>
-    <string name="storage_free_up_clear_cached_data_info" msgid="719348815620748812">"Se borrarán archivos temporales que ocupan espacio. No se eliminarán datos guardados, como las preferencias de las aplicaciones o los vídeos descargados. No tendrás que iniciar sesión de nuevo en las aplicaciones."</string>
+    <string name="storage_free_up_clear_cached_data_info" msgid="719348815620748812">"Borra los archivos temporales que ocupan espacio. Esta acción no tendrá impacto en los datos guardados, como preferencias de apps y videos sin conexión, y no tendrás que volver a acceder en las apps."</string>
     <string name="storage_free_up_clear_cached_data_confirm_title" msgid="5047418718048910850">"¿Borrar datos almacenados en caché?"</string>
     <string name="storage_free_up_clear_cached_data_confirm_description" msgid="4840728913914074729">"Se borrarán datos en caché de las aplicaciones."</string>
     <string name="storage_free_up_uninstall_apps" msgid="7755671754934975908">"Desinstalar aplicaciones"</string>
