@@ -161,6 +161,9 @@ public class BluetoothDevicesService extends Service {
                     case BluetoothDevice.ACTION_ACL_DISCONNECT_REQUESTED:
                         Log.i(TAG, "acl disconnect requested: " + device);
                         break;
+                    case BluetoothDevice.ACTION_BATTERY_LEVEL_CHANGED:
+                        mHandler.post(() -> onDeviceUpdated(device));
+                        break;
                 }
             }
         }
@@ -184,6 +187,7 @@ public class BluetoothDevicesService extends Service {
         filter.addAction(BluetoothHidHost.ACTION_CONNECTION_STATE_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED); // Headset connection
         filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED); // Bluetooth toggle
+        filter.addAction(BluetoothDevice.ACTION_BATTERY_LEVEL_CHANGED);
         registerReceiver(mBluetoothReceiver, filter);
     }
 

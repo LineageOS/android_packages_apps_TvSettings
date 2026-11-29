@@ -58,12 +58,14 @@ import androidx.annotation.IntegerRes;
 import androidx.core.graphics.drawable.IconCompat;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
+import com.android.settingslib.Utils;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.tv.settings.R;
 import com.android.tv.settings.overlay.FlavorUtils;
 import com.android.tv.twopanelsettings.slices.TvSettingsSliceProvider;
 import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder;
 import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder.RowBuilder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -366,9 +368,34 @@ public class ConnectedDevicesSliceProvider extends TvSettingsSliceProvider imple
                 .setKey(KEY_BLUETOOTH_DEVICE_INFO)
                 .setIcon(IconCompat.createWithResource(context, R.drawable.ic_baseline_info_24dp));
 
+        if (device != null && device.isConnected()) {
+            int batteryLevel = device.getBatteryLevel();
+            if (batteryLevel >= 0) {
+                infoPref.addInfoItem(getString(R.string.battery_level_title),
+                        Utils.formatPercentage(batteryLevel));
+            }
+        }
+        String model = getMetadata(device, BluetoothDevice.METADATA_MODEL_NAME);
+        if (!TextUtils.isEmpty(model)) {
+            infoPref.addInfoItem(getString(R.string.about_model), model);
+        }
+        String firmwareVersion = getMetadata(device, BluetoothDevice.METADATA_SOFTWARE_VERSION);
+        if (!TextUtils.isEmpty(firmwareVersion)) {
+            infoPref.addInfoItem(getString(R.string.bluetooth_firmware_version_label),
+                    firmwareVersion);
+        }
         infoPref.addInfoItem(getString(R.string.bluetooth_serial_number_label), deviceAddr);
         psb.addPreference(infoPref);
         return true;
+    }
+
+    // Set by the device's companion app, if any
+    private static String getMetadata(BluetoothDevice device, int key) {
+        if (device == null) {
+            return null;
+        }
+        byte[] value = device.getMetadata(key);
+        return value == null ? null : new String(value, StandardCharsets.UTF_8);
     }
 
     private void updateBluetoothToggle(PreferenceSliceBuilder psb) {
