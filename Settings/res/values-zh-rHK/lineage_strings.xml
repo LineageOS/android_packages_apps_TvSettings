@@ -14,11 +14,14 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">系統</string>
+    <string name="global_action_restart_recovery">Recovery 模式</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">你只需再按 <xliff:g id="step_count">%1$d</xliff:g> 次，即可啟用開發人員選項。</item>
     </plurals>
     <string name="show_dev_on_cm">您已經啟用開發人員選項！</string>
     <string name="show_dev_already_cm">不需要，您已經啟用開發人員選項。</string>
+    <string name="inputs_volume_control_enabled">CEC 音量控制</string>
     <string name="enable_adb_root">Root 權限偵錯</string>
     <string name="adb_over_network">網絡 ADB 偵錯</string>
     <string name="adb_over_network_summary">啟用透過網絡介面（Wi\u2011Fi、USB 網絡）的 TCP/IP 除錯。此設定會於重啟後重設。</string>
@@ -26,11 +29,13 @@
     <string name="trust_feature_selinux_value_enforcing">強制模式</string>
     <string name="trust_feature_selinux_explain">SELinux 會規管裝置上每個處理程序可存取的檔案或路徑。\n這能阻止應用程式和服務讀取不應存取的檔案：即使出現潛在的惡意程序，其行為亦會受限，從而保障裝置的安全。</string>
     <string name="trust_feature_security_patches">Android 安全性修補程式</string>
+    <string name="trust_feature_security_patches_explain">Google 和 SoC 廠商會每月發佈安全性修補程式 ，用以修復可能會被惡意應用程式利用、繞過安全限制對您的裝置造成暫時或永久損壞的漏洞。\n 由Google發布的安全修補每月都會統一更新，但廠商專屬代碼則只由裝置製造商提供。\n要保證您的裝置安全，請使用最新的 LineageOS 版本。</string>
     <string name="trust_feature_encryption">加密</string>
     <string name="trust_feature_encryption_value_enabled">已啟用</string>
     <string name="trust_feature_encryption_value_disabled">已停用</string>
     <string name="trust_category_tools">私隱</string>
     <string name="trust_restrict_usb_title">限制 USB</string>
+    <string name="trust_restrict_usb_summary">控制 USB 連接的支援，包括耳機、儲存裝置、輸入裝置（滑鼠、鍵盤、搖桿）及 ADB</string>
     <string name="trust_restrict_usb_always">拒絕 USB 連線</string>
     <string name="trust_restrict_usb_disabled">一律允許 USB 連線</string>
     <string name="trust_onboarding_description">Trust 有助你保障裝置安全及保護個人私隱。\n只有當頁面內容已通過驗證時，Trust 圖示才會顯示。</string>
