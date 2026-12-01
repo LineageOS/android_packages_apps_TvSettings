@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sisteme</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ti mancje <xliff:g id="step_count">%1$d</xliff:g> passaç par ativâ lis impostazions di disvilup.</item>
         <item quantity="other">Ti mancjin <xliff:g id="step_count">%1$d</xliff:g> passaçs par ativâ lis impostazions di disvilup.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Nol covente, tu âs za abilitât lis impostazions di disvilup.</string>
     <string name="enable_adb_root">Debug cun acès root</string>
     <string name="enable_adb_root_summary">Permet la esecuzion dal debug di Android come root</string>
+    <string name="advanced_restart_title">Tornâ a inviâ avanzât</string>
+    <string name="advanced_restart_summary">Mostre lis opzions par tornâ a inviâ in recovery, bootloader o par fâ un gnûf inviament parziâl</string>
     <string name="adb_over_network">ADB midiant rêt</string>
     <string name="adb_over_network_summary">Abilite il debug TCP/IP vie interfacis di rêt (Wi\u2011Fi, rêts USB). Cheste impostazion e ven ripristinade al inviament dal dispositîf</string>
     <string name="adb_over_network_warning">ATENZION: Se ADB vie rêt al è ativât, il telefon al pues vê intrusions su dutis lis rêts conetudis!\n\nDopre cheste funzionalitât dome se si sta doprant une conession a une rêt atendibile.\n\nAbilitâ pardabon cheste funzionalitât?</string>

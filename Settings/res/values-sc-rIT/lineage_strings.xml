@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sistema</string>
+    <string name="global_action_restart_recovery">Recùperu</string>
+    <string name="global_action_restart_bootloader">Carrigadore de aviu</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">T\'ammancat <xliff:g id="step_count">%1$d</xliff:g> passu a s\'ativatzione de sa cunfiguratzione de isvilupu.</item>
         <item quantity="other">T\'ammancant <xliff:g id="step_count">%1$d</xliff:g> passos a s\'ativatzione de sa cunfiguratzione de isvilupu.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Non serbit, as giai ativadu sa cunfiguratzione de isvilupu.</string>
     <string name="enable_adb_root">Curretzione de errores cun atzessu root</string>
     <string name="enable_adb_root_summary">Permite s\'esecutzione de sa curretzione de Android cun atzessu root</string>
+    <string name="advanced_restart_title">Riaviu avantzadu</string>
+    <string name="advanced_restart_summary">Mustra is optziones pro torrare a aviare in modalidade de recùperu, carrigadore de aviu o partziale (\"soft restart\")</string>
     <string name="adb_over_network">ADB tràmite rete</string>
     <string name="adb_over_network_summary">Ativa sa curretzione de errores TCP/IP tràmite interfaches de rete (sena filos, retes USB). Custu paràmetru at a èssere ripristinadu a su riaviu</string>
     <string name="adb_over_network_warning">ATENTZIONE: Cando s\'ADB tràmite rete est ativadu, su telèfonu est vulneràbile a intromissiones in totu is retes connessas!\n\nImprea custa optzione isceti dae retes fidadas.\n\nSeguru chi boles ativare custa funtzione?</string>

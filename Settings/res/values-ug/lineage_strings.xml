@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">قايتا قوزغىتامدۇ؟</string>
+    <string name="advanced_restart_confirm_summary">نىشان تاللىنىدۇ</string>
+    <string name="global_action_restart_system">سىستېما</string>
+    <string name="global_action_restart_recovery">ئەسلىگە كەلتۈر</string>
+    <string name="global_action_restart_fastboot">تېز قوزغىتىش</string>
+    <string name="global_action_restart_bootloader">قوزغىتىش يۈكلىگۈچ</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">ھازىر ئىجادىيەت تەڭشىكىنى قوزغىتىشقا <xliff:g id="step_count">%1$d</xliff:g> قەدەم قالدى.</item>
         <item quantity="other">ھازىر ئىجادىيەت تەڭشىكىنى قوزغىتىشقا <xliff:g id="step_count">%1$d</xliff:g> قەدەم قالدى.</item>
@@ -22,6 +28,8 @@
     <string name="show_dev_already_cm">ھاجەتسىز، سىز ئاللىبۇرۇن ئىجادىيەت تەڭشەكلىرىنى قوزغاتقان.</string>
     <string name="enable_adb_root">Root سالاھىيىتىدە سازلايدۇ</string>
     <string name="enable_adb_root_summary">Root سالاھىيىتىدە Android سازلاشنى ئىجرا قىلىشقا يول قويىدۇ</string>
+    <string name="advanced_restart_title">ئالىي قايتا قوزغىتىش</string>
+    <string name="advanced_restart_summary">قايتا قوزغىتىپ ئەسلىگە قايتۇرۇش، قوزغىتىپ يىتەكلەش ياكى يۇمشاق قايتا قوزغىتىش ھالىتىگە كىرىش تاللانمىلىرىنى كۆرسىتىدۇ</string>
     <string name="adb_over_network">ADB تور سازلاش</string>
     <string name="adb_over_network_summary">تور ئېغىزى (Wi\u2011Fi, USB تور) ئارقىلىق TCP/IP سازلاشنى قوزغىتىدۇ، بۇ تەڭشەك قايتا قوزغىتىلغاندىن كېيىن كۈچتىن قالىدۇ</string>
     <string name="adb_over_network_warning">ئاگاھلاندۇرۇش: تور ھالقىغان ADB سازلاش قوزغىتىلغاندا، ئۈسكۈنىڭىز باغلانغان توردىن بۇيرۇق قوبۇل قىلىدۇ!\n\nپەقەت سىز ئىشىنىدىغان توردىلا بۇ ئىقتىدارنى قوزغىتىڭ.\n\nسىز راستلا بۇ ئىقتىدارنى قوزغىتامسىز؟</string>
@@ -31,7 +39,29 @@
     <string name="power_button_long_press_for_assistant_action">ياردەمچىنى ئاچ</string>
     <string name="press_volume_up_and_down_to_mute_title">ئىككى توپچە ئۈنسىز</string>
     <string name="press_volume_up_and_down_to_mute_summary">ئاۋازنى ئۈنسىز قىلىشتا ئاۋازنى يۇقىرىلات ۋە تۆۋەنلەت توپچە بېسىلىدۇ</string>
+    <string name="shortcut_buttons_title">تېزلەتمە توپچە</string>
+    <string name="shortcut_buttons_summary">تىزگىنەك تېزلەتمە توپچە ئۈچۈن بىر مەشغۇلات تالىنىدۇ</string>
+    <string name="shortcut_button_title"><xliff:g id="name" example="Netflix">%1$s</xliff:g> توپچە</string>
+    <string name="shortcut_button_default">كۆڭۈلدىكى: <xliff:g id="name" example="Netflix">%1$s</xliff:g> نى ئاچ</string>
+    <string name="shortcut_button_default_missing">كۆڭۈلدىكى: <xliff:g id="name" example="Netflix">%1$s</xliff:g> نى ئاچ (ئورنىتىلمىغان)</string>
+    <string name="shortcut_button_none">ھېچقانداق قىلما</string>
+    <string name="shortcut_button_send_key">بىر كۇنۇپكا يوللا</string>
+    <string name="shortcut_button_open_app">ئەپ ئاچ</string>
+    <string name="shortcut_button_key_play_pause">ياڭرات/ۋاقىتلىق توختا</string>
+    <string name="shortcut_button_key_stop">توختا</string>
+    <string name="shortcut_button_key_next">كېيىنكى</string>
+    <string name="shortcut_button_key_previous">ئالدىنقى</string>
+    <string name="shortcut_button_key_rewind">كەينىگە</string>
+    <string name="shortcut_button_key_fast_forward">تېز ئالدىغا</string>
+    <string name="shortcut_button_key_mute">ئۈنسىز</string>
+    <string name="shortcut_button_key_assist">ياردەمچى</string>
+    <string name="shortcut_button_key_home">باش ئېكران</string>
+    <string name="shortcut_button_key_back">قايت</string>
+    <string name="shortcut_button_key_menu">تىزىملىك</string>
+    <string name="shortcut_button_key_guide">يېتەكچى</string>
+    <string name="shortcut_button_key_captions">خەتلىك</string>
     <string name="inputs_volume_control_enabled">CEC ئاۋاز تىزگىنى</string>
     <string name="inputs_volume_control_enabled_desc">ئىچكى ئاۋازنى ئەمەس TV/AVR ئاۋازىنى تىزگىنلەيدۇ</string>
     <string name="unsupported">قوللىمايدۇ</string>
+    <string name="bluetooth_firmware_version_label">مۇقىم دىتال نەشرى</string>
 </resources>

@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sistema</string>
+    <string name="global_action_restart_recovery">Recuperación</string>
+    <string name="global_action_restart_bootloader">Gestor de arranque</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ahora estás a <xliff:g id="step_count">%1$d</xliff:g> paso de activar las opciones para desarrolladores.</item>
         <item quantity="other">Ahora estás a <xliff:g id="step_count">%1$d </xliff:g> pasos de activar las opciones para desarrolladores.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">No es necesario, ya has activado las opciones para desarrolladores.</string>
     <string name="enable_adb_root">Depuración como Superusuario</string>
     <string name="enable_adb_root_summary">Permitir ejecutar la depuración de Android como Superusuario</string>
+    <string name="advanced_restart_title">Reinicio avanzado</string>
+    <string name="advanced_restart_summary">Mostrar opciones para reiniciar en modo de recuperación, cargador de arranque o realizar un reinicio suave</string>
     <string name="adb_over_network">ADB sobre red</string>
     <string name="adb_over_network_summary">Activar la depuración TCP/IP sobre las interfaces de red (Wi\u2011Fi o USB). Esta configuración se restablecerá al reiniciar el dispositivo</string>
     <string name="adb_over_network_warning">ADVERTENCIA: cuando se activa ADB sobre red, tu teléfono está expuesto a accesos no autorizados en todas las redes conectadas.\n\n Usa esta función solo en redes en las que confías.\n\n ¿Seguro que quieres activar esta función?</string>

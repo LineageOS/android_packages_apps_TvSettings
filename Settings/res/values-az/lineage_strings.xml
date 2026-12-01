@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Yenidən başladılsın?</string>
+    <string name="advanced_restart_confirm_summary">Bir hədəf seç</string>
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Geri qaytarma</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Tərtibatçı ayarlarını fəallaşdırmağa <xliff:g id="step_count">%1$d</xliff:g> addım qalıb</item>
         <item quantity="other">Tərtibatçı ayarlarını fəallaşdırmağa <xliff:g id="step_count">%1$d</xliff:g> addım qalıb</item>
@@ -21,7 +27,9 @@
     <string name="show_dev_on_cm">Tərtibatçı ayarlarını fəallaşdırdınız!</string>
     <string name="show_dev_already_cm">Artıq tərtibatçı ayarlarını fəallaşdırmısınız.</string>
     <string name="enable_adb_root">Rootlu sazlama</string>
-    <string name="enable_adb_root_summary">Android sazlamanın rootlu olaraq işləməsinə icazə ver</string>
+    <string name="enable_adb_root_summary">Android sazlamanın root-lu halda çalışmasına icazə ver</string>
+    <string name="advanced_restart_title">Qabaqcıl yenidən başlatma</string>
+    <string name="advanced_restart_summary">Geri qaytarma, bootloader və ya sistem üzrə yenidən başlatma seçənəklərini göstər</string>
     <string name="adb_over_network">Şəbəkə üzərindən ADB</string>
     <string name="adb_over_network_summary">Şəbəkə interfeysləri (Wi\u2011Fi, USB şəbəkələri) üzərindən TCP/IP sazlamanı fəallaşdır. Bu ayar yenidən başladılanda sıfırlanır</string>
     <string name="adb_over_network_warning">XƏBƏRDARLIQ: Şəbəkə üzərindən ADB fəal olduğu halda, telefonunuz bütün bağlantı qurulmuş şəbəkələrdə müdaxilələrə açıqdır!\n\nBu funksiya yalnız etibarlı şəbəkələrə bağlı olduğunuz zaman istifadə edin.\n\nHəqiqətən də bu özəliyi fəallaşdırmaq istəyirsiniz?</string>

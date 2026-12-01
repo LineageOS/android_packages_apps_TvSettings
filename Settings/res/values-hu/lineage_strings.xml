@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Újraindítja?</string>
+    <string name="advanced_restart_confirm_summary">Válasszon célhelyet</string>
+    <string name="global_action_restart_system">Rendszer</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_fastboot">Fastbootd-mód</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ön <xliff:g id="step_count">%1$d</xliff:g> gombnyomásra van attól, hogy bekapcsolja a fejlesztői beállításokat.</item>
         <item quantity="other">Ön <xliff:g id="step_count">%1$d</xliff:g> gombnyomásra van attól, hogy bekapcsolja a fejlesztői beállításokat.</item>
@@ -22,6 +28,8 @@
     <string name="show_dev_already_cm">Már korábban engedélyezte a fejlesztői beállításokat.</string>
     <string name="enable_adb_root">Rootolt hibakeresés</string>
     <string name="enable_adb_root_summary">Rootolva engedélyezi az Android hibakeresését</string>
+    <string name="advanced_restart_title">Speciális újraindítás</string>
+    <string name="advanced_restart_summary">Egyéni újraindítási lehetőségek: recovery-be, bootloader-be vagy rendszerfelületre</string>
     <string name="adb_over_network">ADB hálózaton keresztül</string>
     <string name="adb_over_network_summary">Engedélyezi a TCP/IP hibakeresést hálózati eszközön keresztül (Wi-Fi, USB-hálózatok). Ez az engedéky csak a következő újraindításig szól.</string>
     <string name="adb_over_network_warning">VIGYÁZAT: Ha a funkció engedélyezve van, a készülék megtámadható az összes kapcsolódó hálózatról!\n\nCsak biztonságos hálózatra csatlakozva szabad engedélyezni.\n\nBiztosan engedélyezni szeretné?</string>
@@ -31,7 +39,29 @@
     <string name="power_button_long_press_for_assistant_action">Asszisztens-indítás</string>
     <string name="press_volume_up_and_down_to_mute_title">Némítás két gombbal</string>
     <string name="press_volume_up_and_down_to_mute_summary">Hang némításához nyomja meg egyszerre a hangerő fel és a hangerő le gombokat</string>
+    <string name="shortcut_buttons_title">Parancsikon gombok</string>
+    <string name="shortcut_buttons_summary">Válasszon műveletet a távirányító gyorsgombokhoz</string>
+    <string name="shortcut_button_title"><xliff:g id="name" example="Netflix">%1$s</xliff:g>-gomb</string>
+    <string name="shortcut_button_default">Alepértelmezés: <xliff:g id="name" example="Netflix">%1$s</xliff:g> indítása</string>
+    <string name="shortcut_button_default_missing">Alapértelmezés: <xliff:g id="name" example="Netflix">%1$s</xliff:g> indítása (nincs telepítve)</string>
+    <string name="shortcut_button_none">Nincs művelet</string>
+    <string name="shortcut_button_send_key">Kódküldés</string>
+    <string name="shortcut_button_open_app">Alkalmazás-indítás</string>
+    <string name="shortcut_button_key_play_pause">Lejátszás/Megállítás</string>
+    <string name="shortcut_button_key_stop">Leállítás</string>
+    <string name="shortcut_button_key_next">Következő</string>
+    <string name="shortcut_button_key_previous">Előző</string>
+    <string name="shortcut_button_key_rewind">Visszatekerés</string>
+    <string name="shortcut_button_key_fast_forward">Előretekerés</string>
+    <string name="shortcut_button_key_mute">Némítás</string>
+    <string name="shortcut_button_key_assist">Segéd</string>
+    <string name="shortcut_button_key_home">Kezdőlap</string>
+    <string name="shortcut_button_key_back">Vissza</string>
+    <string name="shortcut_button_key_menu">Menü</string>
+    <string name="shortcut_button_key_guide">Útmutató</string>
+    <string name="shortcut_button_key_captions">Feliratok</string>
     <string name="inputs_volume_control_enabled">Hangerőszabályozó CEC</string>
     <string name="inputs_volume_control_enabled_desc">A telefon hengereje helyett a TV/VCR hangerejét módosítja</string>
     <string name="unsupported">Nem támogatott</string>
+    <string name="bluetooth_firmware_version_label">Firmware-verzió</string>
 </resources>

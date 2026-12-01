@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Voleu reiniciar?</string>
+    <string name="advanced_restart_confirm_summary">Trieu una destinació</string>
+    <string name="global_action_restart_system">Sistema</string>
+    <string name="global_action_restart_recovery">Recuperació</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Gestor d\'arrencada</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ara esteu a <xliff:g id="step_count">%1$d </xliff:g> toc d\'habilitar les opcions de desenvolupament.</item>
         <item quantity="other">Ara esteu a <xliff:g id="step_count">%1$d</xliff:g> tocs d\'habilitar les opcions de desenvolupament.</item>
@@ -22,6 +28,8 @@
     <string name="show_dev_already_cm">No cal, ja heu habilitat les opcions de desenvolupament.</string>
     <string name="enable_adb_root">Depuració arrelada</string>
     <string name="enable_adb_root_summary">Permet executar la depuració d\'Android amb accés d\'arrel</string>
+    <string name="advanced_restart_title">Reinici avançat</string>
+    <string name="advanced_restart_summary">Mostra les opcions per reiniciar en mode recuperació, carregador d\'arrencada o realitza un reinici suau</string>
     <string name="adb_over_network">ADB sobre la xarxa</string>
     <string name="adb_over_network_summary">Activa la depuració TCP/IP sobre interfícies de xarxa (Wi\u2011Fi, xarxes USB). Aquesta configuració es desactivarà en reiniciar</string>
     <string name="adb_over_network_warning">ADVERTÈNCIA: Quan l\'ADB sobre xarxa està activat, el telèfon està obert a intrusions en totes les xarxes connectades! \n\nFeu servir aquesta característica només quan estigueu connectats en xarxes de confiança.\n\nRealment voleu activar aquesta funció?</string>
@@ -34,4 +42,5 @@
     <string name="inputs_volume_control_enabled">Control de volum CEC</string>
     <string name="inputs_volume_control_enabled_desc">Controla el volum del TV/AVR en lloc del volum intern</string>
     <string name="unsupported">No és compatible</string>
+    <string name="bluetooth_firmware_version_label">Versió del microprogramari</string>
 </resources>

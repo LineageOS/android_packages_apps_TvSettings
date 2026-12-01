@@ -14,6 +14,10 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_summary">選擇重新啟動模式</string>
+    <string name="global_action_restart_system">系統</string>
+    <string name="global_action_restart_recovery">Recovery 模式</string>
+    <string name="global_action_restart_fastboot">Fastbootd 模式</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">你只需再按 <xliff:g id="step_count">%1$d</xliff:g> 次，即可啟用開發人員選項。</item>
     </plurals>
@@ -23,4 +27,5 @@
     <string name="adb_over_network">網絡 ADB 偵錯</string>
     <string name="adb_over_network_summary">啟用透過網絡介面（Wi\u2011Fi、USB 網絡）的 TCP/IP 除錯。此設定會於重啟後重設。</string>
     <string name="adb_over_network_warning">警告：當啟用網絡 ADB 偵錯時，您的手機將在所有已連接的網絡上開放並面臨入侵風險！\n\n建議您只在信任的網路才使用此功能。\n\n您確定您想啟用此功能嗎？</string>
+    <string name="inputs_volume_control_enabled">CEC 音量控制</string>
 </resources>

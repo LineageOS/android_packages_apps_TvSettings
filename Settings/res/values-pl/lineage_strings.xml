@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Uruchomić ponownie?</string>
+    <string name="advanced_restart_confirm_summary">Wybierz miejsce docelowe</string>
+    <string name="global_action_restart_system">System</string>
+    <string name="global_action_restart_recovery">W trybie Recovery</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">W trybie Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Jesteś o <xliff:g id="step_count">%1$d</xliff:g> krok od włączenia ustawień programistycznych.</item>
         <item quantity="few">Jesteś <xliff:g id="step_count">%1$d</xliff:g> kroki od włączenia ustawień programistycznych.</item>
@@ -24,6 +30,8 @@
     <string name="show_dev_already_cm">Opcje programistyczne już zostały aktywowane.</string>
     <string name="enable_adb_root">Debugowanie jako root</string>
     <string name="enable_adb_root_summary">Zezwól na debugowanie Androida jako root</string>
+    <string name="advanced_restart_title">Opcje ponownego uruchamiania</string>
+    <string name="advanced_restart_summary">Pokazuj opcje ponownego uruchomienia w trybie Recovery, Bootloadera lub wykonania miękkiego restartu</string>
     <string name="adb_over_network">ADB przez sieć</string>
     <string name="adb_over_network_summary">Włącza debugowanie TCP/IP przez interfejs sieciowy (Wi\u2011Fi, sieci USB). Ustawienie zostanie zresetowane po ponownym uruchomieniu</string>
     <string name="adb_over_network_warning">OSTRZEŻENIE: Gdy funkcja ADB przez sieć jest włączona, telefon jest otwarty na włamania we wszystkich połączonych sieciach!\n\nUżywaj tej funkcji tylko wtedy, gdy łączysz się z zaufanymi sieciami.\n\nCzy naprawdę chcesz włączyć tę funkcję?</string>
@@ -36,4 +44,5 @@
     <string name="inputs_volume_control_enabled">Kontrola głośności CEC</string>
     <string name="inputs_volume_control_enabled_desc">Kontroluj głośność TV/AVR zamiast głośności wewnętrznej</string>
     <string name="unsupported">Nieobsługiwane</string>
+    <string name="bluetooth_firmware_version_label">Wersja oprogramowania układowego</string>
 </resources>

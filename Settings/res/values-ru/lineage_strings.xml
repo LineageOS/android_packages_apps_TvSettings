@@ -14,6 +14,11 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Перезапустить?</string>
+    <string name="advanced_restart_confirm_summary">Выберите место назначения</string>
+    <string name="global_action_restart_system">Система</string>
+    <string name="global_action_restart_recovery">Відновлення</string>
+    <string name="global_action_restart_bootloader">Загрузчик</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Нажмите еще <xliff:g id="step_count">%1$d</xliff:g> раз, чтобы включить настройки для разработчиков.</item>
         <item quantity="few">Нажмите еще <xliff:g id="step_count">%1$d</xliff:g> раза, чтобы включить настройки для разработчиков.</item>
@@ -24,6 +29,8 @@
     <string name="show_dev_already_cm">Нет необходимости, вы уже включили параметры разработки.</string>
     <string name="enable_adb_root">Отладка суперпользователем</string>
     <string name="enable_adb_root_summary">Разрешить запуск отладки Android с правами суперпользователя</string>
+    <string name="advanced_restart_title">Варианты перезапуска</string>
+    <string name="advanced_restart_summary">Показать варианты перезапуска в recovery, загрузчик или выполнения мягкой перезагрузки</string>
     <string name="adb_over_network">ADB по сети</string>
     <string name="adb_over_network_summary">Включить отладку TCP/IP через сетевые интерфейсы (Wi\u2011Fi и USB-сети). Эта настройка сбрасывается при перезагрузке</string>
     <string name="adb_over_network_warning">Внимание: при включении отладки по сети, возможен неконтролируемый доступ к вашему устройству.\n\nИспользуйте эту функцию только при подключении к доверенным сетям.\n\nВы действительно хотите включить эту функцию?</string>
@@ -36,4 +43,5 @@
     <string name="inputs_volume_control_enabled">Регулятор громкости CEC</string>
     <string name="inputs_volume_control_enabled_desc">Управляйте громкостью ТВ/AVR вместо внутренней громкости</string>
     <string name="unsupported">Не поддерживается</string>
+    <string name="bluetooth_firmware_version_label">Версия прошивки</string>
 </resources>

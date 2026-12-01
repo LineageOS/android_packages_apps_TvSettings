@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Khởi động lại?</string>
+    <string name="advanced_restart_confirm_summary">Chọn điểm đến khởi động lại</string>
+    <string name="global_action_restart_system">Hệ thống</string>
+    <string name="global_action_restart_recovery">Chế độ phục hồi</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Trình nạp khởi động</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">Bạn còn <xliff:g id="step_count">%1$d</xliff:g> bước nữa để bật cài đặt nhà phát triển.</item>
     </plurals>
@@ -21,6 +27,8 @@
     <string name="show_dev_already_cm">Không cần thiết, bạn đã bật cài đặt nhà phát triển.</string>
     <string name="enable_adb_root">Gỡ lỗi với quyền root</string>
     <string name="enable_adb_root_summary">Cho phép chạy gỡ lỗi Android với quyền root</string>
+    <string name="advanced_restart_title">Khởi động lại nâng cao</string>
+    <string name="advanced_restart_summary">Hiển thị các tùy chọn để khởi động lại vào chế độ phục hồi, trình nạp khởi động hoặc thực hiện khởi động lại</string>
     <string name="adb_over_network">ADB qua mạng</string>
     <string name="adb_over_network_summary">Bật tính năng gỡ lỗi TCP/IP qua giao diện mạng (mạng Wi\u2011Fi, USB). Thiết lập này sẽ được đặt lại khi khởi động lại máy</string>
     <string name="adb_over_network_warning">CẢNH BÁO: Khi ADB qua mạng được bật, điện thoại của bạn sẽ có thể bị xâm nhập trên tất cả các mạng kết nối!\n\nChỉ sử dụng tính năng này khi bạn đang kết nối trên các mạng đáng tin cậy.\n\nBạn có thực sự muốn bật chức năng này?</string>
@@ -30,7 +38,29 @@
     <string name="power_button_long_press_for_assistant_action">Mở Trợ lý</string>
     <string name="press_volume_up_and_down_to_mute_title">Tắt tiếng bằng hai nút</string>
     <string name="press_volume_up_and_down_to_mute_summary">Nhấn các nút tăng và giảm âm lượng để bật/tắt tiếng</string>
+    <string name="shortcut_buttons_title">Nút phím tắt</string>
+    <string name="shortcut_buttons_summary">Chọn thao tác cho các nút phím tắt từ xa</string>
+    <string name="shortcut_button_title">Nút <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default">Mặc định: Mở <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">Mặc định: Mở <xliff:g id="name" example="Netflix">%1$s</xliff:g> (Chưa được cài đặt)</string>
+    <string name="shortcut_button_none">Không làm gì</string>
+    <string name="shortcut_button_send_key">Gửi một phím</string>
+    <string name="shortcut_button_open_app">Mở một ứng dụng</string>
+    <string name="shortcut_button_key_play_pause">Phát/Tạm dừng</string>
+    <string name="shortcut_button_key_stop">Dừng</string>
+    <string name="shortcut_button_key_next">Tiếp</string>
+    <string name="shortcut_button_key_previous">Trước</string>
+    <string name="shortcut_button_key_rewind">Tua lùi</string>
+    <string name="shortcut_button_key_fast_forward">Tua nhanh</string>
+    <string name="shortcut_button_key_mute">Tắt tiếng</string>
+    <string name="shortcut_button_key_assist">Trợ lý</string>
+    <string name="shortcut_button_key_home">Trang chủ</string>
+    <string name="shortcut_button_key_back">Quay lại</string>
+    <string name="shortcut_button_key_menu">Menu</string>
+    <string name="shortcut_button_key_guide">Hướng dẫn</string>
+    <string name="shortcut_button_key_captions">Phụ đề</string>
     <string name="inputs_volume_control_enabled">Kiểm soát âm lượng CEC</string>
     <string name="inputs_volume_control_enabled_desc">Điều khiển âm lượng TV/AVR thay vì âm lượng bên trong</string>
     <string name="unsupported">Không hỗ trợ</string>
+    <string name="bluetooth_firmware_version_label">Phiên bản phần lõi</string>
 </resources>

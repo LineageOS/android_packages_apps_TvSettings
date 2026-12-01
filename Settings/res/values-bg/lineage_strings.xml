@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Система</string>
+    <string name="global_action_restart_recovery">Режим на възстановяване</string>
+    <string name="global_action_restart_bootloader">Буутлоудър</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Вие сте на <xliff:g id="step_count">%1$d</xliff:g> стъпка към включване на настройки на разработника
 </item>
@@ -24,6 +27,8 @@
     <string name="show_dev_already_cm">Няма нужда, настройките за разработчици вече са активирани</string>
     <string name="enable_adb_root">Отстраняване на грешки с администраторски права (root)</string>
     <string name="enable_adb_root_summary">Разрешете отстраняване на грешки в Android с администраторски права</string>
+    <string name="advanced_restart_title">Разширено рестартиране</string>
+    <string name="advanced_restart_summary">Покажи опции за рестартиране в режим на възстановяване, bootloader или извършване на мек рестарт</string>
     <string name="adb_over_network">Режим за отстраняване на грешки през мрежата</string>
     <string name="adb_over_network_summary">Разреши TCP/IP откриване на грешки през мрежови интерфейси (Wi\u2011Fi, USB мрежи). Тази настройка се нулира при рестартиране</string>
     <string name="adb_over_network_warning">Предупреждение: Когато ADB по мрежата е разрешен, телефонът ви е отворен за проникване от всички свързани мрежи! \n\nИзползвай тази функция, само когато сте свързан с надеждни мрежи.\n\nНаистина ли искате да разрешите тази функция?</string>

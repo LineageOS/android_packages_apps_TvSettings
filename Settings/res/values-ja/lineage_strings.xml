@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">再起動しますか？</string>
+    <string name="advanced_restart_confirm_summary">再起動先を選択してください</string>
+    <string name="global_action_restart_system">システム</string>
+    <string name="global_action_restart_recovery">リカバリー</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">ブートローダー</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">開発者向けオプションが有効になるまであと<xliff:g id="step_count">%1$d</xliff:g>ステップです。</item>
     </plurals>
@@ -21,6 +27,8 @@
     <string name="show_dev_already_cm">必要ありません、開発者向けオプションはすでに有効になっています。</string>
     <string name="enable_adb_root">root 権限でのデバッグ</string>
     <string name="enable_adb_root_summary">root 権限での Android デバッグを許可します</string>
+    <string name="advanced_restart_title">高度な再起動</string>
+    <string name="advanced_restart_summary">リカバリー・ブートローダーへの再起動やソフトリスタートのオプションを表示します</string>
     <string name="adb_over_network">ネットワーク経由の ADB</string>
     <string name="adb_over_network_summary">ネットワークインターフェース（Wi\u2011Fi、USB ネットワーク）経由での TCP/IP デバッグを有効にします。この設定は再起動時にリセットされます</string>
     <string name="adb_over_network_warning">警告: ネットワーク経由の ADB が有効になっているとき、デバイスは接続しているすべてのネットワーク上で侵入に対して無防備になります。\n\n信頼できるネットワーク接続しているときにのみ、この機能を使用してください。\n\nこの機能を本当に有効にしますか？</string>
@@ -30,7 +38,29 @@
     <string name="power_button_long_press_for_assistant_action">アシスタントを開く</string>
     <string name="press_volume_up_and_down_to_mute_title">2つのボタンでミュート</string>
     <string name="press_volume_up_and_down_to_mute_summary">音量の上下ボタンを押すとミュートに切り替えます</string>
+    <string name="shortcut_buttons_title">ショートカットボタン</string>
+    <string name="shortcut_buttons_summary">リモコンのショートカットボタンの動作を選択してください</string>
+    <string name="shortcut_button_title"><xliff:g id="name" example="Netflix">%1$s</xliff:g> ボタン</string>
+    <string name="shortcut_button_default">デフォルト: <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">デフォルト: <xliff:g id="name" example="Netflix">%1$s</xliff:g> (インストールされていません)</string>
+    <string name="shortcut_button_none">何もしない</string>
+    <string name="shortcut_button_send_key">キーを送信</string>
+    <string name="shortcut_button_open_app">アプリを開く</string>
+    <string name="shortcut_button_key_play_pause">再生 / 一時停止</string>
+    <string name="shortcut_button_key_stop">停止</string>
+    <string name="shortcut_button_key_next">次へ</string>
+    <string name="shortcut_button_key_previous">前へ</string>
+    <string name="shortcut_button_key_rewind">巻き戻し</string>
+    <string name="shortcut_button_key_fast_forward">早送り</string>
+    <string name="shortcut_button_key_mute">ミュート</string>
+    <string name="shortcut_button_key_assist">アシスタント</string>
+    <string name="shortcut_button_key_home">ホーム</string>
+    <string name="shortcut_button_key_back">戻る</string>
+    <string name="shortcut_button_key_menu">メニュー</string>
+    <string name="shortcut_button_key_guide">ガイド</string>
+    <string name="shortcut_button_key_captions">字幕</string>
     <string name="inputs_volume_control_enabled">CEC 音量制御</string>
     <string name="inputs_volume_control_enabled_desc">内部音量の代わりに TV/AVR 音量を制御</string>
     <string name="unsupported">非対応</string>
+    <string name="bluetooth_firmware_version_label">ファームウェアバージョン</string>
 </resources>

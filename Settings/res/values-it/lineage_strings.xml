@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Riavviare?</string>
+    <string name="advanced_restart_confirm_summary">Scegli una destinazione</string>
+    <string name="global_action_restart_system">Sistema</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ora sei a <xliff:g id="step_count">%1$d</xliff:g> passo dall\'attivare le opzioni sviluppatore.</item>
         <item quantity="other">Ora sei a <xliff:g id="step_count">%1$d</xliff:g> passi dall\'attivare le opzioni sviluppatore.</item>
@@ -22,6 +28,8 @@
     <string name="show_dev_already_cm">Non è necessario, hai già attivato le opzioni sviluppatore.</string>
     <string name="enable_adb_root">Debug con accesso root</string>
     <string name="enable_adb_root_summary">Consenti l\'utilizzo di funzioni di debug con permessi root</string>
+    <string name="advanced_restart_title">Riavvio avanzato</string>
+    <string name="advanced_restart_summary">Mostra le opzioni per il riavvio in recovery, bootloader o l\'esecuzione di un riavvio parziale</string>
     <string name="adb_over_network">ADB attraverso la rete</string>
     <string name="adb_over_network_summary">Attiva il debug TCP/IP attraverso interfacce di rete (Wi\u2011Fi, reti USB). Questa impostazione è ripristinata all\'avvio</string>
     <string name="adb_over_network_warning">ATTENZIONE: Quando ADB attraverso la rete è abilitato, il telefono è suscettibile di intrusioni su tutte le reti connesse! \n\nUtilizzare questa funzionalità solo quando si è connessi su reti affidabili.\n\nAbilitare questa funzione?</string>
@@ -29,8 +37,31 @@
     <string name="power_button_long_press_action_title">Azione alla pressione prolungata del pulsante di accensione</string>
     <string name="power_button_long_press_for_power_menu_action">Apri il menù di spegnimento</string>
     <string name="power_button_long_press_for_assistant_action">Apri l\'Assistente</string>
+    <string name="press_volume_up_and_down_to_mute_title">Scorciatoia per mutare</string>
     <string name="press_volume_up_and_down_to_mute_summary">Premi i pulsanti volume su e giù per mutare o riattivare l\'audio</string>
+    <string name="shortcut_buttons_title">Pulsanti di scelta rapida</string>
+    <string name="shortcut_buttons_summary">Scegli un\'azione per i pulsanti di scelta rapida remota</string>
+    <string name="shortcut_button_title">Pulsante <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default">Predefinito: apri <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">Predefinito: apri <xliff:g id="name" example="Netflix">%1$s</xliff:g> (non installato)</string>
+    <string name="shortcut_button_none">Nessuna azione</string>
+    <string name="shortcut_button_send_key">Invia un codice</string>
+    <string name="shortcut_button_open_app">Apri un\'applicazione</string>
+    <string name="shortcut_button_key_play_pause">Riproduci/metti in pausa</string>
+    <string name="shortcut_button_key_stop">Interrompi</string>
+    <string name="shortcut_button_key_next">Successivo</string>
+    <string name="shortcut_button_key_previous">Precedente</string>
+    <string name="shortcut_button_key_rewind">Riavvolgi</string>
+    <string name="shortcut_button_key_fast_forward">Avanzamento rapido</string>
+    <string name="shortcut_button_key_mute">Muto</string>
+    <string name="shortcut_button_key_assist">Assistente</string>
+    <string name="shortcut_button_key_home">Home</string>
+    <string name="shortcut_button_key_back">Indietro</string>
+    <string name="shortcut_button_key_menu">Menu</string>
+    <string name="shortcut_button_key_guide">Guida</string>
+    <string name="shortcut_button_key_captions">Sottotitoli</string>
     <string name="inputs_volume_control_enabled">Controllo volume CEC</string>
     <string name="inputs_volume_control_enabled_desc">Controlla il volume TV/AVR invece del volume interno</string>
     <string name="unsupported">Non supportato</string>
+    <string name="bluetooth_firmware_version_label">Versione del firmware</string>
 </resources>

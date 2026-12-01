@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">راه‌اندازی مجدد؟</string>
+    <string name="advanced_restart_confirm_summary">مقصد را انتخاب کنید</string>
+    <string name="global_action_restart_system">سیستم</string>
+    <string name="global_action_restart_recovery">بازیابی</string>
+    <string name="global_action_restart_fastboot">فست‌بوت</string>
+    <string name="global_action_restart_bootloader">بوت لودر</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">شما اکنون <xliff:g id="step_count">%1$d</xliff:g> ضربه با فعال‌سازی ابزارهای توسعه فاصله دارید.</item>
         <item quantity="other">شما اکنون <xliff:g id="step_count">%1$d</xliff:g> ضربه با فعال‌سازی ابزارهای توسعه فاصله دارید.</item>
@@ -22,6 +28,8 @@
     <string name="show_dev_already_cm">نیازی نیست، ابزارهای توسعه قبلا فعال شده‌اند.</string>
     <string name="enable_adb_root">اشکال‌زدایی با روت</string>
     <string name="enable_adb_root_summary">اجازه دادن به اشکال‌زدایی اندروید که به صورت روت اجرا شود</string>
+    <string name="advanced_restart_title">راه‌اندازی مجدد پیشرفته</string>
+    <string name="advanced_restart_summary">گزینه هایی برای راه‌اندازی مجدد به بازیابی، بوت لودر یا اجرای یک راه‌اندازی مجدد نرم را نشان دهید</string>
     <string name="adb_over_network">ADB از طریق شبکه</string>
     <string name="adb_over_network_summary">فعال‌کردن اشکال‌زدایی TCP/IP از طریق رابط‌های شبکه (شبکه‌های وای‌فای، یواس‌بی). این تنظیمات در راه‌اندازی گوشی مجددا تنظیم خواهند شد</string>
     <string name="adb_over_network_warning">هشدار: هنگامی که ADB از طریق شبکه فعال باشد، تلفن همراه شما در معرض تجاوز از طرف تمام شبکه‌های متصل قرار خواهد گرفت!\n\nتنها زمانی که به شبکه‌های مورد اعتماد متصل هستید از این قابلیت استفاده کنید.\n\nآیا واقعا می‌خواهید این قابلیت را فعال کنید؟</string>

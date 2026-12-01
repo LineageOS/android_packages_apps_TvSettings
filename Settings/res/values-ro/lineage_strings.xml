@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Reporniţi?</string>
+    <string name="advanced_restart_confirm_summary">Alegeți o destinație</string>
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Ești la <xliff:g id="step_count">%1$d</xliff:g> pas distanță de a activa opțiunile de dezvoltator.</item>
         <item quantity="few">Ești la <xliff:g id="step_count">%1$d</xliff:g> pași distanță de a activa opțiunile de dezvoltator.</item>
@@ -23,6 +29,8 @@
     <string name="show_dev_already_cm">Nu mai este nevoie, aţi activat deja setările dezvoltator.</string>
     <string name="enable_adb_root">Depanare ca root</string>
     <string name="enable_adb_root_summary">Permiteți depanării sistemului Android să ruleze ca root</string>
+    <string name="advanced_restart_title">Repornire avansată</string>
+    <string name="advanced_restart_summary">Arată opțiuni pentru repornirea în recovery, bootloader sau efectuarea unei reporniri ușoare</string>
     <string name="adb_over_network">ADB prin rețea</string>
     <string name="adb_over_network_summary">Activează depanarea TCP/IP prin interfețele de rețea (Wi\u2011Fi, rețele USB). Această setare este resetată la repornire</string>
     <string name="adb_over_network_warning">AVERTISMENT: Când ADB prin reţea este activat, telefonul dvs. este deschis pentru intruziuni pe toate reţelele conectate!\n\nUtilizaţi această caracteristică doar atunci când sunteţi conectat la rețele de încredere.\n\nDoriţi cu adevărat să activaţi această funcţie?</string>
@@ -32,7 +40,29 @@
     <string name="power_button_long_press_for_assistant_action">Deschide Asistentul</string>
     <string name="press_volume_up_and_down_to_mute_title">Pune pe mut cu 2 butoane</string>
     <string name="press_volume_up_and_down_to_mute_summary">Apăsați butoanele de volum sus și volum jos pentru a comuta audio mut</string>
+    <string name="shortcut_buttons_title">Butoane comenzi rapide</string>
+    <string name="shortcut_buttons_summary">Alegeți o acțiune pentru butoanele de comenzi rapide ale telecomenzii</string>
+    <string name="shortcut_button_title">Buton <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default">Implicit: deschide <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">Implicit: deschide <xliff:g id="name" example="Netflix">%1$s</xliff:g> (neinstalat)</string>
+    <string name="shortcut_button_none">Nicio acțiune</string>
+    <string name="shortcut_button_send_key">Trimite o cheie</string>
+    <string name="shortcut_button_open_app">Deschide o aplicație</string>
+    <string name="shortcut_button_key_play_pause">Redă/pauză</string>
+    <string name="shortcut_button_key_stop">Stop</string>
+    <string name="shortcut_button_key_next">Înainte</string>
+    <string name="shortcut_button_key_previous">Înapoi</string>
+    <string name="shortcut_button_key_rewind">Derulați înapoi</string>
+    <string name="shortcut_button_key_fast_forward">Derulaţi rapid înainte</string>
+    <string name="shortcut_button_key_mute">Mut</string>
+    <string name="shortcut_button_key_assist">Asistent</string>
+    <string name="shortcut_button_key_home">Acasă</string>
+    <string name="shortcut_button_key_back">Înapoi</string>
+    <string name="shortcut_button_key_menu">Meniu</string>
+    <string name="shortcut_button_key_guide">Ghid</string>
+    <string name="shortcut_button_key_captions">Subtitrări</string>
     <string name="inputs_volume_control_enabled">Control volum CEC</string>
     <string name="inputs_volume_control_enabled_desc">Controlează volumul TV/AVR în locul volumului intern</string>
     <string name="unsupported">Incompatibil</string>
+    <string name="bluetooth_firmware_version_label">Versiune firmware</string>
 </resources>

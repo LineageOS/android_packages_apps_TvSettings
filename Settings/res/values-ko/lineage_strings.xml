@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">시스템</string>
+    <string name="global_action_restart_recovery">복구 모드</string>
+    <string name="global_action_restart_bootloader">부트로더</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">개발자 설정을 활성화하려면 <xliff:g id="step_count">%1$d</xliff:g>회 더 누르세요.</item>
     </plurals>
@@ -21,6 +24,7 @@
     <string name="show_dev_already_cm">이미 개발자 설정이 활성화되어 있습니다.</string>
     <string name="enable_adb_root">디버깅 시 루트 권한 사용</string>
     <string name="enable_adb_root_summary">ADB와 같은 디버깅 모드 사용 시 루트 권한을 사용합니다.</string>
+    <string name="advanced_restart_title">고급 다시 시작 기능</string>
     <string name="adb_over_network">네트워크를 통한 ADB</string>
     <string name="adb_over_network_summary">네트워크 인터페이스(Wi\u2011Fi, USB 네트워크)를 통한 TCP/IP 디버깅을 사용합니다. 이 설정은 재부팅 시 초기화됩니다.</string>
     <string name="adb_over_network_warning">경고: 네트워크를 통한 ADB 연결을 켜면, 기기가 모든 연결된 네트워크를 통한 침입 위험에 노출됩니다!\n\n신뢰할 수 있는 네트워크에서만 이 기능을 사용하세요.\n\n정말 이 기능을 사용하시겠습니까?</string>

@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">系統</string>
+    <string name="global_action_restart_recovery">Recovery 模式</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other">您僅需完成剩餘的 <xliff:g id="step_count">%1$d</xliff:g> 個步驟啟用開發人員選項。</item>
     </plurals>
@@ -21,6 +24,8 @@
     <string name="show_dev_already_cm">不需要，您已經啟用開發設定。</string>
     <string name="enable_adb_root">Root 偵錯</string>
     <string name="enable_adb_root_summary">允許以 root 身份進行 Android 偵錯</string>
+    <string name="advanced_restart_title">進階重新啟動</string>
+    <string name="advanced_restart_summary">顯示重新啟動進入復原、開機載入程式或執行軟體重新啟動的選項</string>
     <string name="adb_over_network">透過網路 ADB</string>
     <string name="adb_over_network_summary">啟用透過網路介面 (Wi\u2011Fi、USB 網路) 進行 TCP/IP 偵錯。該設定會在重新啟動後重設</string>
     <string name="adb_over_network_warning">警告：當啟用網路 ADB 時，您的手機將開放於所有已連線的網路！\n\n建議您已連線到信任的網路才使用此功能。\n\n您確定您想啟用此功能嗎？</string>

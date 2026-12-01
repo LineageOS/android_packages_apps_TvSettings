@@ -14,11 +14,15 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="other"><xliff:g id="step_count">%1$d</xliff:g> langkah lagi untuk mengaktifkan opsi pengembang.</item>
     </plurals>
     <string name="show_dev_on_cm">Anda telah mengaktifkan opsi pengembang!</string>
     <string name="show_dev_already_cm">Tidak perlu, Anda telah mengaktifkan mengaktifkan opsi pengembang.</string>
+    <string name="advanced_restart_title">Mulai ulang lanjutan</string>
     <string name="adb_over_network">ADB melalui jaringan</string>
     <string name="system_buttons">Tombol</string>
     <string name="power_button_long_press_for_power_menu_action">Akses Menu Daya</string>

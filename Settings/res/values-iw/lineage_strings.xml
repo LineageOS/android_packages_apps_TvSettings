@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">מערכת</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">רק עוד צעד אחד מהפעלת אפשרויות מפתח.</item>
         <item quantity="two">רק עוד <xliff:g id="step_count">%1$d</xliff:g> צעדים מהפעלת אפשרויות מפתח.</item>
@@ -23,6 +26,8 @@
     <string name="show_dev_already_cm">אין צורך, הפעלת כבר את הגדרות למפתחים.</string>
     <string name="enable_adb_root">ניפוי תקלות עם גישת שורש</string>
     <string name="enable_adb_root_summary">אפשר הרצת ניפוי תקלות באנדרואיד עם גישת שורש</string>
+    <string name="advanced_restart_title">אתחול מתקדם</string>
+    <string name="advanced_restart_summary">הצגת אפשרויות עבור שיחזור, מנהל אתחול או אתחול רך</string>
     <string name="adb_over_network">ADB דרך הרשת</string>
     <string name="adb_over_network_summary">הפעלת ניפוי שגיאות TCP/IP דרך ממשקי רשת (Wi\u2011Fi, רשתות USB). הגדרה זו מתאפסת באתחול</string>
     <string name="adb_over_network_warning">אזהרה: כאשר ADB דרך הרשת מופעל, הטלפון שלך חדיר מכל הרשתות המחוברות!\n\nיש להשתמש באפשרות זו רק בעת חיבור לרשתות מהימנות.\n\nהאם בוודאות ברצונך להפעיל אפשרות זו?</string>

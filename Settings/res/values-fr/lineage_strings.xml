@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Système</string>
+    <string name="global_action_restart_recovery">Récupération</string>
+    <string name="global_action_restart_bootloader">Chargeur de démarrage</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Vous êtes maintenant à <xliff:g id="step_count">%1$d</xliff:g> étape de l\'activation des paramètres de développement.</item>
         <item quantity="other">Vous êtes maintenant à <xliff:g id="step_count">%1$d</xliff:g> étapes de l\'activation des paramètres de développement.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Inutile, vous avez déjà activé les paramètres de développement.</string>
     <string name="enable_adb_root">Débogage rooté</string>
     <string name="enable_adb_root_summary">Autoriser le débogage Android en tant que root</string>
+    <string name="advanced_restart_title">Redémarrage avancé</string>
+    <string name="advanced_restart_summary">Afficher les options pour redémarrer sur la récupération, le chargeur de démarrage ou effectuer un redémarrage logiciel</string>
     <string name="adb_over_network">ADB par réseau</string>
     <string name="adb_over_network_summary">Activer le débogage TCP/IP sur les interfaces réseaux (Wi\u2011Fi, réseaux USB). Ce paramètre est réinitialisé au redémarrage</string>
     <string name="adb_over_network_warning">AVERTISSEMENT : Lorsque l\'ADB par réseau est activé, votre téléphone est ouvert aux intrusions sur tous les réseaux connectés !\n\nUtilisez cette fonctionnalité uniquement lorsque vous êtes connecté sur des réseaux sûrs.\n\nVoulez-vous vraiment activer cette fonction ?</string>

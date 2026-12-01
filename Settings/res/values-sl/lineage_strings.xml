@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Vnovično zaženi?</string>
+    <string name="advanced_restart_confirm_summary">Izberite cilj</string>
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Obnovitev</string>
+    <string name="global_action_restart_fastboot">Namen. zagon. nalagalnik</string>
+    <string name="global_action_restart_bootloader">Zagonski nalagalnik</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Zdaj ste <xliff:g id="step_count">%1$d</xliff:g> korak pred omogočenjem nastavitev za razvijalce.</item>
         <item quantity="two">Zdaj ste <xliff:g id="step_count">%1$d</xliff:g> koraka pred omogočenjem nastavitev za razvijalce.</item>
@@ -24,6 +30,8 @@
     <string name="show_dev_already_cm">Ni treba, ste že omogočili nastavitve za razvijalce.</string>
     <string name="enable_adb_root">Skrbniško odpravljanje napak</string>
     <string name="enable_adb_root_summary">Dovoli izvajanje Android odpravljanja napak kot skrbnik</string>
+    <string name="advanced_restart_title">Napredni vnovičen zagon</string>
+    <string name="advanced_restart_summary">Prikaži možnosti za vnovično zaganjanje v obnovitev, zagonski nalagalnik ali izvajanje mehkega vnovičnega zagona</string>
     <string name="adb_over_network">ADB prek omrežja</string>
     <string name="adb_over_network_summary">Omogoči odpravljanje napak TCP/IP prek omrežnih vmesnikov (Wi\u2011Fi, omrežij USB). Ta nastavitev se ob vnovičnem zagonu ponastavi</string>
     <string name="adb_over_network_warning">OPOZRILO: Ko je ADB prek omrežja omogočen, je vaš telefon ranljiv za vdore iz vseh povezanih omrežij! \n\nTo funkcijo uporabljajte samo, ko ste povezani na zaupanja vredna omrežja.\n\nAli res želite omogočiti to funkcijo?</string>
@@ -33,7 +41,29 @@
     <string name="power_button_long_press_for_assistant_action">Odpri pomočnika</string>
     <string name="press_volume_up_and_down_to_mute_title">Utišanje z dvema gumboma</string>
     <string name="press_volume_up_and_down_to_mute_summary">Pritisnite gumba za glasnost gor in dol za preklop utišanja zvoka</string>
+    <string name="shortcut_buttons_title">Gumbi bližnjic</string>
+    <string name="shortcut_buttons_summary">Izberite dejanje za gumb bližnjice daljinca</string>
+    <string name="shortcut_button_title">Gumb <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default">Privzeto: odpri <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">Privzeto: odpri <xliff:g id="name" example="Netflix">%1$s</xliff:g> (ni nameščeno)</string>
+    <string name="shortcut_button_none">Ne naredi ničesar</string>
+    <string name="shortcut_button_send_key">Pošlji ključ</string>
+    <string name="shortcut_button_open_app">Odpri aplikacijo</string>
+    <string name="shortcut_button_key_play_pause">Predvajaj/premor</string>
+    <string name="shortcut_button_key_stop">Ustavi</string>
+    <string name="shortcut_button_key_next">Naslednji</string>
+    <string name="shortcut_button_key_previous">Prejšnji</string>
+    <string name="shortcut_button_key_rewind">Previj nazaj</string>
+    <string name="shortcut_button_key_fast_forward">Previj naprej</string>
+    <string name="shortcut_button_key_mute">Utišaj</string>
+    <string name="shortcut_button_key_assist">Pomočnik</string>
+    <string name="shortcut_button_key_home">Domov</string>
+    <string name="shortcut_button_key_back">Nazaj</string>
+    <string name="shortcut_button_key_menu">Meni</string>
+    <string name="shortcut_button_key_guide">Vodič</string>
+    <string name="shortcut_button_key_captions">Napisi</string>
     <string name="inputs_volume_control_enabled">Nadzor glasnosti CEC</string>
     <string name="inputs_volume_control_enabled_desc">Upravljajte TV/AVR glasnost namesto notranje glasnosti</string>
     <string name="unsupported">Nepodprto</string>
+    <string name="bluetooth_firmware_version_label">Različica strojne programske opreme</string>
 </resources>

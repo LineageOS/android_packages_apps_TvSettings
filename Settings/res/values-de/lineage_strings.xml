@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">System</string>
+    <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Du bist <xliff:g id="step_count">%1$d</xliff:g> Schritt vom Aktivieren der Entwickleroptionen entfernt.</item>
         <item quantity="other">Du bist <xliff:g id="step_count">%1$d</xliff:g> Schritte vom Aktivieren der Entwickleroptionen entfernt.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Nicht nötig, die Entwickleroptionen sind bereits aktiviert.</string>
     <string name="enable_adb_root">Root-Debugging</string>
     <string name="enable_adb_root_summary">Android-Debugging als Root erlauben</string>
+    <string name="advanced_restart_title">Erweiterter Neustart</string>
+    <string name="advanced_restart_summary">Optionen für den Neustart in Recovery, Bootloader oder einen einfachen Neustart anzeigen</string>
     <string name="adb_over_network">ADB über Netzwerk</string>
     <string name="adb_over_network_summary">TCP-/IP-Debugging über Netzwerkschnittstellen (WLAN, USB-Netzwerke) aktivieren. Diese Einstellung wird beim Neustart zurückgesetzt.</string>
     <string name="adb_over_network_warning">ACHTUNG: Wenn „ADB über Netzwerk“ aktiviert ist, kann von jedem verbundenen Netzwerk aus auf dein Gerät zugegriffen werden!\n\nDiese Funktion bitte nur verwenden, wenn du dich in einem vertrauenswürdigen Netzwerk befindest.\n\nMöchtest du die Funktion trotzdem aktivieren?</string>

@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Rikuperim</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Tani jeni <xliff:g id="step_count">%1$d</xliff:g> një hap larg aktivizimit të cilësimeve të zhvillimit.</item>
         <item quantity="other">Tani jeni <xliff:g id="step_count">%1$d</xliff:g> hapa larg nga aktivizimi i cilësimeve të zhvillimit.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Nuk ka më nevojë të shtypni! Parametrat e zhvillimit janë tashmë të aktivizuara.</string>
     <string name="enable_adb_root">korrigjimi root</string>
     <string name="enable_adb_root_summary">Lejoni ekzekutimin e korrigjimit të gabimeve të Android si root</string>
+    <string name="advanced_restart_title">Rindezje e përparuar</string>
+    <string name="advanced_restart_summary">Shfaq opsionet për rifillimin në rikuperim, ngarkuesin e ngarkimit ose kryerjen e një rinisjeje të butë</string>
     <string name="adb_over_network">ADB mbi rrjet</string>
     <string name="adb_over_network_summary">Aktivizo debugimin TCP/IP mbi ndërfaqet të rrjetit (Wi\u2011Fi, rrjetet USB). Ky parametër do të çaktivizohet gjatë rindezjes</string>
     <string name="adb_over_network_warning">PARALAJMRIM: Kur është aktivizuar ADB mbi rrjetin, telefoni juaj është i hapur për ndërhyrje në të gjitha rrjetet e lidhura! \n\n Përdorni këtë veçori vetëm kur jeni të lidhur në rrjete të besuara. \n\n A dëshironi vërtet ta aktivizoni këtë funksion?</string>

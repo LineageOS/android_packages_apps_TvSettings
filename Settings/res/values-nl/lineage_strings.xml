@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Systeem</string>
+    <string name="global_action_restart_recovery">Herstel</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">U bent nog <xliff:g id="step_count">%1$d</xliff:g> stap verwijderd van het inschakelen van de ontwikkelaars opties.</item>
         <item quantity="other">U bent nog <xliff:g id="step_count">%1$d</xliff:g> stappen verwijderd van het inschakelen van de ontwikkelaars opties.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Niet nodig, u hebt de opties voor ontwikkelaars al ingeschakeld.</string>
     <string name="enable_adb_root">Root foutopsporing</string>
     <string name="enable_adb_root_summary">Uitvoeren van Android foutopsporing als root toestaan</string>
+    <string name="advanced_restart_title">Geavanceerd herstarten</string>
+    <string name="advanced_restart_summary">Toon opties voor herstarten naar recovery, bootloader of het uitvoeren van een zachte herstart</string>
     <string name="adb_over_network">ADB over netwerk</string>
     <string name="adb_over_network_summary">TCP/IP-foutopsporing inschakelen over netwerkinterfaces (Wi\u2011Fi, USB-netwerken). Wordt gereset bij opstarten</string>
     <string name="adb_over_network_warning">Let op: als ADB over netwerk is ingeschakeld, kan op uw apparaat worden ingebroken via alle aangesloten netwerken!\n\nGebruik deze functie alleen indien u verbonden bent met vertrouwde netwerken.\n\nWeet u zeker dat u deze functie wilt inschakelen?</string>

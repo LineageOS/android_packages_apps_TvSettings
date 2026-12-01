@@ -14,6 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="global_action_restart_system">Sistem</string>
+    <string name="global_action_restart_recovery">Kurtarma</string>
+    <string name="global_action_restart_bootloader">Ön yükleyici</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Geliştirici seçeneklerini etkinleştirmenize <xliff:g id="step_count">%1$d</xliff:g> adım kaldı.</item>
         <item quantity="other">Geliştirici seçeneklerini etkinleştirmenize <xliff:g id="step_count">%1$d</xliff:g> adım kaldı.</item>
@@ -22,6 +25,8 @@
     <string name="show_dev_already_cm">Gerek yok, geliştirici seçenekleri zaten etkinleştirildi.</string>
     <string name="enable_adb_root">Rootlu hata ayıklama</string>
     <string name="enable_adb_root_summary">Android hata ayıklamanın rootlu olarak çalışmasına izin verin</string>
+    <string name="advanced_restart_title">Gelişmiş yeniden başlatma</string>
+    <string name="advanced_restart_summary">Kurtarma modu, ön yükleyici veya normal yeniden başlatma için seçenekleri göster.</string>
     <string name="adb_over_network">Ağ üzerinden ADB</string>
     <string name="adb_over_network_summary">Ağ arayüzleri (Wi\u2011Fi, USB ağları) üzerinde TCP/IP hata ayıklamayı etkinleştir. Bu ayar yeniden başlatılmada sıfırlanır</string>
     <string name="adb_over_network_warning">Uyarı: Ağ üzerinden ADB etkinken telefonunuz tüm bağlantılı ağlar üzerinde yetkisiz erişimlere açıktır.\n\nBu özelliği sadece güvenli ağlar üzerindeyken kullanın.\n\nGerçekten bu işlevi kullanmak istiyor musunuz?</string>

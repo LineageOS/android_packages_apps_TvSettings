@@ -14,6 +14,12 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">Atosaigh?</string>
+    <string name="advanced_restart_confirm_summary">Roghnaigh ceann scríbe</string>
+    <string name="global_action_restart_system">Córas</string>
+    <string name="global_action_restart_recovery">Aisghabháil</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
+    <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">Tá tú <xliff:g id="step_count">%1$d</xliff:g> céim ar shiúl ó na socruithe forbartha a chumasú anois.</item>
         <item quantity="two">Tá tú <xliff:g id="step_count">%1$d</xliff:g> céimeanna ar shiúl ó na socruithe forbartha a chumasú anois.</item>
@@ -25,6 +31,8 @@
     <string name="show_dev_already_cm">Ní gá, tá socruithe forbartha cumasaithe agat cheana féin.</string>
     <string name="enable_adb_root">Dífhabhtaithe fréamhaithe</string>
     <string name="enable_adb_root_summary">Ceadaigh dífhabhtú Android a rith mar fhréamh</string>
+    <string name="advanced_restart_title">Atosú chun cinn</string>
+    <string name="advanced_restart_summary">Taispeáin roghanna le haghaidh atosú isteach sa ghnóthú, bootloader nó a dhéanamh atosú bog</string>
     <string name="adb_over_network">ADB thar líonra</string>
     <string name="adb_over_network_summary">Cumasaigh dífhabhtú TCP/IP thar chomhéadain líonra (Wi\u2011Fi, líonraí USB). Athshocraítear an socrú seo ar atosaigh</string>
     <string name="adb_over_network_warning">RABHADH: Nuair a bhíonn ADB thar an líonra cumasaithe, bíonn do ghuthán oscailte d’ionsaithe ar gach líonra nasctha!\n\nNíor cheart an ghné seo a úsáid ach amháin nuair atá tú nasctha le líonraí iontaofa.\n\nAn bhfuil tú cinnte gur mian leat an fheidhm seo a chumasú?</string>
@@ -37,4 +45,5 @@
     <string name="inputs_volume_control_enabled">Rialú Imleabhar CEC</string>
     <string name="inputs_volume_control_enabled_desc">Rialú toirte teilifíse/AVR in ionad toirte inmheánach</string>
     <string name="unsupported">Gan tacaíocht</string>
+    <string name="bluetooth_firmware_version_label">Leagan dochtearraí</string>
 </resources>
