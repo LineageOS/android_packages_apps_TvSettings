@@ -251,7 +251,8 @@ public class ConnectedDevicesSliceProvider extends TvSettingsSliceProvider imple
             intent.setClass(context, ConnectedDevicesSliceBroadcastReceiver.class);
             intent.putExtra(EXTRA_TOGGLE_TYPE, ACTIVE_AUDIO_OUTPUT);
             intent.putExtra(EXTRA_TOGGLE_STATE, !isActive);
-            intent.putExtra(KEY_EXTRAS_DEVICE, device);
+            // Slices keep intents as URIs, which drops Parcelable extras: pass the address instead
+            intent.putExtra(KEY_EXTRAS_DEVICE, device.getAddress());
 
             // Update set/unset active audio output preference
             RowBuilder activeAudioOutputPref = new RowBuilder()

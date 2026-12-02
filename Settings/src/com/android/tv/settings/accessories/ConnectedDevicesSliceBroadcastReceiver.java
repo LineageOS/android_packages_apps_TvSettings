@@ -29,6 +29,7 @@ import static com.android.tv.settings.accessories.ConnectedDevicesSliceUtils.not
 import static com.android.tv.settings.accessories.ConnectedDevicesSliceUtils.setBacklightMode;
 import static com.android.tv.settings.accessories.ConnectedDevicesSliceUtils.setFindMyRemoteButtonEnabled;
 
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -77,8 +78,12 @@ public class ConnectedDevicesSliceBroadcastReceiver extends BroadcastReceiver {
                     }
                     case ACTIVE_AUDIO_OUTPUT -> {
                         boolean enable = intent.getBooleanExtra(EXTRA_TOGGLE_STATE, false);
-                        BluetoothDevice device = intent.getParcelableExtra(KEY_EXTRAS_DEVICE,
-                                BluetoothDevice.class);
+                        String address = intent.getStringExtra(KEY_EXTRAS_DEVICE);
+                        BluetoothAdapter adapter = AccessoryUtils.getDefaultBluetoothAdapter();
+                        if (address == null || adapter == null) {
+                            return;
+                        }
+                        BluetoothDevice device = adapter.getRemoteDevice(address);
                         AccessoryUtils.setActiveAudioOutput(enable ? device : null);
                         // refresh device
                         notifyDeviceChanged(context, device);
