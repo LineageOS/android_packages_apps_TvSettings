@@ -247,6 +247,9 @@ public class BluetoothDevicesService extends Service {
     }
 
     private void onA2dpConnectionStateChanged(String deviceName, int connectionStatus) {
+        if (deviceName == null) {
+            return;
+        }
         String resStr;
         String text;
         switch (connectionStatus) {
