@@ -21,6 +21,7 @@ import android.app.Application;
 import androidx.annotation.Nullable;
 
 import com.android.tv.settings.device.eco.EnergyModesStatsLogJobService;
+import com.android.tv.settings.util.InstrumentationUtils;
 
 /**
  * Application class that instantiates system sound player singleton so sound effects are only
@@ -32,6 +33,7 @@ public class TvSettingsApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        InstrumentationUtils.initialize(this);
         if (getResources().getBoolean(R.bool.config_enableSystemSounds)) {
             mSystemSoundsPlayer = new SystemSoundsPlayer(this);
         }

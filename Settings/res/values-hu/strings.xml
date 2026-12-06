@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Nincs hálózati kapcsolat"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"A Wi-Fi ki van kapcsolva"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"A Wi-Fi használatához húzza ki az Ethernet-kábelt"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ethernet engedélyezése"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Letiltva, ha Ethernet-kapcsolat van"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Mindig keressen hálózatot"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"A Google helyszolgáltatása és más alkalmazások akkor is kereshetnek hálózatokat, ha a Wi-Fi ki van kapcsolva"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"A keresés mindig rendelkezésre áll, A Google helyszolgáltatása és más alkalmazások akkor is kereshetnek hálózatokat, ha a Wi-Fi ki van kapcsolva."</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Nem áll rendelkezésre"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Véletlenszerű MAC-cím"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-cím"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP-címe"</string>
     <string name="title_ssid" msgid="255328048344188682">"Adja meg a Wi-Fi-hálózat nevét"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetkapcsolat"</string>
     <string name="connected" msgid="4981532275162345997">"Kapcsolódva"</string>
@@ -471,8 +474,8 @@
     <string name="wifi_setting_see_fewer" msgid="8585364493300703467">"Kevesebb megjelenítése"</string>
     <string name="wifi_setting_available_networks" msgid="2096957819727319750">"Rendelkezésre álló hálózatok"</string>
     <string name="wifi_setting_other_options_add_network" msgid="6490215784178866978">"Új hálózat hozzáadása"</string>
-    <string name="wifi_setting_other_options_add_network_via_easyconnect" msgid="2869989555950644533">"Quick connect"</string>
-    <string name="wifi_setting_other_options_add_network_via_easyconnect_info_summary" msgid="4564538591168691865">"A Quick connect segítségével gyorsan csatlakozhat a Wi-Fi-hez: csak olvassa be a telefonján található QR-kódot."</string>
+    <string name="wifi_setting_other_options_add_network_via_easyconnect" msgid="2869989555950644533">"Gyors csatlakozás"</string>
+    <string name="wifi_setting_other_options_add_network_via_easyconnect_info_summary" msgid="4564538591168691865">"A Gyors csatlakozás segítségével gyorsan csatlakozhat a Wi-Fi-hez: csak olvassa be a telefonján található QR-kódot."</string>
     <string name="security_type" msgid="2297615092250075696">"A biztonság típusa"</string>
     <string name="other_network" msgid="5299289104661858596">"Másik hálózat..."</string>
     <string name="skip_network" msgid="3095529090560000692">"Kihagyás"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Elfelejtés"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Elfelejti a következőt: <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Ezzel törli a hálózathoz való kapcsolódás során használt adatokat, beleértve a mentett jelszót is"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" A Wi-Fi-hez való csatlakozáshoz olvassa be a QR-kódot mobiltelefonról, majd kövesse az utasításokat.\n\n "<b>"Android-telefon"</b>" esetén lépjen a Beállítások &gt; Hálózat és internet &gt; Wi-Fi ponthoz &gt; válassza ki a kívánt Wi-Fi-hálózatot &gt; a Speciális &gt; Eszköz hozzáadása elemet, majd olvassa be a QR-kódot."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" A Wi-Fi-hez való csatlakozáshoz olvassa be a QR-kódot mobiltelefonról, majd kövesse az utasításokat.\n\n "<b>"Androidos telefonon"</b>" lépjen a Beállítások -&gt; Hálózat és internet -&gt; Internet elemhez -&gt; válasszon Wi-Fi-hálózatot -&gt; válassza az Eszköz hozzáadása elemet, majd olvassa be a QR-kódot."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"A megszakításhoz nyomja meg a vissza gombot"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kód a Wi-Fi-hálózathoz való csatlakozáshoz"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread hitelesítési adatok megosztása eszközzel"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Háttér áttetszősége"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"A feliratok így fognak kinézni"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Szöveg áttetszősége"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Ablak megjelenítése"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Felirat ablak háttere"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Ablak színe"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Ablak áttetszősége"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Fekete alapon fehér"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Motor beállítása"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Jelszavak kimondása"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"A rendszer által letiltott alkalmazások"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"A következő alkalmazások le lettek tiltva, mert túlzottan megterhelték a rendszer belső memóriáját, ami szükségtelen elhasználódást okozhat a tévén. Itt ismét engedélyezheti az alkalmazásokat, de a probléma újra előfordulhat."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"A következő alkalmazások le lettek tiltva, mert túlzottan megterhelték a rendszer belső memóriáját:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Jelenleg nincs letiltott alkalmazás"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Egyes alkalmazások letilthatók, hogy megvédjék a tévé belső memóriáját a túlzott elhasználódástól."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Jelenleg letiltva. Kapcsolja be, ha újra használni szeretné ezt az alkalmazást."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Appok letiltásának engedélyezése a rendszernek"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Appok automatikus letiltása a tévé belső memóriájának túlzott elhasználódása elleni védelemért."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Előnyben részesített motor"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Beszéd sebessége"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Minta lejátszása"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Elérhető virtuális billentyűzetek"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Billentyűzetek kezelése"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fizikai billentyűzet"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> elrendezés"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"angol (amerikai)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Felhasználó által kiválasztva: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automatikus: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Billentyűzetkiosztás kiválasztása"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Alapértelmezett"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"A következő billentyűzetkiosztás előnézete: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Engedélyezett"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nem engedélyezett"</string>
     <string name="usage_access" msgid="3555037254084707746">"Alkalmazáshasználati adatok"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Csatornák, külső bemenetek"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Csatornák"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Külső bemenetek"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Kép, képernyő, hang"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Megjelenítés, képernyő, hang"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Kép"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Képernyő"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Hang"</string>

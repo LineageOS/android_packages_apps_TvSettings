@@ -22,7 +22,7 @@ import static com.android.tv.settings.library.PreferenceCompat.STATUS_ON;
 import android.annotation.SystemApi;
 
 /**
- * @hide Provide constants and utility methods.
+ * Provide constants and utility methods.
  */
 @SystemApi
 public final class ManagerUtil {
@@ -104,7 +104,7 @@ public final class ManagerUtil {
 
 
     /**
-     * @hide Return whether the preference is checked.
+     * Return whether the preference is checked.
      * 0 : not updated, 1 : unchecked, 2 : checked
      */
     @SystemApi
@@ -113,7 +113,7 @@ public final class ManagerUtil {
     }
 
     /**
-     * @hide Return whether the preference is visible.
+     * Return whether the preference is visible.
      * 0 : not updated, 1 : invisible, 2 : visible
      */
     @SystemApi
@@ -125,7 +125,6 @@ public final class ManagerUtil {
      * @param state       state identifier
      * @param requestCode requestCode
      * @return compound code
-     * @hide Calculate the compound code based on the state identifier and request code.
      */
     @SystemApi
     public static int calculateCompoundCode(int state, int requestCode) {
@@ -135,7 +134,6 @@ public final class ManagerUtil {
     /**
      * @param code compound code
      * @return state identifier
-     * @hide Get the state identifier based on the compound code.
      */
     @SystemApi
     public static int getStateIdentifier(int code) {
@@ -148,7 +146,6 @@ public final class ManagerUtil {
     /**
      * @param code compound code
      * @return request code
-     * @hide Return the request code for a particular state.
      */
     @SystemApi
     public static int getRequestCode(int code) {

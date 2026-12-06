@@ -19,9 +19,10 @@ package com.android.tv.settings;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.net.EthernetManager;
 import android.util.Log;
 
-import com.android.tv.settings.accessories.BluetoothDevicesService;
+import com.android.tv.settings.connectivity.NetworkFragment;
 import com.android.tv.settings.device.display.daydream.EnergySaverFragment;
 import com.android.tv.settings.device.eco.EnergyModesHelper;
 
@@ -39,6 +40,14 @@ public class BootReceiver extends BroadcastReceiver {
             return;
         }
         EthernetDetectionUtil.registerEthernetDetection(context);
+
+        boolean ethernetEnabled = context.getSharedPreferences(
+                NetworkFragment.ETHERNET_SHARED_PREFS, Context.MODE_PRIVATE)
+                .getBoolean(NetworkFragment.ETHERNET_ENABLED_KEY, true);
+        EthernetManager ethernetManager = context.getSystemService(EthernetManager.class);
+        if (ethernetManager != null) {
+            ethernetManager.setEthernetEnabled(ethernetEnabled);
+        }
 
         EnergyModesHelper energyModesHelper = new EnergyModesHelper(context);
         energyModesHelper.updateEnergyMode();

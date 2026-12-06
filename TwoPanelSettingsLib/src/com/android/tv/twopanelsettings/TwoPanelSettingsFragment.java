@@ -127,6 +127,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     private boolean mBackDownSeen;
     private boolean mCheckVerticalGridViewScrollState;
     private Preference mFocusedPreference;
+    private Preference mCurrentPreviewPreference;
     private PostShowPreviewRunnable mPostShowPreviewRunnable;
     private AudioManager mAudioManager;
     private InputMethodManager mInputMethodManager;
@@ -189,6 +190,41 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
     }
 
+    private class OnChildViewHolderHoveredListenerTwoPanel implements View.OnHoverListener {
+        private final int mPanelIndex;
+
+        OnChildViewHolderHoveredListenerTwoPanel(int panelIndex) {
+            mPanelIndex = panelIndex;
+        }
+
+        @Override
+        public boolean onHover(View v, MotionEvent event) {
+            if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER
+                    || event.getAction() == MotionEvent.ACTION_HOVER_MOVE) {
+                if (v instanceof RecyclerView) {
+                    RecyclerView rv = (RecyclerView) v;
+                    View child = rv.findChildViewUnder(event.getX(), event.getY());
+                    if (child != null && child.hasFocusable()) {
+                        RecyclerView.ViewHolder holder = rv.getChildViewHolder(child);
+                        PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) rv.getAdapter();
+                        if (adapter != null) {
+                            int position = holder.getAdapterPosition();
+                            if (position != RecyclerView.NO_POSITION) {
+                                Preference preference = adapter.getItem(position);
+                                // Only trigger if the hovered preference is different from the
+                                // currently focused one
+                                if (preference != null && preference != mFocusedPreference) {
+                                    onPreferenceFocused(preference, mPanelIndex);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -208,6 +244,9 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         mScrollView = v.findViewById(R.id.scrollview);
         if (savedInstanceState != null) {
             mPrefPanelIdx = savedInstanceState.getInt(EXTRA_PREF_PANEL_IDX, mPrefPanelIdx);
+        }
+
+        if (savedInstanceState != null || isRTL()) {
             // Move to correct panel once global layout finishes.
             v.getViewTreeObserver().addOnGlobalLayoutListener(mOnGlobalLayoutListener);
         }
@@ -240,10 +279,44 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     /** Extend this method to provide the initial screen **/
     public abstract void onPreferenceStartInitialScreen();
 
+    /**
+     * Resolves a fragment class by name across candidate classloaders.
+     *
+     * <p>Standard production fragments in monolithic builds typically resolve via the
+     * Context ClassLoader ({@code getContext().getClassLoader()}). However, fallback resolution
+     * across the Thread Context ClassLoader and Library ClassLoader is necessary to support:
+     * <ul>
+     *   <li>Robolectric / Host unit test fixtures where test fragment classes are defined in the
+     *       test runner's thread context classloader.</li>
+     *   <li>Dynamic feature modules or plugin architectures where settings screens may be loaded
+     *       in isolated classloader domains.</li>
+     * </ul>
+     */
+    private Class<?> loadFragmentClass(String fragmentName) {
+        if (fragmentName == null) {
+            return null;
+        }
+        ClassLoader[] loaders = new ClassLoader[] {
+                getContext() != null ? getContext().getClassLoader() : null,
+                Thread.currentThread().getContextClassLoader(),
+                getClass().getClassLoader()
+        };
+        for (ClassLoader loader : loaders) {
+            if (loader != null) {
+                try {
+                    return Class.forName(fragmentName, true, loader);
+                } catch (ClassNotFoundException ignored) {
+                }
+            }
+        }
+        return null;
+    }
+
     private boolean isPreferenceFragment(String fragment) {
         try {
-            return LeanbackPreferenceFragmentCompat.class.isAssignableFrom(Class.forName(fragment));
-        } catch (ClassNotFoundException e) {
+            Class<?> clazz = loadFragmentClass(fragment);
+            return clazz != null && LeanbackPreferenceFragmentCompat.class.isAssignableFrom(clazz);
+        } catch (Exception e) {
             Log.e(TAG, "Fragment class not found " + e);
             return false;
         }
@@ -251,11 +324,29 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
 
     private boolean isInfoFragment(String fragment) {
         try {
-            return InfoFragment.class.isAssignableFrom(Class.forName(fragment));
-        } catch (ClassNotFoundException e) {
+            Class<?> clazz = loadFragmentClass(fragment);
+            return clazz != null && InfoFragment.class.isAssignableFrom(clazz);
+        } catch (Exception e) {
             Log.e(TAG, "Fragment class not found " + e);
             return false;
         }
+    }
+
+    private Fragment instantiateFragment(String fragmentName, Bundle extras) {
+        try {
+            Class<?> clazz = loadFragmentClass(fragmentName);
+            if (clazz != null && Fragment.class.isAssignableFrom(clazz)) {
+                Fragment fragment = (Fragment) clazz.getConstructor().newInstance();
+                if (extras != null) {
+                    extras.setClassLoader(clazz.getClassLoader());
+                    fragment.setArguments(extras);
+                }
+                return fragment;
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Cannot instantiate fragment: " + fragmentName, e);
+        }
+        return null;
     }
 
     @Override
@@ -270,12 +361,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             return false;
         }
 
-        if (mPostShowPreviewRunnable != null) {
-            mPostShowPreviewRunnable.showPreview();
-        }
-
-        Fragment preview = getChildFragmentManager().findFragmentById(
-                frameResIds[mPrefPanelIdx + 1]);
+        Fragment preview = getSynchronizedPreviewFragment(caller, pref);
         if (preview != null && !(preview instanceof DummyFragment)) {
             if (!(preview instanceof InfoFragment)) {
                 navigateToPreviewFragment();
@@ -288,8 +374,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                 return true;
             }
             try {
-                Fragment fragment = Fragment.instantiate(getActivity(), pref.getFragment(),
-                        pref.getExtras());
+                Fragment fragment = instantiateFragment(pref.getFragment(), pref.getExtras());
                 if (fragment instanceof GuidedStepSupportFragment) {
                     startImmersiveFragment(fragment);
                 } else {
@@ -317,14 +402,16 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     /** Navigate into current preview fragment */
     public void navigateToPreviewFragment() {
         if (mPostShowPreviewRunnable != null) {
-            mPostShowPreviewRunnable.showPreview();
+            mPostShowPreviewRunnable.cancel();
+            mPostShowPreviewRunnable = null;
         }
         Fragment previewFragment = getChildFragmentManager().findFragmentById(
                 frameResIds[mPrefPanelIdx + 1]);
         if (previewFragment instanceof NavigationCallback) {
             ((NavigationCallback) previewFragment).onNavigateToPreview();
         }
-        if (previewFragment == null || previewFragment instanceof DummyFragment) {
+        if (previewFragment == null || previewFragment instanceof DummyFragment
+                || previewFragment instanceof InfoFragment) {
             return;
         }
         if (DEBUG) {
@@ -346,6 +433,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
 
         mPrefPanelIdx++;
+        mCurrentPreviewPreference = null;
 
         Fragment fragmentToBeMainPanel = getChildFragmentManager()
                 .findFragmentById(frameResIds[mPrefPanelIdx]);
@@ -412,6 +500,12 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                     isAddingListener
                             ? new OnChildViewHolderSelectedListenerTwoPanel(mPrefPanelIdx)
                             : null);
+
+            // Add or remove the hover listener
+            listView.setOnHoverListener(
+                    isAddingListener
+                            ? new OnChildViewHolderHoveredListenerTwoPanel(mPrefPanelIdx)
+                            : null);
         }
     }
 
@@ -454,18 +548,57 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
             throw new IllegalArgumentException("Cannot display dialog for preference " + pref
                     + ", Caller must not be null!");
         }
-        Fragment preview = getChildFragmentManager().findFragmentById(
-                frameResIds[mPrefPanelIdx + 1]);
+        Fragment preview = getSynchronizedPreviewFragment(caller, pref);
         if (preview != null && !(preview instanceof DummyFragment)) {
             if (preview instanceof NavigationCallback) {
                 ((NavigationCallback) preview).onNavigateToPreview();
             }
             mPrefPanelIdx++;
+            mCurrentPreviewPreference = null;
             moveToPanel(mPrefPanelIdx, true);
             removeFragmentAndAddToBackStack(mPrefPanelIdx - 1);
             return true;
         }
+        if ((preview == null || preview instanceof DummyFragment)
+                && (pref instanceof ListPreference || pref instanceof MultiSelectListPreference)) {
+            if (DEBUG) {
+                Log.d(TAG, "Ignore click on preference " + pref.getKey()
+                        + " because preview is null or DummyFragment");
+            }
+            return true;
+        }
         return false;
+    }
+
+    /**
+     * Ensures that the preview fragment in the right-side panel synchronously matches
+     * the preference about to be navigated into, and returns that fragment.
+     * Fast-paths in O(1) time when up-to-date.
+     */
+    private Fragment getSynchronizedPreviewFragment(Fragment caller, Preference pref) {
+        if (pref == null) {
+            return getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx + 1]);
+        }
+        if (mCurrentPreviewPreference == pref) {
+            // Fast path: O(1) reference equality check.
+            // Preview is already up-to-date; return current fragment.
+            return getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx + 1]);
+        }
+
+        // Slow path: Race condition detected (user clicked before debounced preview finished).
+        if (mPostShowPreviewRunnable != null) {
+            mPostShowPreviewRunnable.cancel();
+            mPostShowPreviewRunnable = null;
+        }
+        Fragment expectedPreview = onCreatePreviewFragment(caller, pref);
+        if (expectedPreview == null) {
+            expectedPreview = new DummyFragment();
+        }
+        getChildFragmentManager().beginTransaction()
+                .replace(frameResIds[mPrefPanelIdx + 1], expectedPreview)
+                .commitNowAllowingStateLoss();
+        mCurrentPreviewPreference = pref;
+        return expectedPreview;
     }
 
     private boolean equalArguments(Bundle a, Bundle b) {
@@ -515,7 +648,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
     }
 
     private void onPreferenceFocusedImpl(Preference pref, boolean forceRefresh, int panelIndex) {
-        if (pref == null) {
+        if (pref == null || panelIndex != mPrefPanelIdx) {
             return;
         }
         if (DEBUG) {
@@ -528,18 +661,23 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
         mFocusedPreference = pref;
 
+        boolean finalForceRefresh = forceRefresh;
         if (mPostShowPreviewRunnable != null) {
+            if (mPostShowPreviewRunnable.mPref == pref && mPostShowPreviewRunnable.mForceFresh) {
+                finalForceRefresh = true;
+            }
             mPostShowPreviewRunnable.cancel();
         }
 
-        if (mCheckVerticalGridViewScrollState || mPreviewPanelCreationDelay > 0) {
+        if ((mCheckVerticalGridViewScrollState || mPreviewPanelCreationDelay > 0)
+                && prefFragment instanceof LeanbackPreferenceFragmentCompat) {
             VerticalGridView listView = (VerticalGridView)
                     ((LeanbackPreferenceFragmentCompat) prefFragment).getListView();
             mPostShowPreviewRunnable = new PostShowPreviewRunnable(
-                    listView, pref, forceRefresh, panelIndex);
+                    listView, pref, finalForceRefresh, panelIndex);
             mHandler.postDelayed(mPostShowPreviewRunnable, mPreviewPanelCreationDelay);
         } else {
-            handleFragmentTransactionWhenFocused(pref, forceRefresh, panelIndex);
+            handleFragmentTransactionWhenFocused(pref, finalForceRefresh, panelIndex);
         }
     }
 
@@ -621,6 +759,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                         mOnGlobalLayoutListener);
             }
             if (!forceRefresh) {
+                mCurrentPreviewPreference = pref;
                 return;
             }
         }
@@ -639,6 +778,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                 R.animator.fade_out_preview_panel);
         transaction.replace(frameResIds[mPrefPanelIdx + 1], previewFragment);
         transaction.commitNowAllowingStateLoss();
+        mCurrentPreviewPreference = pref;
 
         // Some fragments may steal focus on creation. Reclaim focus on main fragment.
         if (getView() != null && getView().getViewTreeObserver() != null) {
@@ -851,25 +991,35 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         }
 
         final TwoPanelSettingsRootView rootView = (TwoPanelSettingsRootView) getView();
-        if (shouldPerformClick()) {
-            rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
-                    KeyEvent.KEYCODE_DPAD_CENTER));
-            rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,
-                    KeyEvent.KEYCODE_DPAD_CENTER));
+        // Prioritize the focused/hovered preference over the selected one
+        final Fragment prefFragment =
+                getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx]);
+        final Preference preference = mFocusedPreference != null
+                ? mFocusedPreference
+                : getChosenPreference(prefFragment);
+        if (shouldPerformClick(preference)) {
+            // If it's the actually selected one, keep using DPAD_CENTER for compatibility
+            if (preference == getChosenPreference(prefFragment)) {
+                rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
+                        KeyEvent.KEYCODE_DPAD_CENTER));
+                rootView.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,
+                        KeyEvent.KEYCODE_DPAD_CENTER));
+            } else {
+                // Manually trigger the hovered preference without moving focus
+                performManualClick(preference);
+            }
         } else {
             Fragment previewFragment = getChildFragmentManager()
                     .findFragmentById(frameResIds[mPrefPanelIdx + 1]);
-            if (!(previewFragment instanceof InfoFragment)) {
+            if (previewFragment != null && !(previewFragment instanceof DummyFragment)
+                    && !(previewFragment instanceof InfoFragment)) {
                 mAudioManager.playSoundEffect(AudioManager.FX_FOCUS_NAVIGATION_RIGHT);
                 navigateToPreviewFragment();
             }
         }
     }
 
-    private boolean shouldPerformClick() {
-        Fragment prefFragment =
-                getChildFragmentManager().findFragmentById(frameResIds[mPrefPanelIdx]);
-        Preference preference = getChosenPreference(prefFragment);
+    private boolean shouldPerformClick(Preference preference) {
         if (preference == null) {
             return false;
         }
@@ -881,6 +1031,15 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         return preference instanceof SlicePreference
                 && ((SlicePreference) preference).getSliceAction() != null
                 && ((SlicePreference) preference).getUri() != null;
+    }
+
+    private void performManualClick(Preference preference) {
+        if (preference instanceof SlicePreference) {
+            // Trigger the slice action directly
+            ((SlicePreference) preference).performClick();
+        } else if (preference.getIntent() != null) {
+            startActivity(preference.getIntent());
+        }
     }
 
     private boolean back(boolean isKeyBackPressed) {
@@ -942,6 +1101,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
         getChildFragmentManager().popBackStack();
 
         mPrefPanelIdx--;
+        mCurrentPreviewPreference = null;
 
         mHandler.postDelayed(() -> {
             if (isKeyBackPressed) {
@@ -1235,7 +1395,9 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                     appendErrorToContentDescription(prefFragment, errorMessage);
                 }
                 updatePreferenceWithErrorMessage(preference, errorMessage, getContext());
-                onPreferenceFocused(preference, mPrefPanelIdx);
+                if (preference == getChosenPreference(prefFragment)) {
+                    onPreferenceFocused(preference, mPrefPanelIdx);
+                }
             }
         }
     }
@@ -1364,8 +1526,7 @@ public abstract class TwoPanelSettingsFragment extends Fragment implements
                 b.putString(SlicesConstants.TAG_TARGET_URI, slicePref.getUri());
                 b.putCharSequence(SlicesConstants.TAG_SCREEN_TITLE, preference.getTitle());
             }
-            return Fragment.instantiate(getActivity(), preference.getFragment(),
-                    preference.getExtras());
+            return instantiateFragment(preference.getFragment(), preference.getExtras());
         } else {
             Fragment f = null;
             if (preference instanceof ListPreference

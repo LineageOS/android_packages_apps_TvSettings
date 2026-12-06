@@ -18,8 +18,11 @@ package com.android.tv.settings.connectivity.security;
 
 import android.content.Context;
 import android.net.wifi.WifiConfiguration;
+import android.net.wifi.WifiEnterpriseConfig;
 import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiEnterpriseConfig;
 import android.net.wifi.WifiManager;
+import android.util.Log;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.leanback.widget.GuidedAction;
@@ -30,13 +33,13 @@ import com.android.tv.settings.connectivity.WifiConfigHelper;
 import com.android.tv.settings.connectivity.setup.AdvancedOptionsFlowInfo;
 import com.android.tv.settings.connectivity.setup.UserChoiceInfo;
 import com.android.tv.settings.library.network.AccessPoint;
-import com.android.wifitrackerlib.WifiEntry;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Helper class to handle Wi-Fi security */
 public class WifiSecurityHelper {
+    private static String TAG = WifiSecurityHelper.class.getSimpleName();
     public static List<GuidedAction> getSecurityTypes(Context context) {
         WifiManager wifiManager = context.getSystemService(WifiManager.class);
         List<GuidedAction> securityTypes = new ArrayList<>();
@@ -57,6 +60,10 @@ public class WifiSecurityHelper {
         securityTypes.add(new GuidedAction.Builder(context)
                 .title(context.getString(R.string.wifi_security_wpa_wpa2))
                 .id(AccessPoint.SECURITY_PSK)
+                .build());
+        securityTypes.add(new GuidedAction.Builder(context)
+                .title(context.getString(R.string.wifitrackerlib_wifi_security_eap_wpa_wpa2))
+                .id(AccessPoint.SECURITY_EAP)
                 .build());
         if (wifiManager.isWpa3SaeSupported()) {
             securityTypes.add(new GuidedAction.Builder(context)
@@ -96,8 +103,11 @@ public class WifiSecurityHelper {
         }
 
         String password = userChoiceInfo.getPageSummary(UserChoiceInfo.PASSWORD);
+        String identity = userChoiceInfo.getPageSummary(UserChoiceInfo.IDENTITY);
         int passwordLength = password != null ? password.length() : 0;
 
+        Log.d(TAG, "Security:" + getSecurity(context)
+                + ",password:" + password + ",identity:" + identity);
         if (passwordLength > 0)  {
             switch (getSecurity(context)) {
                 case WifiInfo.SECURITY_TYPE_WEP:
@@ -119,8 +129,23 @@ public class WifiSecurityHelper {
                 case WifiInfo.SECURITY_TYPE_SAE:
                     config.preSharedKey = '"' + password + '"';
                     break;
+                case WifiInfo.SECURITY_TYPE_EAP:
+                    if (config.enterpriseConfig == null) {
+                        config.enterpriseConfig = new WifiEnterpriseConfig();
+                    }
+                    config.enterpriseConfig.setEapMethod(WifiEnterpriseConfig.Eap.PEAP);
+                    config.enterpriseConfig.setPhase2Method(WifiEnterpriseConfig.Phase2.MSCHAPV2);
+                    config.enterpriseConfig.setIdentity(
+                            userChoiceInfo.getPageSummary(UserChoiceInfo.IDENTITY));
+                    config.enterpriseConfig.setAnonymousIdentity(identity);
+                    config.enterpriseConfig.setPassword(password);
+                    config.setSecurityParams(WifiConfiguration.SECURITY_TYPE_EAP);
+                    config.allowedAuthAlgorithms.set(WifiConfiguration.AuthAlgorithm.OPEN);
+                    config.enterpriseConfig.enableTrustOnFirstUse(true);
+                    break;
             }
         }
+
 
         if (advancedOptionsFlowInfo.getIpConfiguration() != null) {
             config.setIpConfiguration(advancedOptionsFlowInfo.getIpConfiguration());

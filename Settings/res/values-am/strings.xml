@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"ምንም አውታረመረብ አልተገናኘም"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi ጠፍቷል"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi ለመጠቀም ኢተርኔት ይንቀሉ"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"ኤተርኔትን አንቃ"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"ኢተርኔት ሲገናኝ ተሰናክሏል"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"ቅኝት ሁልጊዜ ሊገኝ ይችላል"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"የGoogle የአካባቢ አገልግሎትን እና ሌሎች መተግበሪያዎች አውታረ መረቦችን ለማግኘት እንዲቃኙ ያድርጓቸው፣ Wi-Fi ጠፍቶም ቢሆን እንኳን"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"ቅኝት ሁልጊዜም ይገኛል፣ Google የአካባቢ አገልግሎቶች እና ሌሎች መተግበሪያዎች Wi-Fi በጠፋ ጊዜም እንኳ አውታረመረቦችን እንዲቃኙ ያድርጉ።"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"የለም"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"የዘፈቀደ የተደረገ ማክ"</string>
     <string name="title_ip_address" msgid="705842159484772807">"አይ ፒ አድራሻ"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"የVPN አይፒ አድራሻ"</string>
     <string name="title_ssid" msgid="255328048344188682">"የWi-Fi አውታረ መረብ ስም ያስገቡ"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"የበይነመረብ ግንኙነት"</string>
     <string name="connected" msgid="4981532275162345997">"ተገናኝቷል"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"እርሳ"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ረሱ?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"ይሄ ማንኛውንም የተቀመጠ የይለፍ ቃልን ጨምሮ ከዚህ አውታረ መረብ ጋር ለመገናኘት ሥራ ላይ የዋለ መረጃን ያጸዳል።"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" QR ኮዱን ከሞባይል ስልክ በመቃኘት አንድ Wi-Fiን ይቀላቀሉ እና መመሪያዎቹን ይከተሉ።\n \n ከአንድ "<b>"የAndroid ስልክ"</b>" ሆነው ወደ ቅንብሮች -&gt; አውታረ መረብ እና በይነመረብ -&gt; Wi-Fi -&gt; አንድ Wi-Fi ይምረጡ -&gt; የላቀ -&gt; መሣሪያን አክል ይሂዱና ከዚያ QR ኮዱን ይቃኙ።"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" QR ኮዱን ከሞባይል ስልክ ላይ በመቃኘት አንድ Wi-Fiን ይቀላቀሉ እና መመሪያዎቹን ይከተሉ።\n \n ከአንድ "<b>"Android ስልክ"</b>" ሆነው ወደ ቅንብሮች -&gt; አውታረ መረብ እና በይነመረብ -&gt; በይነመረብ -&gt; አንድ Wi-Fi ይምረጡ -&gt; መሣሪያን አክል ይሂዱ እና ከዚያ QR ኮዱን ይቃኙ።"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"ለመሰረዝ የተመለስ አዝራርን ይጫኑ"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"ከWi-Fi ጋር ለመገናኘት QR ኮድ"</string>
     <string name="share_thread_title" msgid="62095604026690777">"የተከታታይ የመግቢያ ማስረጃዎችን ከመሣሪያ ጋር ያጋሩ"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"የጀርባ ብርሀን-ከልነት"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"መግለጫ ጽሑፎች እንዲህ ነው የሚመስሉት"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"የጽሑፍ በርሃን-ከልነት"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"መስኮት አሳይ"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"የመግለጫ ጽሑፍ መስኮት ዳራ"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"የመስኮት ቀለም"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"የመስኮት ብርሃን ከልነት"</string>
     <string name="captions_style_0" msgid="169414884289770256">"ነጭ በጥቁር ላይ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"የፕሮግራም ውቅር"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"የይለፍ ቃላትን ተናገር"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"በሥርዓት የተሰናከሉ መተግበሪያዎች"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"የሚከተሉት መተግበሪያዎች በሥርዓቱ ውስጣዊ ማህደረ ትውስታ ላይ ከመጠን በላይ ጫና ስለሚፈጥሩ ተሰናክለዋል፣ ይህም በቲቪዎ ላይ አላስፈላጊ wear ሊያስከትል ይችላል። መተግበሪያዎችን እዚህ ዳግም ማንቃት ይችላሉ፣ ነገር ግን ችግሩ እንደገና ሊከሰት ይችላል።"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"የሚከተሉት መተግበሪያዎች በሥርዓቱ ውስጣዊ ማህደረ ትውስታ ላይ ከመጠን በላይ ጫና ስለሚፈጥሩ ተሰናክለዋል፦"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"በአሁኑ ጊዜ ምንም መተግበሪያዎች አልተሰናከሉም"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"የቲቪውን ውስጣዊ ማህደረ ትውስታ ከልክ በላይ ከመልበስ ለመጠበቅ አንዳንድ መተግበሪያዎች ሊሰናከሉ ይችላሉ።"</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"በአሁኑ ጊዜ ተሰናክሏል። ይህን መተግበሪያ እንደገና ለመጠቀም ያብሩ።"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"ሥርዓቱ መተግበሪያዎችን እንዲያሰናክል ይፍቀዱ"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"የቲቪውን ውስጣዊ ማህደረ ትውስታ ከልክ በላይ ከመልበስ ለመጠበቅ መተግበሪያዎችን በራስ-ሰር ያሰናክሉ።"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"የተመረጠ ፕሮግራም"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"የንግግር ፍጥነት"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"ናሙና አጫውት"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"የሚገኙ ምናባዊ ቁልፍ ሰሌዳዎች"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"የቁልፍ ሰሌዳዎችን ያቀናብሩ"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"አካላዊ ቁልፍ ሰሌዳ"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"የ<xliff:g id="IME_NAME">%1$s</xliff:g> አቀማመጥ"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"እንግሊዝኛ (አሜሪካ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"የተመረጠው ተጠቃሚ፦ <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"ራስ-ሰር፦ <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"የቁልፍ ሰሌዳ አቀማመጥን ይምረጡ"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ነባሪ"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"ለ<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> የቁልፍ ሰሌዳ አቀማመጥ ቅድመ ዕይታ"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"ተፈቅዷል"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"አይፈቀድም"</string>
     <string name="usage_access" msgid="3555037254084707746">"የመተግበሪያ አጠቃቀም ውሂብ"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"ሰርጦች፣ ውጫዊ ግብዓቶች"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"ሰርጦች"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"ውጫዊ ግቤቶች"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"ሥዕል፣ ማያ ገፅ፣ ድምፅ"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"ማሳያ፣ ማያ ገጽ፣ ድምፅ"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"ሥዕል"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"ማያ ገፅ"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"ድምፅ"</string>

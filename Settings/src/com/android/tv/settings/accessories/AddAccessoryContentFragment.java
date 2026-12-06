@@ -69,9 +69,17 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
     }
 
     private void updateExtraDescription() {
-        String extraDescription = getString(
-                R.string.accessories_add_bluetooth_inst_extra, BUTTON1_TOKEN, BUTTON2_TOKEN);
-        if (TextUtils.isEmpty(extraDescription) || getActivity() == null) {
+        Context context = getActivity();
+        if (context == null) {
+            return;
+        }
+
+        String extraDescription = isSingleButtonPairing(context)
+                ? getString(R.string.accessories_add_bluetooth_inst_extra_single)
+                : getString(
+                    R.string.accessories_add_bluetooth_inst_extra, BUTTON1_TOKEN, BUTTON2_TOKEN);
+
+        if (TextUtils.isEmpty(extraDescription)) {
             return;
         }
 
@@ -79,7 +87,7 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
         int indexOfBackButtonImage = extraDescription.indexOf(BUTTON1_TOKEN);
         DynamicDrawableSpan imageSpan =
                 new CenterAlignedDynamicDrawableSpan(
-                        getActivity(), R.drawable.pairing_button1_icon);
+                        context, R.drawable.pairing_button1_icon);
         if (indexOfBackButtonImage != -1) {
             builder.setSpan(
                     imageSpan,
@@ -91,7 +99,7 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
         int indexOfHomeButtonImage = extraDescription.indexOf(BUTTON2_TOKEN);
         DynamicDrawableSpan imageSpan2 =
                 new CenterAlignedDynamicDrawableSpan(
-                        getActivity(), R.drawable.pairing_button2_icon);
+                        context, R.drawable.pairing_button2_icon);
         if (indexOfHomeButtonImage != -1) {
             builder.setSpan(
                     imageSpan2,
@@ -110,15 +118,32 @@ public class AddAccessoryContentFragment extends ProgressDialogFragment {
         if (context == null) {
             return null;
         }
-        String mainDescription =
-                context.getResources().getString(R.string.accessories_add_bluetooth_inst_extra);
-        String button1 = context.getResources().getString(R.string.accessories_pairing_button1);
-        String button2 = context.getResources().getString(R.string.accessories_pairing_button2);
-        if (TextUtils.isEmpty(mainDescription) || TextUtils.isEmpty(button1)
-                || TextUtils.isEmpty(button2)) {
-            return null;
+
+        if (isSingleButtonPairing(context)) {
+            String mainDescription =
+                    context.getResources().getString(
+                        R.string.accessories_add_bluetooth_inst_extra_single);
+            if (TextUtils.isEmpty(mainDescription)) {
+                return null;
+            }
+            return mainDescription;
+        } else {
+            String mainDescription =
+                    context.getResources().getString(R.string.accessories_add_bluetooth_inst_extra);
+            String button1 = context.getResources().getString(R.string.accessories_pairing_button1);
+            String button2 = context.getResources().getString(R.string.accessories_pairing_button2);
+            if (TextUtils.isEmpty(mainDescription) || TextUtils.isEmpty(button1)
+                    || TextUtils.isEmpty(button2)) {
+                return null;
+            }
+            return context.getResources()
+                    .getString(R.string.accessories_add_bluetooth_inst_extra, button1, button2);
         }
-        return context.getResources()
-                .getString(R.string.accessories_add_bluetooth_inst_extra, button1, button2);
+    }
+
+    private static boolean isSingleButtonPairing(Context context) {
+        return context != null
+                && context.getResources().getBoolean(
+                        R.bool.config_single_button_bluetooth_pairing);
     }
 }

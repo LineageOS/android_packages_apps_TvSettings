@@ -6,6 +6,12 @@
             <size android:width="40dp" android:height="40dp" />
         </shape>
     </item>
+    <item android:state_hovered="true" android:state_enabled="true">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFFFF" />
+            <size android:width="40dp" android:height="40dp" />
+        </shape>
+    </item>
     <item>
         <shape android:shape="oval">
             <solid android:color="@android:color/transparent" />

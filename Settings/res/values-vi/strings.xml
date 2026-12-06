@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Chưa kết nối với mạng nào"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi đã bị tắt"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Rút dây nối Ethernet để sử dụng Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Bật Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Đã bị tắt do có kết nối Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Luôn quét"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Cho phép dịch vụ định vị và các ứng dụng khác của Google quét tìm mạng, ngay cả khi Wi-Fi bị tắt"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Luôn quét, Cho phép dịch vụ vị trí và các ứng dụng khác của Google quét tìm mạng, ngay cả khi Wi-Fi đang tắt"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Chưa có"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Địa chỉ MAC ngẫu nhiên"</string>
     <string name="title_ip_address" msgid="705842159484772807">"Địa chỉ IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"Địa chỉ IP của VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Nhập tên mạng Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Kết nối Internet"</string>
     <string name="connected" msgid="4981532275162345997">"Đã kết nối"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Xoá"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Xoá <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Thao tác này sẽ xóa thông tin được sử dụng để kết nối với mạng này, bao gồm mật khẩu đã lưu"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Kết nối với một mạng Wi-Fi bằng cách quét mã QR trên điện thoại di động rồi làm theo hướng dẫn.\n \n Trên "<b>"điện thoại Android"</b>", hãy chuyển đến phần Cài đặt -&gt; Mạng và Internet -&gt; Wi-Fi -&gt; Chọn Wi-Fi -&gt; Nâng cao -&gt; Thêm thiết bị rồi quét mã QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Kết nối với một mạng Wi-Fi bằng cách quét mã QR trên điện thoại di động rồi làm theo hướng dẫn.\n \n Trên "<b>"điện thoại Android"</b>", hãy chuyển đến phần Cài đặt -&gt; Mạng và Internet -&gt; Internet -&gt; Chọn Wi-Fi -&gt; Thêm thiết bị rồi quét mã QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Nhấn vào nút quay lại để hủy"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Mã QR để kết nối Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Chia sẻ thông tin đăng nhập mạng Thread với thiết bị"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Độ mờ của nền"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Phụ đề sẽ trông như thế này"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Độ mờ văn bản"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Hiển thị cửa sổ"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Nền cửa sổ phụ đề"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Màu cửa sổ"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Độ mờ của cửa sổ"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Chữ trắng trên nền đen"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Cấu hình công cụ"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Nói mật khẩu"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Hệ thống đã tắt các ứng dụng"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Hệ thống đã tắt các ứng dụng sau đây vì chúng gây áp lực quá mức lên bộ nhớ trong của hệ thống, điều này có thể khiến TV của bạn bị hao tổn không cần thiết. Bạn có thể bật lại các ứng dụng tại đây, nhưng vấn đề này có thể xảy ra lần nữa."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Các ứng dụng sau đây đã bị tắt do gây áp lực quá mức lên bộ nhớ trong của hệ thống:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Hiện không có ứng dụng nào bị tắt"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Bạn có thể tắt một số ứng dụng để bảo vệ bộ nhớ trong của TV khỏi bị hao tổn quá mức."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Hiện đang tắt. Hãy bật để tiếp tục sử dụng ứng dụng này."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Cho phép hệ thống tắt các ứng dụng"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Tự động tắt các ứng dụng để bảo vệ bộ nhớ trong của TV khỏi bị hao tổn quá mức."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Công cụ ưu tiên"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Tốc độ lời nói"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Phát mẫu"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Bàn phím ảo có sẵn"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Quản lý bàn phím"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Bàn phím vật lý"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Bố cục <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Tiếng Anh (Mỹ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Người dùng đã chọn: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Tự động: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Chọn bố cục bàn phím"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Mặc định"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Bản xem trước bố cục bàn phím cho <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Được phép"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Không được phép"</string>
     <string name="usage_access" msgid="3555037254084707746">"Dữ liệu mức sử dụng ứng dụng"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kênh, nguồn đầu vào bên ngoài"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kênh"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Nguồn đầu vào bên ngoài"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Hình ảnh, màn hình và âm thanh"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Chế độ hiển thị, màn hình, âm thanh"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Hình ảnh"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Màn hình"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Âm thanh"</string>

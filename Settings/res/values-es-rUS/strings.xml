@@ -63,7 +63,7 @@
     <string name="privacy_device_settings_category" msgid="5018334603278648524">"Configuración del dispositivo"</string>
     <string name="privacy_account_settings_category" msgid="5786591549945777400">"Configuración de la cuenta"</string>
     <string name="privacy_device_lock_settings_title" msgid="2859882209591786575">"Bloqueo del dispositivo"</string>
-    <string name="privacy_assistant_settings_title" msgid="7733038236847179927">"Asistente de voz"</string>
+    <string name="privacy_assistant_settings_title" msgid="7733038236847179927">"Asistente por voz"</string>
     <string name="privacy_purchases_settings_title" msgid="6490965297061569673">"Pago y compras"</string>
     <string name="privacy_app_settings_category" msgid="858250971978879266">"Configuración de apps"</string>
     <string name="privacy_category_summary" msgid="3534434883380511043">"Ubicación, Uso y Diagnóstico, Anuncios"</string>
@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"No se estableció conexión con ninguna red"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"La conexión Wi-Fi está desactivada"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Desconecta el Ethernet para usar Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Habilitar Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Inhabilitado cuando Ethernet está conectado"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Búsqueda siempre disponible"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Permite que los servicios de ubicación y otras apps de Google busquen redes aunque la conexión Wi-Fi esté desactivada."</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Búsqueda siempre disponible: Permite que los servicios de ubicación y otras apps de Google busquen redes, incluso si la conexión Wi-Fi está desactivada."</string>
@@ -210,7 +212,7 @@
     <string name="match_content_frame_rate_non_seamless_summary" msgid="6831699459487130055">"Si la app lo solicita, el dispositivo hará coincidir la velocidad de fotogramas resultante con la original del contenido, lo que puede provocar que la pantalla quede en blanco por un segundo al salir o ingresar a una reproducción de video."</string>
     <string name="match_content_frame_rate_never" msgid="1678354793095148423">"Nunca"</string>
     <string name="match_content_frame_rate_never_summary" msgid="742977618080396095">"Aunque la app lo solicite, el dispositivo nunca hará coincidir la velocidad de fotogramas resultante con la original del contenido que estás mirando."</string>
-    <string name="font_scale_settings_title" msgid="4114019544800225980">"Ajuste de texto"</string>
+    <string name="font_scale_settings_title" msgid="4114019544800225980">"Escalamiento de texto"</string>
     <string name="font_scale_item_detail" msgid="1558315053348778805">"Escalar al <xliff:g id="SCALE">%1$d</xliff:g>%%"</string>
     <string name="font_scale_sample_text_title" msgid="5239266611413037261">"Texto de muestra"</string>
     <string name="font_scale_preview_text_title" msgid="8056182208511371119">"El maravilloso mago de Oz"</string>
@@ -286,7 +288,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Accesorios"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Control remoto"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"Configuración del control remoto"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Configurar botones del control remoto"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Configura los botones del control remoto"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"Controla el volumen, el encendido y la entrada en TVs, receptores y barras de sonido"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"Conectar"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"Conectar a %1$s"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"No disponible"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Dirección MAC aleatoria"</string>
     <string name="title_ip_address" msgid="705842159484772807">"Dirección IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"Dirección IP de VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Ingresa el nombre de la red Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Conexión a Internet"</string>
     <string name="connected" msgid="4981532275162345997">"Conectado"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Olvidar"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"¿Quieres borrar <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Esto borrará los datos que se usan para conectarse a la red, incluida la contraseña guardada."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Únete a una red Wi-Fi escaneando el código QR en tu teléfono celular y siguiendo las instrucciones.\n \n Desde un "<b>"teléfono Android"</b>" ve a Configuración -&gt; Redes e Internet -&gt; Wi-Fi -&gt; Seleccionar red Wi-Fi -&gt; Avanzada -&gt; Agregar dispositivo y escanear código QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Para conectarte a una red Wi-Fi, escanea el código QR con un teléfono celular y sigue las instrucciones.\n \n Desde un "<b>"teléfono Android"</b>", ve a Configuración -&gt; Internet y redes -&gt; Internet -&gt; elige una red Wi-Fi -&gt; agrega el dispositivo y luego escanea el código QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Presiona el botón Atrás para cancelar"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Código QR para conectarse a Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Compartir credenciales de Thread con el dispositivo"</string>
@@ -651,12 +654,12 @@
     <string name="system_auto_date_time" msgid="8458199433555868708">"Fecha y hora automáticas"</string>
   <string-array name="auto_date_time_entries">
     <item msgid="8119837829162871025">"Usar la hora proporcionada por la red"</item>
-    <item msgid="369146066143710034">"Desactivar"</item>
+    <item msgid="369146066143710034">"Desactivado"</item>
   </string-array>
   <string-array name="auto_date_time_ts_entries">
     <item msgid="1010003447137304123">"Usar la hora proporcionada por la red"</item>
     <item msgid="5645263357181875427">"Usar hora del dispositivo de transmisión"</item>
-    <item msgid="5501503537181350884">"Desactivar"</item>
+    <item msgid="5501503537181350884">"Desactivado"</item>
   </string-array>
     <string name="sensor_toggle_description" msgid="7415801459994303159">"Para todas las apps y servicios"</string>
     <string name="recently_accessed_by_category" msgid="6841705864715653428">"Accesos recientes:"</string>
@@ -727,7 +730,7 @@
     <string name="bounce_key_timing_one_second_title" msgid="6735859672558014764">"Intervalo: 1 segundo"</string>
     <string name="bounce_key_timing_one_second_description" msgid="8081507577181702545">"Ajusta el intervalo de tiempo a 1 segundo para que se ignoren las presiones repetidas"</string>
     <string name="bounce_key_timing_two_second_title" msgid="8302518230221066238">"Tiempo: 2 segundos"</string>
-    <string name="bounce_key_timing_two_second_description" msgid="15724682361848243">"Ajusta el intervalo de tiempo a 2 segundos para que se ignoren las pulsaciones repetidas"</string>
+    <string name="bounce_key_timing_two_second_description" msgid="15724682361848243">"Ajusta el intervalo de tiempo a 2 segundos para que se ignoren las presiones repetidas"</string>
     <string name="accessibility_color_correction" msgid="6765093204922184119">"Corrección de colores"</string>
     <string name="color_correction_usage" msgid="4160611639548748657">"Usar corrección de colores"</string>
     <string name="color_correction_color_mode" msgid="5081377780734779169">"Modo de color"</string>
@@ -762,11 +765,11 @@
     <string name="accessibility_key_repeat_delay_summary" msgid="1285871520625842138">"Modifica la demora antes de la repetición de teclas"</string>
     <string name="accessibility_key_repeat" msgid="2883843620765652931">"Repetición de teclas"</string>
     <string name="accessibility_delay_before_repeat" msgid="2090040450091150466">"Tiempo hasta la repetición"</string>
-    <string name="accessibility_delay_before_repeat_summary" msgid="7889272629294523770">"Personaliza el tiempo que puedes mantener presionado un botón antes de comenzar la repetir"</string>
-    <string name="accessibility_delay_before_repeat_detailed" msgid="5855212602097866850">"Personaliza la duración de la acción de mantener presionado un botón que comienza la repetición"</string>
+    <string name="accessibility_delay_before_repeat_summary" msgid="7889272629294523770">"Personaliza el tiempo que puedes mantener presionado un botón antes de comenzar la repetición"</string>
+    <string name="accessibility_delay_before_repeat_detailed" msgid="5855212602097866850">"Personaliza cuánto tiempo debes mantener presionado un botón antes de que comience a repetirse"</string>
     <string name="accessibility_repeat_rate" msgid="7021902189827133568">"Frecuencia de repetición"</string>
     <string name="accessibility_repeat_rate_summary" msgid="3583246887327117521">"Establece la rapidez con la que se ingresan los caracteres repetidos cuando se mantiene presionada una tecla"</string>
-    <string name="accessibility_key_repeat_info" msgid="6966835128389755237">"Predeterminada"</string>
+    <string name="accessibility_key_repeat_info" msgid="6966835128389755237">"Predeterminado"</string>
     <string name="accessibility_repeat_rate_info_summary" msgid="6481063957245411995">"Controla la rapidez con la que se repite el botón después del retraso inicial"</string>
     <string name="accessibility_captions" msgid="3411554568812306549">"Subtítulos"</string>
     <string name="accessibility_captions_description" msgid="3827820027578548160">"Configuración del texto de subtítulos opcionales superpuestos en el video"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Opacidad del fondo"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Así se verán los subtítulos"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Opacidad del texto"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Mostrar ventana"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Fondo de la ventana de subtítulos"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Color de la ventana"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Opacidad de la ventana"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Blanco sobre negro"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuración del motor"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Decir contraseñas"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps inhabilitadas por el sistema"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Se inhabilitaron las siguientes apps porque ejercían una presión excesiva sobre la memoria interna del sistema, lo que puede causar un desgaste innecesario en la TV. Puedes volver a habilitar las apps aquí, pero es posible que el problema vuelva a ocurrir."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Se inhabilitaron las siguientes apps porque consumían demasiada memoria interna del sistema:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"No hay apps inhabilitadas en este momento"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Se pueden inhabilitar algunas apps para proteger la memoria interna de la TV del desgaste excesivo."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Inhabilitada actualmente. Actívala para volver a usar la app."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Permitir que el sistema inhabilite apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Inhabilita automáticamente las apps para proteger la memoria interna de la TV del desgaste excesivo."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Motor preferido"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Velocidad de habla"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproducir una muestra"</string>
@@ -1044,7 +1048,7 @@
     <string name="device_energy_saver_disable_allow_turning_screen_off_title" msgid="1468097048101593731">"Inhabilitar ahorro de energía"</string>
     <string name="device_energy_saver_disable_allow_turning_screen_off_text" msgid="6334963903866002164">"Confirma para evitar que la pantalla se apague mientras está en uso, lo que puede aumentar el consumo de energía."</string>
     <string name="device_energy_saver_sleep_timeout" msgid="1841900768718452039">"Cuando entre en inactividad"</string>
-    <string name="device_energy_saver_attentive_timeout" msgid="3649486668821348087">"Cuando esté mirando"</string>
+    <string name="device_energy_saver_attentive_timeout" msgid="3649486668821348087">"Cuando se esté viendo"</string>
     <string name="device_energy_saver_category_title" msgid="170076161677525986">"Apagar automáticamente"</string>
     <string name="device_energy_saver_sleep_timeout_dialog_title" msgid="6588352532253294558">"Apagar automáticamente cuando se detecta inactividad"</string>
     <string name="device_energy_saver_attentive_timeout_dialog_title" msgid="3273988875711109352">"Apagar automáticamente cuando se está viendo"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teclados virtuales disponibles"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Administrar teclados"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Teclado físico"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Diseño de <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Inglés (EE.UU.)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Seleccionado por el usuario: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automático: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Elige el diseño de teclado"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Predeterminada"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Vista previa del diseño del teclado para <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Permitido"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"No permitido"</string>
     <string name="usage_access" msgid="3555037254084707746">"Datos de uso de apps"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Canales y entradas externas"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Canales"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Entradas externas"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Imagen, pantalla y sonido"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Pantalla, sonido"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Imagen"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Pantalla"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Sonido"</string>

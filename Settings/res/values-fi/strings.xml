@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Ei verkkoyhteyttä"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi ei ole käytössä."</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Irrota Ethernet, jotta voit käyttää Wi-Fiä"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ota Ethernet käyttöön"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Poistettu käytöstä, kun Ethernet-yhteys on muodostettu"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Haku aina käytössä"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Anna Googlen sijaintipalvelun ja muiden sovellusten hakea verkkoja, vaikka Wi-Fi-yhteys olisi pois käytöstä."</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Haku aina käytössä. Anna Googlen sijaintipalvelun ja muiden sovellusten hakea verkkoja, vaikka Wi-Fi-yhteys olisi poissa päältä."</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Ei käytettävissä"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Satunnaistettu MAC-osoite"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-osoite"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN:n IP-osoite"</string>
     <string name="title_ssid" msgid="255328048344188682">"Lisää Wi-Fi-verkon nimi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetyhteys"</string>
     <string name="connected" msgid="4981532275162345997">"Yhdistetty"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Unohda"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Unohdetaanko <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Tämä valinta tyhjentää kaikki tämän verkon kirjautumistiedot, myös tallennetun salasanan"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Liity Wi-Fi-verkkoon skannaamalla QR-koodi puhelimella ja seuraamalla ohjeita.\n \n "<b>"Android-puhelimella:"</b>" Valitse Asetukset -&gt; Verkko ja internet -&gt; Wi-Fi -&gt; valitse Wi-Fi-verkko -&gt; Lisäasetukset -&gt; lisää laite ja skannaa QR-koodi."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Liity Wi-Fi-verkkoon skannaamalla QR-koodi puhelimella ja seuraamalla ohjeita.\n \n "<b>"Android-puhelimella:"</b>" Valitse Asetukset -&gt; Verkko ja internet -&gt; Internet -&gt; valitse Wi-Fi-verkko -&gt; Lisää laite ja skannaa QR-koodi."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Peru painamalla Takaisin-painiketta"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-koodi Wi-Fi-verkkoon yhdistämistä varten"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Jaa Thread-kirjautumistiedot laitteelle"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Taustan läpinäkyvyys"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Tekstitys näyttää tältä"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Tekstin läpinäkyvyys"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Näytä ikkuna"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Tekstitysikkunan tausta"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Ikkunan väri"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Ikkunan läpinäkyvyys"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Valkoinen mustalla"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Moottorin määrittäminen"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Puhu salasanat"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Järjestelmän käytöstä poistamat sovellukset"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Seuraavat sovellukset on poistettu käytöstä, koska ne kuormittivat liikaa järjestelmän sisäistä muistia. Tämä voi kuluttaa television muistia tarpeettomasti. Voit ottaa sovellukset uudelleen käyttöön täällä, mutta ongelma voi ilmetä uudelleen."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Seuraavat sovellukset on poistettu käytöstä, koska ne kuormittivat liikaa järjestelmän sisäistä muistia:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ei käytöstä poistettuja sovelluksia"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Jotkin sovellukset voidaan poistaa käytöstä, jotta television sisäinen muisti ei kulu liikaa."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Ei tällä hetkellä käytössä. Laita päälle, jos haluat käyttää tätä sovellusta uudelleen."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Salli järjestelmän poistaa sovelluksia käytöstä"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Poista sovellukset automaattisesti käytöstä, jotta television sisäinen muisti ei kulu liikaa."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Ensisijainen moottori"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Puheen nopeus"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Toista näyte"</string>
@@ -917,7 +921,7 @@
     <string name="tts_rate_normal" msgid="3631458247079252628">"Normaali"</string>
     <string name="tts_rate_fast" msgid="5723868816257531421">"Nopea"</string>
     <string name="tts_rate_very_fast" msgid="7756663146626103952">"Hyvin nopea"</string>
-    <string name="title_settings" msgid="4269159454024305758">"Asetukset: <xliff:g id="NAME">%1$s</xliff:g>"</string>
+    <string name="title_settings" msgid="4269159454024305758">"<xliff:g id="NAME">%1$s</xliff:g>-asetukset"</string>
     <string name="title_current_keyboard" msgid="891238509164879851">"Nykyinen näppäimistö"</string>
     <string name="title_configure" msgid="846802387014612210">"Asetukset"</string>
     <string name="desc_configure_keyboard" msgid="3474279140150468141">"Näppäimistöasetukset"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Käytettävissä olevat virtuaaliset näppäimistöt"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Näppäimistöjen hallinnointi"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fyysinen näppäimistö"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Asettelu: <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"englanti (Yhdysvallat)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Käyttäjän valitsema: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automaattinen: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Valitse näppäimistöasettelu"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Oletus"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Näppäimistön asettelun esikatselu: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Sallittu"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ei sallittu"</string>
     <string name="usage_access" msgid="3555037254084707746">"Sovelluksen käyttödata"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanavat, ulkoiset tulot"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanavat"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Ulkoiset tulot"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Kuva, näyttö, ääni"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Näkymä, näyttö, ääni"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Kuva"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Näyttö"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Ääni"</string>

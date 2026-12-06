@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"ບໍ່ໄດ້ເຊື່ອມຕໍ່ເຄືອຂ່າຍ"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"ປິດ Wi-Fi ແລ້ວ"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"ຖອດປລັກອີເທີເນັດເພື່ອໃຊ້ Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"ເປີດການນຳໃຊ້ອີເທີເນັດ"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"ປິດການນຳໃຊ້ເມື່ອເຊື່ອມຕໍ່ອີເທີເນັດ"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"ມີ​ການ​ສະ​ແກນ​ຢູ່​ສະ​ເໝີ"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"ໃຫ້ບໍລິການສະຖານທີ່ຂອງ Google ແລະ ແອັບອື່ນໆສະແກນເຄືອຂ່າຍໄດ້, ເຖິງແມ່ນວ່າ Wi-Fi ຈະປິດກໍຕາມ"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"ສາມາດສະແກນໄດ້ທຸກເມື່ອ, ໃຫ້ບໍລິການສະຖານທີ່ຂອງ Google ແລະ ແອັບອື່ນໆສະແກນຫາເຄືອຂ່າຍ, ເຖິງແມ່ນວ່າຈະປິດ Wi-Fi ຢູ່ກໍຕາມ"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"ບໍ່ມີຂໍ້ມູນ"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"MAC ແບບສຸ່ມ"</string>
     <string name="title_ip_address" msgid="705842159484772807">"ທີ່ຢູ່ IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"ທີ່ຢູ່ IP ຂອງ VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"ໃສ່​ຊື່​ຂອງ​ເຄືອ​ຂ່າຍ Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"​ການ​ເຊື່ອມ​ຕໍ່​ອິນ​ເຕີ​ເນັດ"</string>
     <string name="connected" msgid="4981532275162345997">"ເຊື່ອມ​ຕໍ່ແລ້ວ"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"ລືມ"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"ລືມ <xliff:g id="SSID">%1$s</xliff:g> ບໍ?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"ນີ້​ຈະ​ເປັນ​ການ​ລຶບ​ລ້າງ​ຂໍ້ມູນທີ່​ໃຊ້ໃນ​ການເຊື່ອມ​ຕໍ່ກັບ​ເຄືອ​ຂ່າຍນີ້, ຮວມ​ທັງລະ​ຫັດຜ່ານ​ທີ່ບັນ​ທຶກໄວ້."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" ເຂົ້າຮ່ວມ Wi-Fi ໂດຍການສະແກນລະຫັດ QR ຈາກໂທລະສັບມືຖືແລ້ວເຮັດຕາມຄຳແນະນຳ.\n \n ຈາກ "<b>"ໂທລະສັບ Android"</b>" ໃຫ້ເຂົ້າໄປການຕັ້ງຄ່າ -&gt; ເຄືອຂ່າຍ ແລະ ອິນເຕີເນັດ -&gt; Wi-Fi -&gt; ເລືອກ Wi-Fi -&gt; ຂັ້ນສູງ -&gt; ເພີ່ມອຸປະກອນແລ້ວສະແກນລະຫັດ QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" ເຂົ້າຮ່ວມ Wi-Fi ໂດຍສະແກນລະຫັດ QR ຈາກໂທລະສັບມືຖືແລ້ວເຮັດຕາມຄຳແນະນຳ.\n \n ຈາກ "<b>"ໂທລະສັບ Android"</b>" ໃຫ້ເຂົ້າໄປການຕັ້ງຄ່າ -&gt; ເຄືອຂ່າຍ ແລະ ອິນເຕີເນັດ -&gt; ອິນເຕີເນັດ -&gt; ເລືອກ Wi-Fi -&gt; ເພີ່ມອຸປະກອນແລ້ວສະແກນລະຫັດ QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"ກົດປຸ່ມກັບຄືນເພື່ອຍົກເລີກ"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"ລະຫັດ QR ສຳລັບການເຊື່ອມຕໍ່ Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"ແບ່ງປັນຂໍ້ມູນການເຂົ້າສູ່ລະບົບ Thread ກັບອຸປະກອນ"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"​ຄວາມ​ໂປ່ງ​ແສງ​ຂອງ​ພື້ນຫຼັງ"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"​ຄຳ​ບັນ​ຍາຍ​ຈະ​ເປັນ​ແບບ​ນີ້"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"ຄວາມໂປ່ງແສງຂອງຂໍ້ຄວາມ"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"ສະແດງໜ້າຈໍ"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"ພື້ນຫຼັງໜ້າຈໍຄຳບັນຍາຍ"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"ສີຂອງໜ້າຈໍ"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"ຄວາມ​ເຂັ້ມ​ຂອງ​ສີ​ໜ້າຈໍ"</string>
     <string name="captions_style_0" msgid="169414884289770256">"ສີຂາວພື້ນດຳ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"ການ​ປັບ​ຕັ້ງ​ເຄື່ອງ​ຈັກ"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"ອ່ານ​ລະຫັດຜ່ານ​ເປັນ​​ສຽງ"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"ແອັບທີ່ລະບົບປິດການນຳໃຊ້"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"ແອັບຕໍ່ໄປນີ້ຖືກປິດການນຳໃຊ້ເນື່ອງຈາກແອັບເຮັດໃຫ້ໜ່ວຍຄວາມຈຳພາຍໃນຂອງລະບົບເຮັດວຽກໜັກເກີນໄປ, ເຊິ່ງອາດເຮັດໃຫ້ໂທລະທັດຂອງທ່ານເສື່ອມສະພາບໂດຍບໍ່ຈຳເປັນ. ທ່ານສາມາດເປີດການນຳໃຊ້ແອັບຄືນໃໝ່ໄດ້ຢູ່ບ່ອນນີ້, ແຕ່ບັນຫາອາດເກີດຂຶ້ນອີກຄັ້ງ."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"ແອັບຕໍ່ໄປນີ້ຖືກປິດການນຳໃຊ້ເນື່ອງຈາກແອັບເຮັດໃຫ້ໜ່ວຍຄວາມຈຳພາຍໃນຂອງລະບົບເຮັດວຽກໜັກເກີນໄປ:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"ບໍ່ມີແອັບທີ່ປິດການນຳໃຊ້ຢູ່ໃນຕອນນີ້"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"ທ່ານປິດການນຳໃຊ້ບາງແອັບໄດ້ເພື່ອປົກປ້ອງໜ່ວຍຄວາມຈຳພາຍໃນຂອງໂທລະທັດຈາກການນຳໃຊ້ຫຼາຍເກີນໄປ."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"ປັດຈຸບັນປິດການນຳໃຊ້ຢູ່. ເປີດເພື່ອໃຊ້ແອັບນີ້ອີກຄັ້ງ."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"ອະນຸຍາດໃຫ້ລະບົບປິດການນຳໃຊ້ແອັບ"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"ປິດການນຳໃຊ້ແອັບໂດຍອັດຕະໂນມັດເພື່ອປົກປ້ອງໜ່ວຍຄວາມຈຳພາຍໃນຂອງໂທລະທັດຈາກການນຳໃຊ້ຫຼາຍເກີນໄປ."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"ລະບົບ​ທີ່​ຕ້ອງການ"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"ອັດຕາການເວົ້າ"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"ຫຼິ້ນ​ຕົວ​ຢ່າງ"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"ແປ້ນພິມສະເໝືອນທີ່ສາມາດໃຊ້ໄດ້"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"ຈັດການແປ້ນພິມ"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"ແປ້ນພິມພາຍນອກ"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"ໂຄງຮ່າງ <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"ອັງກິດ (ສະຫະລັດອາເມລິກາ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"ຜູ້ໃຊ້ໄດ້ເລືອກ: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"ອັດຕະໂນມັດ: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"ເລືອກຮູບແບບແປ້ນພິມ"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ຄ່າເລີ່ມຕົ້ນ"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"ຕົວຢ່າງໂຄງຮ່າງແປ້ນພິມສຳລັບ <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"ອະນຸຍາດແລ້ວ"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"ບໍ່ອະນຸຍາດ"</string>
     <string name="usage_access" msgid="3555037254084707746">"ຂໍ້ມູນການນຳໃຊ້ແອັບ"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"ຊ່ອງ, ອິນພຸດພາຍນອກ"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"ຊ່ອງ"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"ອິນພຸດພາຍນອກ"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"ຮູບ, ໜ້າຈໍ, ສຽງ"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"ການສະແດງຜົນ, ໜ້າຈໍ, ສຽງ"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"ຮູບ"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"ໜ້າຈໍ"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"ສຽງ"</string>

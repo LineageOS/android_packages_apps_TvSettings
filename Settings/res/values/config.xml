@@ -63,6 +63,9 @@
         be able to turn it back on and have to perform FDR. -->
     <bool name="show_bluetooth_toggle">false</bool>
 
+    <!-- Whether to use single-button Bluetooth device pairing instructions. -->
+    <bool name="config_single_button_bluetooth_pairing" translatable="false">false</bool>
+
     <!-- The key code for the custom button. Default is 313 (KEYCODE_MACRO_1). -->
     <integer name="config_custom_button_key_code">313</integer>
 
@@ -271,4 +274,35 @@
         <item>50</item>   <!-- Represents 0.5 -->
         <item>80</item>   <!-- Represents 0.8 -->
     </integer-array>
+
+    <!-- Show native resolution fragment -->
+    <bool name="config_custom_show_native_resolution_fragment">true</bool>
+
+    <!-- A string array representing slices hosted by LauncherX that should have extra setting
+         slices appended or prepended to them.
+         This configuration allows OEMs/vendors to append or prepend their custom settings to
+         LauncherX slices independently of the Android OS version.
+
+         Syntax:
+         - To prepend: "original_slice_uri<addition_slice_uri"
+         - To append: "original_slice_uri|addition_slice_uri"
+
+         Example:
+         <string-array name="slice_additions" translatable="false">
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/help_and_feedback_slice_uri&lt;content://com.vendor.slices/custom_help_slice_uri</item>
+             <item>content://com.google.android.apps.tv.launcherx.sliceprovider/about_device_slice_uri|content://com.vendor.slices/custom_about_slice_uri</item>
+         </string-array>
+    -->
+    <!-- Logging broadcast package. If empty or not set, no broadcast will be sent. -->
+    <string name="config_loggingBroadcastPackage" translatable="false"></string>
+
+    <!-- Logging broadcast action. If empty or not set, no broadcast will be sent. -->
+    <string name="config_loggingBroadcastAction" translatable="false"></string>
+
+    <!-- Whether to move TvSettings task to back when launching Display & Sound intent action -->
+    <bool name="config_move_display_sound_task_to_back">false</bool>
+
+    <!-- Whether the HDMI-CEC settings preference is visible by default. -->
+    <bool name="config_show_cec_settings_default">false</bool>
 </resources>
+

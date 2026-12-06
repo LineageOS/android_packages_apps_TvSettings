@@ -16,6 +16,9 @@
 
 package com.android.tv.settings.connectivity;
 
+import static android.os.UserManager.DISALLOW_ADD_WIFI_CONFIG;
+import static android.os.UserManager.DISALLOW_CONFIG_WIFI;
+
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_CLASSIC;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_TWO_PANEL;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_VENDOR;
@@ -31,14 +34,15 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Icon;
 import android.net.ConnectivityManager;
+import android.net.EthernetManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.os.SystemProperties;
-import android.os.UserManager;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.view.View;
 
@@ -55,7 +59,6 @@ import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreference;
 import androidx.preference.TwoStatePreference;
 
-import com.android.settingslib.RestrictedPreference;
 import com.android.tv.settings.FullScreenConfirmationActivity;
 import com.android.tv.settings.MainFragment;
 import com.android.tv.settings.R;
@@ -69,6 +72,7 @@ import com.android.tv.settings.device.eco.EnergyModesHelper;
 import com.android.tv.settings.device.eco.EnergyModesHelper.EnergyMode;
 import com.android.tv.settings.library.network.AccessPoint;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.util.SliceUtils;
 import com.android.tv.settings.widget.AccessPointPreference;
 import com.android.tv.settings.widget.CustomContentDescriptionSwitchPreference;
@@ -79,6 +83,7 @@ import com.android.tv.twopanelsettings.slices.compat.Slice;
 import com.android.wifitrackerlib.WifiEntry;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -90,6 +95,7 @@ import java.util.Set;
  * Fragment for controlling network connectivity
  */
 @Keep
+@DirectOpenable
 public class NetworkFragment extends SettingsPreferenceFragment implements
         ConnectivityListener.Listener, ConnectivityListener.WifiNetworkListener,
         AccessPoint.AccessPointListener, SliceShard.Callbacks {
@@ -103,12 +109,19 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private static final String KEY_WIFI_ADD_EASYCONNECT = "wifi_add_easyconnect";
     private static final String KEY_WIFI_ALWAYS_SCAN = "wifi_always_scan";
     private static final String KEY_ETHERNET = "ethernet";
+    private static final String KEY_ETHERNET_ENABLE = "ethernet_enable";
+    public static final String ETHERNET_SHARED_PREFS = "ethernet_settings";
+    public static final String ETHERNET_ENABLED_KEY = "ethernet_enabled";
     private static final String KEY_WIFI_THREAD_NETWORK = "wifi_thread_network";
     private static final String KEY_SHARE_THREAD_NETWORK = "share_thread_network";
     private static final String KEY_ETHERNET_STATUS = "ethernet_status";
     private static final String KEY_ETHERNET_PROXY = "ethernet_proxy";
     private static final String KEY_ETHERNET_DHCP = "ethernet_dhcp";
+    private static final String KEY_ETHERNET_VPN_IP_ADDRESS = "ethernet_vpn_ip_address";
     private static final String KEY_NETWORK_DIAGNOSTICS = "network_diagnostics";
+
+    private static final List<String> ADD_WIFI_RESTRICTIONS =
+            Arrays.asList(DISALLOW_CONFIG_WIFI, DISALLOW_ADD_WIFI_CONFIG);
 
     private static final int INITIAL_UPDATE_DELAY = 500;
 
@@ -116,6 +129,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             "com.android.tv.settings.network.NETWORK_DIAGNOSTICS";
     private static final String NETWORK_HOOK_RESTRICT_WIFI_ACTION =
             "com.android.tv.settings.HOOK_RESTRICT_WIFI_FOR_ERP";
+    private static final String NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION =
+            "com.android.tv.settings.HOOK_UNCONNECTED_WIFI_CLICK";
 
     private final Preference.OnPreferenceChangeListener mThreadNetworkPreferenceChangeListener =
             new Preference.OnPreferenceChangeListener() {
@@ -198,15 +213,19 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private TwoStatePreference mEnableWifiPref;
     private CollapsibleCategory mWifiNetworksCategory;
     private Preference mCollapsePref;
-    private RestrictedPreference mAddPref;
-    private RestrictedPreference mAddEasyConnectPref;
+    private Preference mAddPref;
+    private Preference mAddEasyConnectPref;
+    private RestrictedPreferenceAdapter<Preference> mAddPrefAdapter;
+    private RestrictedPreferenceAdapter<Preference> mAddEasyConnectPrefAdapter;
     private TwoStatePreference mAlwaysScan;
     private PreferenceCategory mEthernetCategory;
+    private TwoStatePreference mEnableEthernetPref;
     private TwoStatePreference mThreadNetworkPref;
     private Preference mShareThreadNetworkPref;
     private Preference mEthernetStatusPref;
     private Preference mEthernetProxyPref;
     private Preference mEthernetDhcpPref;
+    private Preference mEthernetVpnIpAddressPref;
     private Map<WifiEntry, RestrictedPreferenceAdapter<TvAccessPointPreference>> mPrefMap =
             Collections.emptyMap();
 
@@ -229,6 +248,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
     private final List<AccessPoint> mCurrentAccessPoints = new ArrayList<>();
 
     private ActivityResultLauncher<Intent> mRestrictWifiHookLauncher;
+    private ActivityResultLauncher<Intent> mUnconnectedWifiClickHookLauncher;
+    private AccessPoint mPendingAccessPointToConnect;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -256,6 +277,16 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 updateWifiEnable();
             }
         });
+        mUnconnectedWifiClickHookLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        if (mPendingAccessPointToConnect != null) {
+                            connectToAccessPoint(mPendingAccessPointToConnect);
+                        }
+                    }
+                    mPendingAccessPointToConnect = null;
+                });
         super.onCreate(savedInstanceState);
     }
 
@@ -355,16 +386,34 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         mEnableWifiPref = (TwoStatePreference) findPreference(KEY_WIFI_ENABLE);
         mWifiNetworksCategory = (CollapsibleCategory) findPreference(KEY_WIFI_LIST);
         mCollapsePref = findPreference(KEY_WIFI_COLLAPSE);
-        mAddPref = (RestrictedPreference) findPreference(KEY_WIFI_ADD);
-        mAddEasyConnectPref = (RestrictedPreference) findPreference(KEY_WIFI_ADD_EASYCONNECT);
+        mAddPref = findPreference(KEY_WIFI_ADD);
+        if (mAddPref != null) {
+            mAddPrefAdapter = new RestrictedPreferenceAdapter<>(getContext(), mAddPref,
+                    ADD_WIFI_RESTRICTIONS);
+            mAddPrefAdapter.updatePreference();
+        }
+        mAddEasyConnectPref = findPreference(KEY_WIFI_ADD_EASYCONNECT);
+        if (mAddEasyConnectPref != null) {
+            mAddEasyConnectPrefAdapter = new RestrictedPreferenceAdapter<>(getContext(),
+                    mAddEasyConnectPref, ADD_WIFI_RESTRICTIONS);
+            mAddEasyConnectPrefAdapter.updatePreference();
+        }
         mAlwaysScan = (TwoStatePreference) findPreference(KEY_WIFI_ALWAYS_SCAN);
         mThreadNetworkPref = (SwitchPreference) findPreference(KEY_WIFI_THREAD_NETWORK);
         mShareThreadNetworkPref = findPreference(KEY_SHARE_THREAD_NETWORK);
 
         mEthernetCategory = (PreferenceCategory) findPreference(KEY_ETHERNET);
+        mEnableEthernetPref = (TwoStatePreference) findPreference(KEY_ETHERNET_ENABLE);
+        if (mEnableEthernetPref != null) {
+            boolean ethernetEnabled = getContext()
+                    .getSharedPreferences(ETHERNET_SHARED_PREFS, Context.MODE_PRIVATE)
+                    .getBoolean(ETHERNET_ENABLED_KEY, true);
+            mEnableEthernetPref.setChecked(ethernetEnabled);
+        }
         mEthernetStatusPref = findPreference(KEY_ETHERNET_STATUS);
         mEthernetProxyPref = findPreference(KEY_ETHERNET_PROXY);
         mEthernetDhcpPref = findPreference(KEY_ETHERNET_DHCP);
+        mEthernetVpnIpAddressPref = findPreference(KEY_ETHERNET_VPN_IP_ADDRESS);
 
         if (!mIsWifiHardwarePresent) {
             mEnableWifiPref.setVisible(false);
@@ -380,27 +429,16 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             networkDiagnosticsPref.setVisible(false);
         }
 
-        final UserManager userManager = UserManager.get(requireContext());
-
-        mAddPref.checkRestrictionAndSetDisabled(UserManager.DISALLOW_CONFIG_WIFI);
-        mAddEasyConnectPref.checkRestrictionAndSetDisabled(UserManager.DISALLOW_CONFIG_WIFI);
-
-        if (!mAddPref.isDisabledByAdmin()) {
-            mAddPref.checkRestrictionAndSetDisabled(UserManager.DISALLOW_ADD_WIFI_CONFIG);
-            mAddEasyConnectPref.checkRestrictionAndSetDisabled(
-                    UserManager.DISALLOW_ADD_WIFI_CONFIG);
-        }
-
-        if (userManager.hasUserRestriction(UserManager.DISALLOW_CONFIG_WIFI)
-                || userManager.hasUserRestriction(UserManager.DISALLOW_ADD_WIFI_CONFIG)) {
-            mAddPref.setFragment(null);
-            mAddEasyConnectPref.setFragment(null);
-
-            if (!mAddPref.isDisabledByAdmin()) {
-                mAddPref.setEnabled(false);
+        if (mAddPrefAdapter != null) {
+            mAddPrefAdapter.updatePreference();
+            if (mAddPrefAdapter.isRestricted()) {
+                mAddPrefAdapter.getPreference().setFragment(null);
             }
-            if (!mAddEasyConnectPref.isDisabledByAdmin()) {
-                mAddEasyConnectPref.setEnabled(false);
+        }
+        if (mAddEasyConnectPrefAdapter != null) {
+            mAddEasyConnectPrefAdapter.updatePreference();
+            if (mAddEasyConnectPrefAdapter.isRestricted()) {
+                mAddEasyConnectPrefAdapter.getPreference().setFragment(null);
             }
         }
 
@@ -432,6 +470,33 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
 
         intent.setPackage(resolveInfo.activityInfo.packageName);
         return intent;
+    }
+
+    private Intent getUnconnectedWifiClickHookIntent(AccessPoint accessPoint) {
+        Intent intent = new Intent();
+        intent.setAction(NETWORK_HOOK_UNCONNECTED_WIFI_CLICK_ACTION);
+        if (accessPoint != null) {
+            Bundle networkDetails = new Bundle();
+            networkDetails.putString("ssid", accessPoint.getSsidStr());
+            networkDetails.putInt("security", accessPoint.getSecurity());
+            networkDetails.putInt("level", accessPoint.getLevel());
+            networkDetails.putString("key", accessPoint.getKey());
+            networkDetails.putBoolean("is_saved", accessPoint.isSaved());
+            networkDetails.putBoolean("is_passpoint", accessPoint.isPasspoint());
+            intent.putExtra("network_details", networkDetails);
+        }
+
+        ResolveInfo resolveInfo = MainFragment.systemIntentIsHandled(getContext(), intent);
+        if (resolveInfo == null || resolveInfo.activityInfo == null) {
+            return null;
+        }
+
+        intent.setPackage(resolveInfo.activityInfo.packageName);
+        return intent;
+    }
+
+    private void connectToAccessPoint(AccessPoint accessPoint) {
+        startActivity(WifiConnectionActivity.createIntent(getContext(), accessPoint));
     }
 
     private void updateWifiEnable(){
@@ -468,6 +533,16 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 }
                 logToggleInteracted(
                         TvSettingsEnums.NETWORK_WIFI_ON_OFF, mEnableWifiPref.isChecked());
+                return true;
+            case KEY_ETHERNET_ENABLE:
+                boolean isEthernetChecked = mEnableEthernetPref.isChecked();
+                getContext().getSharedPreferences(ETHERNET_SHARED_PREFS, Context.MODE_PRIVATE)
+                        .edit().putBoolean(ETHERNET_ENABLED_KEY, isEthernetChecked).commit();
+                EthernetManager ethernetManager =
+                        getContext().getSystemService(EthernetManager.class);
+                if (ethernetManager != null) {
+                    ethernetManager.setEthernetEnabled(isEthernetChecked);
+                }
                 return true;
             case KEY_WIFI_COLLAPSE:
                 final boolean collapse = !mWifiNetworksCategory.isCollapsed();
@@ -514,13 +589,20 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         final boolean wifiEnabled = mIsWifiHardwarePresent
                 && mConnectivityListener.isWifiEnabledOrEnabling();
         final boolean ethernetConnected = mConnectivityListener.isEthernetConnected();
+        final boolean ethernetHasInternet = ethernetConnected
+                && mConnectivityListener.isEthernetValidated();
         mEnableWifiPref.setChecked(wifiEnabled);
 
-        mWifiNetworksCategory.setVisible(wifiEnabled && !ethernetConnected);
-        mCollapsePref.setVisible(wifiEnabled && mWifiNetworksCategory.shouldShowCollapsePref());
-        mAddPref.setVisible(wifiEnabled && !ethernetConnected);
-        if (mAddEasyConnectPref != null) {
-            mAddEasyConnectPref.setVisible(isEasyConnectEnabled() && !ethernetConnected);
+        final boolean showWifiResults = wifiEnabled && !ethernetHasInternet;
+
+        mWifiNetworksCategory.setVisible(showWifiResults);
+        mCollapsePref.setVisible(showWifiResults && mWifiNetworksCategory.shouldShowCollapsePref());
+        if (mAddPrefAdapter != null) {
+            mAddPrefAdapter.updatePreference(pref -> pref.setVisible(showWifiResults));
+        }
+        if (mAddEasyConnectPrefAdapter != null) {
+            mAddEasyConnectPrefAdapter.updatePreference(
+                    pref -> pref.setVisible(showWifiResults && isEasyConnectEnabled()));
         }
 
         if (!wifiEnabled) {
@@ -543,10 +625,14 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         }
 
         final boolean ethernetAvailable = mConnectivityListener.isEthernetAvailable();
+        final boolean ethernetEnabled = getContext()
+                .getSharedPreferences(ETHERNET_SHARED_PREFS, Context.MODE_PRIVATE)
+                .getBoolean(ETHERNET_ENABLED_KEY, true);
+
         mEthernetCategory.setVisible(ethernetAvailable);
-        mEthernetStatusPref.setVisible(ethernetAvailable);
-        mEthernetProxyPref.setVisible(ethernetAvailable);
-        if (ethernetAvailable) {
+        mEthernetStatusPref.setVisible(ethernetAvailable && ethernetEnabled);
+        mEthernetProxyPref.setVisible(ethernetAvailable && ethernetEnabled);
+        if (ethernetAvailable && ethernetEnabled) {
             mEthernetProxyPref.setIntent(EditProxySettingsActivity.createEthernetIntent(
                     getContext(),
                     mConnectivityListener.getEthernetInterfaceName(),
@@ -558,8 +644,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                     return false;
                 });
 
-        mEthernetDhcpPref.setVisible(ethernetAvailable);
-        if (ethernetAvailable) {
+        mEthernetDhcpPref.setVisible(ethernetAvailable && ethernetEnabled);
+        if (ethernetAvailable && ethernetEnabled) {
             mEthernetDhcpPref.setIntent(EditIpSettingsActivity.createEthernetIntent(getContext(),
                     mConnectivityListener.getEthernetInterfaceName(),
                     mConnectivityListener.getEthernetIpConfiguration()));
@@ -576,8 +662,33 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             mEthernetStatusPref.setSummary(mConnectivityListener.getEthernetIpAddress());
         }
 
-        mEnableWifiPref.setSummary(ethernetConnected ?
-                getString(R.string.unplug_ethernet_to_use_wifi) : null);
+        String vpnIpAddress = mConnectivityListener.getVpnIpAddress();
+        boolean showVpn = ethernetAvailable && ethernetConnected
+                && !TextUtils.isEmpty(vpnIpAddress);
+        if (mEthernetVpnIpAddressPref != null) {
+            mEthernetVpnIpAddressPref.setVisible(showVpn);
+            if (showVpn) {
+                if (FlavorUtils.isTwoPanel(getContext())) {
+                    mEthernetVpnIpAddressPref.setSummary(
+                            WifiUtils.truncateIpAddress(vpnIpAddress));
+                    mEthernetVpnIpAddressPref.setFragment(
+                            WifiUtils.IpAddressInfoFragment.class.getName());
+                    mEthernetVpnIpAddressPref.getExtras().putString(
+                            WifiUtils.IpAddressInfoFragment.ARG_IP_ADDRESS_EXTRA, vpnIpAddress);
+                    mEthernetVpnIpAddressPref.getExtras().putString(
+                            WifiUtils.IpAddressInfoFragment.ARG_TITLE_EXTRA,
+                            getContext().getString(R.string.title_vpn_ip_address));
+                } else {
+                    mEthernetVpnIpAddressPref.setSummary(vpnIpAddress);
+                }
+            }
+        }
+
+        if (wifiEnabled && ethernetHasInternet) {
+            mEnableWifiPref.setSummary(R.string.wifi_warning_both_connected);
+        } else {
+            mEnableWifiPref.setSummary(null);
+        }
     }
 
     private void updateWifiList() {
@@ -585,8 +696,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             return;
         }
 
-        if (!mIsWifiHardwarePresent || !mConnectivityListener.isWifiEnabledOrEnabling()
-            || mConnectivityListener.isEthernetConnected()) {
+        if (!mIsWifiHardwarePresent || !mConnectivityListener.isWifiEnabledOrEnabling()) {
             mWifiNetworksCategory.removeAll();
             mNoWifiUpdateBeforeMillis = 0;
             return;
@@ -622,7 +732,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 pref = new TvAccessPointPreference(accessPoint, themedContext, mUserBadgeCache,
                         false);
                 restrictedPref = new RestrictedPreferenceAdapter(themedContext, pref,
-                        UserManager.DISALLOW_CONFIG_WIFI);
+                        DISALLOW_CONFIG_WIFI);
             } else {
                 toRemove.remove(restrictedPref.getPreference());
                 pref = restrictedPref.getOriginalPreference();
@@ -644,11 +754,18 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 pref.setIntent(null);
             } else {
                 pref.setFragment(null);
-                pref.setIntent(WifiConnectionActivity.createIntent(getContext(), accessPoint));
+                pref.setIntent(null);
                 pref.setOnPreferenceClickListener(
                         preference -> {
                             logEntrySelected(TvSettingsEnums.NETWORK_NOT_CONNECTED_AP);
-                            return false;
+                            Intent hookIntent = getUnconnectedWifiClickHookIntent(accessPoint);
+                            if (hookIntent != null) {
+                                mPendingAccessPointToConnect = accessPoint;
+                                mUnconnectedWifiClickHookLauncher.launch(hookIntent);
+                            } else {
+                                connectToAccessPoint(accessPoint);
+                            }
+                            return true;
                         });
             }
             pref.setVisible(!restrictedPref.isRestricted() || accessPoint.isSaved());
@@ -756,6 +873,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                         .getString(
                                 R.string.wifi_settings_thread_network_confirmation_button_confirm))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }
@@ -770,6 +888,7 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
                 .setPositiveButton(getContext()
                         .getString(R.string.wifi_settings_thread_network_button_change_energy_mode))
                 .setNegativeButton(getContext().getString(R.string.settings_cancel))
+                .setInitialFocusOnNegativeButton(true)
                 .build();
         return FullScreenConfirmationActivity.getIntent(getContext(), args);
     }

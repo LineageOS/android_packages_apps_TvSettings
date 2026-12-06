@@ -17,7 +17,10 @@
 package com.android.tv.twopanelsettings;
 
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 
@@ -29,9 +32,28 @@ import androidx.leanback.preference.LeanbackPreferenceFragmentCompat;
  * otherwise preview panel would not show up.
  */
 public abstract class SettingsPreferenceFragmentBase extends InstrumentedPreferenceFragment {
+    private final KeyboardShortcutManager mKeyboardShortcutManager = new KeyboardShortcutManager();
+
+    @Override
+    public View onCreateView(
+            LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = super.onCreateView(inflater, container, savedInstanceState);
+        if (view != null) {
+            KeyInterceptFrameLayout interceptLayout =
+                    new KeyInterceptFrameLayout(view.getContext());
+            interceptLayout.addView(view);
+            interceptLayout.setOnKeyListener((v, keyCode, event) -> {
+                return mKeyboardShortcutManager.handleKeyEvent(getPreferenceScreen(), event);
+            });
+            return interceptLayout;
+        }
+        return null;
+    }
+
     @Override
     public void onResume() {
         super.onResume();
+        mKeyboardShortcutManager.reset();
         if (getCallbackFragment() instanceof TwoPanelSettingsFragment) {
             TwoPanelSettingsFragment parentFragment =
                     (TwoPanelSettingsFragment) getCallbackFragment();

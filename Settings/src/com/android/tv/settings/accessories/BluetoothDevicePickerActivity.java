@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accessories;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -33,6 +35,7 @@ public class BluetoothDevicePickerActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         Intent intent = getIntent();
 

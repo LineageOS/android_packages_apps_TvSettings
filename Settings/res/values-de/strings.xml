@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Kein Netzwerk verbunden"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"WLAN ist deaktiviert"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Zum Verwenden von WLAN Ethernetkabel ausstecken"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ethernet aktivieren"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Deaktiviert, wenn eine Ethernet-Verbindung besteht"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Erkennungsfunktion immer verfügbar"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Der Standortdienst von Google und andere Apps sollen auch bei deaktiviertem WLAN nach Netzwerken suchen"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Erkennungsfunktion immer verfügbar – Der Standortdienst von Google und andere Apps sollen auch bei deaktiviertem WLAN nach Netzwerken suchen"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Nicht verfügbar"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Zufällig festgelegte MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-Adresse"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN-IP-Adresse"</string>
     <string name="title_ssid" msgid="255328048344188682">"Name des WLAN-Netzwerks"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetverbindung"</string>
     <string name="connected" msgid="4981532275162345997">"Verbunden"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Entfernen"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> entfernen?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Löscht die Informationen für die Verbindung mit diesem Netzwerk, auch das gespeicherte Passwort"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Du kannst dich mit einem WLAN verbinden, indem du den QR-Code von einem Smartphone scannst und der Anleitung folgst.\n\nGeh auf einem "<b>"Android-Smartphone"</b>" zu den Einstellungen -&gt; „Netzwerk &amp; Internet“ -&gt; „WLAN“ -&gt; WLAN auswählen -&gt; „Erweitert“ -&gt; „Gerät hinzufügen“ und scann den QR-Code."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Du kannst dich mit einem WLAN verbinden, indem du den QR-Code von einem Smartphone scannst und der Anleitung folgst.\n \nRufe auf einem "<b>"Android-Smartphone"</b>" die Einstellungen -&gt; „Netzwerk &amp; Internet“ -&gt; „Internet“ -&gt; WLAN auswählen -&gt; „Gerät hinzufügen“ auf und scanne dann den QR-Code."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Button „Zurück“ drücken, um abzubrechen"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-Code zum Herstellen einer WLAN-Verbindung"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread-Anmeldedaten mit Gerät teilen"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Hintergrund­deck­kraft"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Untertitel sehen so aus."</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Textdeckkraft"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Fenster anzeigen"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Hintergrund des Untertitelfensters"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Fensterfarbe"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Fensterdeckkraft"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Weiß auf schwarz"</string>
@@ -815,14 +818,15 @@
     <string name="system_accessibility_service_on_confirm_desc" msgid="5426217096813804569">"<xliff:g id="SERVICE">%1$s</xliff:g> darf deinen Bildschirm lesen, andere Apps mit Inhalten überdecken, deine Interaktionen mit Apps oder Hardwaresensoren verfolgen und in deinem Namen mit Apps interagieren."</string>
     <string name="system_accessibility_service_off_confirm_title" msgid="1110904358228641834">"<xliff:g id="SERVICE">%1$s</xliff:g> beenden?"</string>
     <string name="system_accessibility_service_off_confirm_desc" msgid="3486513644923267157">"Durch Auswählen von „OK“ wird <xliff:g id="SERVICE">%1$s</xliff:g> beendet."</string>
-    <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Sprachausgabe"</string>
+    <string name="system_accessibility_tts_output" msgid="3186078508203212288">"Text-zu-Sprache"</string>
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Modulkonfiguration"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Passwörter aussprechen"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Vom System deaktivierte Apps"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Die folgenden Apps wurden deaktiviert, weil sie den internen Speicher des Systems übermäßig beanspruchten, was zu unnötigem Verschleiß deines Fernsehers führen kann. Du kannst Apps hier wieder aktivieren, aber das Problem kann erneut auftreten."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Die folgenden Apps wurden deaktiviert, weil sie den internen Arbeitsspeicher des Systems übermäßig beansprucht haben:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Derzeit sind keine Apps deaktiviert"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Einige Apps können deaktiviert werden, um den internen Speicher des Fernsehers vor übermäßigem Verschleiß zu schützen."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Momentan deaktiviert. Aktiviere die App, um sie wieder zu verwenden."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Dem System erlauben, Apps zu deaktivieren"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Apps automatisch deaktivieren, um den Arbeitsspeicher des Fernsehers vor Verschleiß zu schützen."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Bevorzugtes Modul"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Sprech­geschwindig­keit"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Beispiel abspielen"</string>
@@ -989,7 +993,7 @@
     <string name="pin_enter_unlock_program" msgid="275489015420025531">"Zum Ansehen dieses Programms PIN eingeben"</string>
     <string name="pin_enter_pin" msgid="5020029261153234751">"PIN eingeben"</string>
     <string name="pin_enter_new_pin" msgid="1930944619313642621">"Neue PIN festlegen"</string>
-    <string name="pin_enter_again" msgid="7615050143778858658">"Neue PIN erneut eingeben"</string>
+    <string name="pin_enter_again" msgid="7615050143778858658">"Neue PIN noch einmal eingeben"</string>
     <string name="pin_enter_old_pin" msgid="5665265735227617942">"Alte PIN eingeben"</string>
     <string name="pin_enter_wrong_seconds" msgid="3014013615537066237">"Du hast fünfmal die falsche PIN eingegeben.\nVersuche es in <xliff:g id="RELATIVE_TIME_SPAN">%1$d</xliff:g> Sekunden erneut."</string>
     <string name="pin_toast_wrong" msgid="4297542365877164402">"Falsche PIN. Bitte versuche es noch einmal."</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Verfügbare Bildschirmtastaturen"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Tastaturen verwalten"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Physische Tastatur"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g>-Layout"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Englisch (USA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Nutzerauswahl: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automatisch: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Tastaturlayout wählen"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standard"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Vorschau des Tastaturlayouts für <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Zugelassen"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nicht zugelassen"</string>
     <string name="usage_access" msgid="3555037254084707746">"App-Nutzungsdaten"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanäle, externe Eingänge"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanäle"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Externe Eingänge"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Bild, Display, Ton"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Display, Bildschirm, Ton"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Bild"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Display"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Ton"</string>

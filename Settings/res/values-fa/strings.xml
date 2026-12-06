@@ -40,7 +40,7 @@
     <string name="hotwording_title" msgid="2606899304616599026">"تشخیص «OK Google»"</string>
     <string name="hotwording_summary" msgid="172570751256156407">"هرزمان خواستید با دستیار صوتی صحبت کنید"</string>
     <string name="screen_reader_service_title" msgid="2793165860447969975">"‫TalkBack (صفحه‌خوان)"</string>
-    <string name="screen_reader_summary" msgid="515373097115748618">"‫TalkBack یکی از ویژگی‌های دسترس‌پذیری صفحه‌خوان است که با بلند خواندن نوشتار روی صفحه، گزینه‌های منو، و دیگر عناصر به کاربران دارای اختلال بینایی کمک می‌کند. این ویژگی را همچنین می‌توان برای استفاده با «میان‌بر دسترس‌پذیری» راه‌اندازی کرد."</string>
+    <string name="screen_reader_summary" msgid="515373097115748618">"‏Talkback یکی از ویژگی‌های دسترس‌پذیری صفحه‌خوان است که با بلند خواندن نوشتار روی صفحه، گزینه‌های منو، و دیگر عناصر به کاربران دارای اختلال بینایی کمک می‌کند. این ویژگی را همچنین می‌توان برای استفاده با «میان‌بر دسترس‌پذیری» راه‌اندازی کرد."</string>
     <string name="header_category_device" msgid="3023893663454705969">"دستگاه"</string>
     <string name="header_category_preferences" msgid="3738388885555798797">"اولویت‌ها"</string>
     <string name="header_category_accessories" msgid="6479803330480847199">"کنترل ازراه‌دور و لوازم جانبی"</string>
@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"هیچ شبکه‌ای متصل نیست"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi خاموش است"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"برای استفاده از Wi-Fi، اتصال اترنت را قطع کنید"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"فعال کردن اترنت"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"وقتی که اترنت متصل است غیرفعال می‌شود"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"اسکن کردن همیشه موجود باشد"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"به سرویس مکان Google و دیگر برنامه‌ها اجازه داده شود حتی زمانی‌که Wi-Fi خاموش است، شبکه‌ها را اسکن کنند"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"اسکن کردن همیشه موجود باشد؛ به سرویس مکان Google و دیگر برنامه‌ها اجازه داده می‌شود حتی زمانی‌که Wi-Fi خاموش است، شبکه‌ها را اسکن کنند"</string>
@@ -146,7 +148,7 @@
     <string name="surround_sound_format_dolby_truehd" msgid="5113046743572967088">"Dolby TrueHD"</string>
     <string name="surround_sound_format_e_ac3_joc" msgid="3360344066462262996">"Dolby Atmos به‌همراه Dolby Digital Plus"</string>
     <string name="surround_sound_format_dra" msgid="6102878163986662443">"DRA"</string>
-    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"برای فعال کردن صدای فراگیر، به Settings &amp;gt؛ کنترل از راه دور و تقویت وسایل جانبی &gt; تنظیم دکمه‌های کنترل از دور &amp;gt؛ ولوم صدا را کنترل کنید و سپس گزینه ای غیراز این دستگاه را انتخاب کنید."</string>
+    <string name="surround_sound_variable_volume_control_summary" msgid="5617179789645766442">"برای فعال کردن صدای فراگیر، به Settings &amp;gt؛ کنترل از راه دور و تقویت وسایل جانبی &gt; تنظیم دکمه‌های کنترل از راه دور &amp;gt؛ میزان صدا را کنترل کنید و سپس گزینه‌ای غیراز این دستگاه را انتخاب کنید."</string>
     <string name="surround_sound_auto_info" msgid="4829346839183591680">"توجه: اگر دستگاه قالب‌هایی را که پشتیبانی می‌کند به‌درستی گزارش نکند، شاید گزینه «خودکار» عمل نکند."</string>
     <string name="surround_sound_auto_title" msgid="811867430010809597">"خودکار"</string>
     <string name="surround_sound_selection_auto_desc" msgid="7272466222509838647">"فعال کردن همه قالب‌های پشتیبانی‌شده"</string>
@@ -286,7 +288,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"لوازم جانبی"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"کنترل ازراه‌دور"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"تنظیمات کنترل ازراه‌دور"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"راه‌اندازی دکمه‌های ازراه‌دور"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"راه‌اندازی دکمه‌های کنترل از راه دور"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"میزان صدا، ورودی، و روشن/خاموش شدن تلویزیون‌ها، گیرنده‌ها، و بلندگوهای ستونی را کنترل کنید"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"متصل کردن"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"اتصال به %1$s"</string>
@@ -417,7 +419,7 @@
     <string name="manual" msgid="5683935624321864999">"دفترچه راهنما"</string>
     <string name="regulatory_information" msgid="9107675969694713391">"اطلاعات تنظیمی"</string>
     <string name="device_feedback" msgid="4871903271442960465">"ارسال بازخورد درباره این دستگاه"</string>
-    <string name="oem_unlock_enable_disabled_summary_bootloader_unlocked" msgid="4641790432171693921">"قفل Bootloader قبلاً باز شده است"</string>
+    <string name="oem_unlock_enable_disabled_summary_bootloader_unlocked" msgid="4641790432171693921">"قفل راه‌انداز سیستم قبلاً باز شده است"</string>
     <string name="oem_unlock_enable_disabled_summary_connectivity" msgid="2979556699380115576">"ابتدا به اینترنت متصل شوید"</string>
     <string name="oem_unlock_enable_disabled_summary_connectivity_or_locked" msgid="1946089732305102622">"به اینترنت متصل شوید یا با شرکت مخابراتی‌تان تماس بگیرید"</string>
     <string name="oem_unlock_enable_disabled_summary_sim_locked_device" msgid="5634005787486307657">"در دستگاه‌های دارای قفل شرکت مخابراتی در دسترس نیست"</string>
@@ -457,10 +459,11 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"موجود نیست"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"MAC تصادفی"</string>
     <string name="title_ip_address" msgid="705842159484772807">"نشانی IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"نشانی IP وی‌پی‌ان"</string>
     <string name="title_ssid" msgid="255328048344188682">"نام شبکه Wi-Fi را وارد کنید"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"اتصال اینترنت"</string>
     <string name="connected" msgid="4981532275162345997">"متصل"</string>
-    <string name="not_connected" msgid="475810896484271663">"متصل نیست"</string>
+    <string name="not_connected" msgid="475810896484271663">"متصل نشده"</string>
     <string name="wifi_no_internet" msgid="27421689535934864">"اتصال اینترنت وجود ندارد"</string>
     <string name="wifi_saved" msgid="4354792774811431829">"ذخیره‌شده"</string>
     <string name="wifi_bad_password" msgid="8686375382346768922">"گذرواژه اشتباه است"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"فراموش کردن"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"‫<xliff:g id="SSID">%1$s</xliff:g> فراموش شود؟"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"این کار اطلاعات مورد استفاده برای اتصال به این شبکه، از جمله گذرواژه ذخیره شده را پاک می‌کند"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" با اسکن کردن رمزینه پاسخ‌سریع ازطریق تلفن همراه و دنبال کردن دستورالعمل‌ها، به Wi-Fi وصل شوید.\n \n در "<b>"تلفن Android"</b>" به «تنظیمات» -&gt; «شبکه» -&gt; «اینترنت» -&gt; ‏«Wi-Fi»‏ -&gt; «انتخاب Wi-Fi»‏ -&gt; «پیشرفته» -&gt; «افزودن دستگاه» بروید و سپس رمزینه پاسخ‌سریع را اسکن کنید."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" با اسکن کردن رمزینه پاسخ‌سریع ازطریق تلفن همراه و دنبال کردن دستورالعمل‌ها، به Wi-Fi متصل شوید.\n \n در "<b>"تلفن Android"</b>" به «تنظیمات -&gt; شبکه و اینترنت -&gt; اینترنت -&gt; انتخاب Wi-Fi -&gt; افزودن دستگاه» بروید و سپس رمزینه پاسخ‌سریع را اسکن کنید."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"دکمه برگشت را برای لغو کردن فشار دهید"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"رمزینه پاسخ‌سریع برای اتصال به Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"هم‌رسانی کردن اعتبارنامه‌های Thread با دستگاه"</string>
@@ -572,7 +575,7 @@
     <string name="storage_format_as_private" msgid="77945551149326052">"پاک کردن و قالب‌بندی به‌صورت فضای ذخیره‌سازی دستگاه"</string>
     <string name="storage_format_as_public" msgid="6745112917895223463">"پاک کردن و قالب‌بندی به‌صورت فضای ذخیره‌سازی جداشدنی"</string>
     <string name="storage_format_for_private" msgid="5380138334184923252">"قالب‌بندی به عنوان فضای ذخیره‌سازی دستگاه"</string>
-    <string name="storage_not_connected" msgid="4327902652748552794">"متصل نیست"</string>
+    <string name="storage_not_connected" msgid="4327902652748552794">"متصل نشده"</string>
     <string name="storage_migrate" msgid="9137556600192167701">"انتقال داده‌ها به این فضای ذخیره‌سازی"</string>
     <string name="storage_migrate_away" msgid="7880100961434638430">"انتقال داده‌ها به فضای ذخیره‌سازی دیگری"</string>
     <string name="storage_no_apps" msgid="95566375753627272">"برنامه‌ای برای پشتیبان‌گیری وجود ندارد"</string>
@@ -756,7 +759,7 @@
     <string name="accessibility_timeout_summary" msgid="5365359228570110804">"تنظیم مدت‌زمان پیام‌هایی که نیاز به اقدام دارند"</string>
     <string name="accessibility_timeout_detailed" msgid="8456883531647489988">"انتخاب کنید پیام‌های موقتی که از شما می‌خواهند اقدام کنید چه‌مدت نمایش داده شوند"</string>
     <string name="accessibility_timeout_info_title" msgid="4940515076094949892">"زمان : ۲ تا ۳ ثانیه"</string>
-    <string name="accessibility_timeout_info_description" msgid="8821082019984052271">"مدت‌زمان پیش‌فرض را برای پاسخ به کنش‌های روی صفحه تنظیم می‌کند (۲ تا ۳ ثانیه)"</string>
+    <string name="accessibility_timeout_info_description" msgid="8821082019984052271">"تنظیم مدت پیش‌فرض برای پاسخ به کنش‌های صفحه (۲ تا ۳ ثانیه)"</string>
     <string name="accessibility_key_repeat_delay" msgid="3705218700730796163">"تأخیر در تکرار کردن کلید"</string>
     <string name="accessibility_key_repeat_delay_detailed" msgid="839875964245948920">"پیکربندی کردن تأخیر پیش‌از ظاهر شدن نویسه‌های تکراری هنگام پایین نگه داشتن کلید"</string>
     <string name="accessibility_key_repeat_delay_summary" msgid="1285871520625842138">"تنظیم کردن میزان تأخیر قبل‌از تکرار شدن کلید"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"ماتی پس‌زمینه"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"زیرنویس ناشنوایان به این شکل خواهد بود"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"میزان ماتی متن"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"نمایش پنجره"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"پس‌زمینه پنجره زیرنویس"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"رنگ پنجره"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"ماتی پنجره"</string>
     <string name="captions_style_0" msgid="169414884289770256">"سفید روی سیاه"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"پیکربندی موتور"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"خواندن گذرواژه‌‎ها"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"برنامه‌های غیرفعال‌شده توسط سیستم"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"برنامه‌های زیر غیرفعال شدند زیرا فشار بیش‌ازحدی بر حافظه داخلی سیستم وارد می‌کردند که ممکن است باعث استهلاک غیرضروری تلویزیون شود. می‌توانید برنامه‌ها را در اینجا دوباره فعال کنید، اما ممکن است مشکل دوباره پیش بیاید."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"برنامه‌های زیر غیرفعال شدند زیرا فشار بیش‌ازحدی بر حافظه داخلی سیستم وارد می‌کردند:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"درحال‌حاضر برنامه‌ای غیرفعال نیست"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"برخی‌از برنامه‌ها را می‌توان غیرفعال کرد تا از فرسودگی بیش‌ازحد حافظه داخلی تلویزیون محافظت شود."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"درحال‌حاضر غیرفعال. برای استفاده مجدد از این برنامه، آن را روشن کنید."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"اجازه دادن به سیستم برای غیرفعال کردن برنامه‌ها"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"برنامه‌ها به‌طور خودکار غیرفعال می‌شوند تا از استهلاک بیش‌ازحد حافظه داخلی تلویزیون جلوگیری شود."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"موتور ترجیحی"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"سرعت گفتار"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"پخش نمونه"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"صفحه‌کلیدهای مجازی در دسترس"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"مدیریت صفحه‌کلیدها"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"صفحه‌کلید فیزیکی"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"چیدمان <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"انگلیسی (امریکا)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"انتخاب کاربر: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"خودکار: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"انتخاب جانمایی صفحه‌کلید"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"پیش‌فرض"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"پیش‌نمایش جانمایی صفحه‌کلید برای <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"اجازه داشتن"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"اجازه نداشتن"</string>
     <string name="usage_access" msgid="3555037254084707746">"داده‌های مصرف برنامه"</string>
@@ -1190,7 +1199,7 @@
     <string name="network_connection_timeout_dialog_ok" msgid="5374522862360880609">"تلاش مجدد"</string>
     <string name="network_connection_errorstate_dialog_message" msgid="3346121178275518630">"مشکلی رخ داد. برنامه درخواست انتخاب دستگاه را لغو کرد."</string>
     <string name="network_connection_connect_successful" msgid="2981223044343511313">"اتصال برقرار شد"</string>
-    <string name="network_connection_request_dialog_showall" msgid="2653775399674126208">"نمایش همه"</string>
+    <string name="network_connection_request_dialog_showall" msgid="2653775399674126208">"نشان دادن همه"</string>
     <string name="progress_scanning" msgid="3323638586482686516">"درحال جستجو"</string>
     <string name="add_account_intent_not_available_dialog_message" msgid="8326403834567215053">"هدف افزودن حساب از برنامه اصالت‌سنجی بازیابی نشد."</string>
     <string name="add_account_failed_dialog_message" msgid="3704858007957373186">"حساب اضافه نشد یا نوع حساب دردسترس نیست."</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"کانال‌ها،‌ ورودی‌های خارجی"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"کانال‌ها"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"ورودی‌های خارجی"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"تصویر، صفحه‌نمایش، صدا"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"نمایشگر، صفحه‌نمایش، صدا"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"تصویر"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"صفحه‌نمایش"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"صدا"</string>

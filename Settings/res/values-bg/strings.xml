@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Няма установена връзка с мрежа"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Функцията за Wi-Fi е изключена"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Изключете Ethernet, за да използвате Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Активиране на Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Деактивирано, когато има връзка с Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Активно сканиране"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Позволете на услугата на Google за местоположение и на другите приложения да сканират за мрежи дори когато функцията за Wi-Fi е изключена."</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Сканирането винаги е налице – Позволете на услугата на Google за местоположение и на другите приложения да сканират за мрежи дори когато функцията за Wi-Fi е изключена"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Не е налице"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Рандомизиран MAC адрес"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP адрес"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP адрес от VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Въвеждане на име на Wi-Fi мрежа"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Връзка с интернет"</string>
     <string name="connected" msgid="4981532275162345997">"Установена е връзка"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Забравяне"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g>: Да се забрави ли?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Това изчиства информацията, ползвана за свързване с тази мрежа, включително запазените пароли"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Присъединете се към Wi-Fi мрежа, като сканирате QR кода с мобилен телефон и изпълните инструкциите.\n\nНа "<b>"телефон с Android"</b>" отворете „Настройки“ -&gt; „Мрежа и интернет“ -&gt; „Wi-Fi“ -&gt; изберете Wi-Fi мрежа -&gt; „Разширени“ -&gt; „Добавяне на устройство“ и след това сканирайте QR кода."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Присъединете се към Wi-Fi мрежа, като сканирате QR кода с мобилен телефон и изпълните инструкциите.\n \n На "<b>"телефон с Android"</b>" отворете „Настройки“ -&gt; „Мрежа и интернет“ -&gt; „Интернет“ -&gt; изберете Wi-Fi мрежа -&gt; „Добавяне на устройство“ и след това сканирайте QR кода."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Докоснете бутона за връщане назад, за да анулирате"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR код за свързване с Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Споделяне на идентификационните данни за Thread с устройството"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Плътност на фона"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Надписите ще изглеждат така"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Плътност на текста"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Показване на прозореца"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Фон на прозореца с надписи"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Цвят на прозореца"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Плътност на прозореца"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Бяло върху черно"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Конфигурация на машината"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Изговаряне на паролите"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Приложенията са деактивирани от системата"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Следните приложения бяха деактивирани, защото натоварваха прекомерно вътрешната памет на системата, което може да доведе до ненужно износване на телевизора ви. Можете да активирате отново приложенията оттук, но проблемът може да възникне отново."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Следните приложения бяха деактивирани, защото натоварваха прекомерно вътрешната памет на системата:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Понастоящем няма деактивирани приложения"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Някои приложения могат да бъдат деактивирани, за да се предпази вътрешната памет на телевизора от прекомерно износване."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Понастоящем е деактивирано. Включете, за да използвате отново това приложение."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Разрешаване на системата да деактивира приложения"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Авт. деактивир. на приложенията за предпазване на вътр. памет на телевизора от прекомерно износване."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Предпочитана машина"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Скорост на говора"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Пускане на извадката"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Виртуални клавиатури"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Управление на клавиатурите"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Физическа клавиатура"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Подредба: <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"английски (САЩ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Избрано от потребителя: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Автоматично: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Избор на клавиатурна подредба"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"По подразбиране"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Визуализация на клавиатурната подредба за <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Разрешено"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Не е разрешено"</string>
     <string name="usage_access" msgid="3555037254084707746">"Данни за употребата на прилож."</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Канали, външни входове"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Канали"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Външни входове"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Картина, екран, звук"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Дисплей, екран, звук"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Картина"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Екран"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Звук"</string>

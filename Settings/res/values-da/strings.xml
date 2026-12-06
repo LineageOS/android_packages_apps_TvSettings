@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Der er ikke forbindelse til et netværk"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi er deaktiveret"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Tag Ethernet-kablet ud for at bruge Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Aktivér Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Deaktiveret, når der er forbindelse til Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Scanning altid tilgængelig"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Lad Googles lokationstjeneste og andre apps scanne efter netværk, selv når Wi-Fi er slået fra"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Scanning altid tilgængelig, lad Googles lokationstjeneste og andre apps scanne efter netværk, selv når Wi-Fi er slået fra"</string>
@@ -353,9 +355,9 @@
     <string name="enterprise_privacy_number_packages" msgid="6256222390430349008">"{count,plural, =1{# app}one{# app}other{# apps}}"</string>
     <string name="enterprise_privacy_input_method" msgid="5814752394251833058">"Standardtastatur"</string>
     <string name="enterprise_privacy_input_method_name" msgid="1088874503312671318">"Indstillet til <xliff:g id="APP_LABEL">%s</xliff:g>"</string>
-    <string name="enterprise_privacy_always_on_vpn_device" msgid="8845550514448914237">"\"Konstant VPN\" er aktiveret"</string>
-    <string name="enterprise_privacy_always_on_vpn_personal" msgid="6996782365866442280">"\"Konstant VPN\" er aktiveret på din personlige profil"</string>
-    <string name="enterprise_privacy_always_on_vpn_work" msgid="3674119583050531071">"\"Konstant VPN\" er aktiveret på din arbejdsprofil"</string>
+    <string name="enterprise_privacy_always_on_vpn_device" msgid="8845550514448914237">"\"Altid aktiv VPN\" er slået til"</string>
+    <string name="enterprise_privacy_always_on_vpn_personal" msgid="6996782365866442280">"\"Altid aktiv VPN\" er slået til på din personlige profil"</string>
+    <string name="enterprise_privacy_always_on_vpn_work" msgid="3674119583050531071">"\"Altid aktiv VPN\" er slået til på din arbejdsprofil"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="2818848848337527780">"Global HTTP-proxy er konfigureret"</string>
     <string name="enterprise_privacy_ca_certs_device" msgid="975646846291012452">"Pålidelige loginoplysninger"</string>
     <string name="enterprise_privacy_ca_certs_personal" msgid="7641368559306519707">"Pålidelige loginoplysninger på din personlige profil"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Ikke tilgængelig"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Randomiseret MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-adresse"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP-adresse for VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Angiv navn på Wi-Fi-netværk"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetforbindelse"</string>
     <string name="connected" msgid="4981532275162345997">"Forbundet"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Glem"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Vil du glemme <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Rydder oplysninger, som bruges til at oprette forbindelse til netværket, bl.a. eventuelle gemte adgangskoder."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Opret forbindelse til et Wi-Fi-netværk ved at scanne QR-koden på en mobiltelefon og følge vejledningen.\n \n På en "<b>"Android-telefon"</b>" skal du gå til Indstillinger -&gt; Netværk og internet -&gt; Wi-Fi -&gt; Vælg et Wi-Fi-netværk -&gt; Avanceret -&gt; Tilføj enhed, og scan derefter QR-koden."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Opret forbindelse til et Wi-Fi-netværk ved at scanne QR-koden på en mobiltelefon og følge vejledningen.\n \n På en "<b>"Android-telefon"</b>" skal du gå til Indstillinger -&gt; Netværk og internet -&gt; Internet -&gt; Vælg et Wi-Fi-netværk -&gt; Tilføj enhed, og scan derefter QR-koden."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Tryk på tilbageknappen for at annullere"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kode til at oprette Wi-Fi-forbindelse"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Del Thread-loginoplysninger med enheden"</string>
@@ -648,7 +651,7 @@
     <string name="desc_set_time_zone" msgid="4926392006501180047">"<xliff:g id="OFFSET">%1$s</xliff:g>, <xliff:g id="NAME">%2$s</xliff:g>"</string>
     <string name="system_set_time_format" msgid="902518158066450918">"Brug 24-timers format"</string>
     <string name="desc_set_time_format" msgid="8688587526768572230">"<xliff:g id="STATE">%1$s</xliff:g> (<xliff:g id="SAMPLE">%2$s</xliff:g>)"</string>
-    <string name="system_auto_date_time" msgid="8458199433555868708">"Automatisk dato og tid"</string>
+    <string name="system_auto_date_time" msgid="8458199433555868708">"Automatisk dato og klokkeslæt"</string>
   <string-array name="auto_date_time_entries">
     <item msgid="8119837829162871025">"Brug netværkets tid"</item>
     <item msgid="369146066143710034">"Fra"</item>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Baggrundens gennemsigtighed"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Underteksterne vil se sådan ud"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Tekstens gennemsigtighed"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Vis vindue"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Baggrund for undertekstvindue"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Farve på vinduet"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Vinduets gennemsigtighed"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Hvidt på sort"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfiguration af maskinen"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Oplæs adgangskoder"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps, der er deaktiveret af systemet"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Følgende apps blev deaktiveret, fordi de belastede systemets interne hukommelse for meget, hvilket kan forårsage unødvendigt slid på dit fjernsyn. Du kan genaktivere apps her, men problemet kan opstå igen."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Følgende apps blev deaktiveret, fordi de belastede systemets interne hukommelse for meget:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ingen apps er deaktiveret i øjeblikket"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Visse apps kan deaktiveres for at beskytte fjernsynets interne hukommelse mod overdreven slitage."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Deaktiveret lige nu. Aktivér for at bruge denne app igen."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Tillad, at systemet deaktiverer apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Deaktiver automatisk apps for at beskytte fjernsynets interne hukommelse mod overdreven slitage."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Foretrukken maskine"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Talehastighed"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Afspil et uddrag"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Tilgængelige virtuelle tastaturer"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Administrer tastaturer"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fysisk tastatur"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g>-layout"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Engelsk (USA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Brugervalgt: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automatisk: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Vælg tastaturlayout"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standard"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Forhåndsvisning af tastaturlayout for <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Tilladt"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ikke tilladt"</string>
     <string name="usage_access" msgid="3555037254084707746">"Data om appbrug"</string>
@@ -1115,7 +1124,7 @@
     <string name="directory_access" msgid="7338555825237012006">"Mappeadgang"</string>
     <string name="directory_access_description" msgid="3630855858552422012">"Disse apps har adgang til visse mapper."</string>
     <string name="directory_on_volume" msgid="5628089584970521703">"<xliff:g id="VOLUME">%1$s</xliff:g> (<xliff:g id="DIRECTORY">%2$s</xliff:g>)"</string>
-    <string name="system_alert_window_settings" msgid="5790572489650085051">"Visning over andre apps"</string>
+    <string name="system_alert_window_settings" msgid="5790572489650085051">"Vis over andre apps"</string>
     <string name="permit_draw_overlay" msgid="5312730681030266735">"Tillad visning over andre apps"</string>
     <string name="allow_overlay_description" msgid="5152329837278240259">"Tillad, at en app vises over andre apps, du bruger. Dette kan forstyrre din brug af disse apps eller ændre deres udseende eller adfærd."</string>
     <string name="media_management_apps_title" msgid="4896585493944143777">"Apps til administration af medier"</string>
@@ -1162,7 +1171,7 @@
     <string name="disabled_by_policy_title_camera" msgid="6576557964422257426">"Adgang til kameraet er ikke tilladt"</string>
     <string name="disabled_by_policy_title_screen_capture" msgid="5774035841010091253">"Screenshots er ikke tilladt"</string>
     <string name="disabled_by_policy_title_suspend_packages" msgid="6500185610058872758">"Denne app kan ikke åbnes"</string>
-    <string name="default_admin_support_msg" msgid="7913455019068370350">"Kontakt din it-administrator, hvis du har spørgsmål"</string>
+    <string name="default_admin_support_msg" msgid="7913455019068370350">"Kontakt din IT-administrator, hvis du har spørgsmål"</string>
     <string name="admin_support_more_info" msgid="9053232166115098434">"Flere oplysninger"</string>
     <string name="admin_profile_owner_message" msgid="5729169873349157622">"Din administrator kan overvåge og administrere apps og data, der er knyttet til din arbejdsprofil, herunder indstillinger, tilladelser, virksomhedsadgang, netværksaktivitet og enhedens lokationsoplysninger."</string>
     <string name="admin_profile_owner_user_message" msgid="6431405126322617268">"Din administrator kan overvåge og administrere apps og data, der er knyttet til denne bruger, herunder indstillinger, tilladelser, virksomhedsadgang, netværksaktivitet og enhedens lokationsoplysninger."</string>
@@ -1180,9 +1189,9 @@
     <string name="device_admin_status" msgid="5467001937240455367">"Denne administratorapp er aktiv og giver appen <xliff:g id="APP_NAME">%1$s</xliff:g> tilladelse til at udføre følgende handlinger:"</string>
     <string name="adding_profile_owner_warning" msgid="3888867082224127564">"Hvis du fortsætter, administreres din bruger af din administrator, som også kan gemme tilknyttede data ud over dine personlige data.\n\nDin administrator kan overvåge og administrere indstillinger, adgang, apps og data, der er knyttet til denne bruger, herunder netværksaktivitet og din enheds lokationsoplysninger."</string>
     <string name="share_remote_bugreport_dialog_title" msgid="2080017987692459555">"Vil du dele fejlrapporten?"</string>
-    <string name="share_remote_bugreport_dialog_message_finished" msgid="8515056665416643253">"Din it-administrator har anmodet om en fejlrapport for bedre at kunne finde og rette fejlen på enheden. Apps og data deles muligvis."</string>
-    <string name="share_remote_bugreport_dialog_message" msgid="4637489112422692638">"Din it-administrator har anmodet om en fejlrapport for bedre at kunne finde og rette fejlen på enheden. Apps og data deles muligvis, og din enhed kan midlertidigt blive langsommere."</string>
-    <string name="sharing_remote_bugreport_dialog_message" msgid="8096239263583331293">"Denne fejlrapport deles med din it-administrator. Kontakt vedkommende for at få flere oplysninger."</string>
+    <string name="share_remote_bugreport_dialog_message_finished" msgid="8515056665416643253">"Din IT-administrator har anmodet om en fejlrapport for bedre at kunne finde og rette fejlen på enheden. Apps og data deles muligvis."</string>
+    <string name="share_remote_bugreport_dialog_message" msgid="4637489112422692638">"Din IT-administrator har anmodet om en fejlrapport for bedre at kunne finde og rette fejlen på enheden. Apps og data deles muligvis, og din enhed kan midlertidigt blive langsommere."</string>
+    <string name="sharing_remote_bugreport_dialog_message" msgid="8096239263583331293">"Denne fejlrapport deles med din IT-administrator. Kontakt vedkommende for at få flere oplysninger."</string>
     <string name="share_remote_bugreport_action" msgid="6760197666368262892">"Del"</string>
     <string name="decline_remote_bugreport_action" msgid="2130779396296090961">"Afvis"</string>
     <string name="network_connection_request_dialog_title" msgid="4103963119407212989">"Enhed, der skal bruges sammen med <xliff:g id="APPNAME">%1$s</xliff:g>"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanaler, eksterne indgange"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanaler"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Eksterne indgange"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Billede, skærm, lyd"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Display, skærm, lyd"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Billede"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Skærm"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Lyd"</string>

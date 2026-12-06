@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.accessories;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
 import android.hardware.hdmi.HdmiControlManager;
@@ -202,6 +204,7 @@ public class AddAccessoryActivity extends FragmentActivity
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         RestrictedLockUtils.EnforcedAdmin admin =
                 RestrictedLockUtilsInternal.checkIfRestrictionEnforced(this,
@@ -383,14 +386,11 @@ public class AddAccessoryActivity extends FragmentActivity
     }
 
     private void sendKeyEvent(int keyCode, boolean down) {
-        InputManager iMgr = (InputManager) getSystemService(INPUT_SERVICE);
-        if (iMgr != null) {
-            long time = SystemClock.uptimeMillis();
-            KeyEvent evt = new KeyEvent(time, time,
-                    down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP,
-                    keyCode, 0);
-            iMgr.injectInputEvent(evt, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
-        }
+        long time = SystemClock.uptimeMillis();
+        KeyEvent evt = new KeyEvent(time, time,
+                down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP,
+                keyCode, 0);
+        dispatchKeyEvent(evt);
     }
 
     protected void updateView() {

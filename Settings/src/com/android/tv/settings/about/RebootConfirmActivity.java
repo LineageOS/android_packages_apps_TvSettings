@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.about;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_CLASSIC;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_TWO_PANEL;
 import static com.android.tv.settings.overlay.FlavorUtils.FLAVOR_VENDOR;
@@ -179,6 +181,7 @@ public class RebootConfirmActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         if (savedInstanceState == null) {
             Bundle extras = getIntent().getExtras();

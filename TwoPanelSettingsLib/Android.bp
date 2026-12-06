@@ -2,23 +2,13 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-genrule {
-    name: "statslog-tvsettings-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module tv_settings" +
-        " --javaPackage com.android.tv.twopanelsettings.slices --javaClass TvSettingsStatsLog",
-    out: ["com/android/tv/twopanelsettings/slices/TvSettingsStatsLog.java"],
-}
-
 // This is needed to provide TvSettingsStatsLog as a library for TwoPanelSettingsOverlay makefile.
-java_library {
+java_stats_log_library {
     name: "statslog-tvsettings",
-    libs: [
-        "androidx.annotation_annotation",
-    ],
-    srcs: [
-        ":statslog-tvsettings-java-gen",
-    ],
+    module_name: "tv_settings",
+    package_name: "com.android.tv.twopanelsettings.slices",
+    class_name: "TvSettingsStatsLog",
+    sdk_version: "system_current",
 }
 
 android_library {
@@ -53,7 +43,6 @@ android_library {
         "androidx.slice_slice-core",
         "androidx.slice_slice-view",
         "error_prone_annotations",
-        "kotlin-reflect",
         "statslog-tvsettings",
         "TvSettingsAPI",
         "zxing-core",

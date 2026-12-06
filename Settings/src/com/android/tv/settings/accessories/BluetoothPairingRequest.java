@@ -21,6 +21,8 @@ import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.media.tv.flags.Flags;
 import android.text.TextUtils;
 import android.util.Log;
@@ -43,10 +45,36 @@ public final class BluetoothPairingRequest extends BroadcastReceiver {
         if (action.equals(BluetoothDevice.ACTION_PAIRING_REQUEST)) {
 
             // convert broadcast intent into activity intent (same action string)
-            BluetoothDevice device =
-                    intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             int type = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_VARIANT,
                     BluetoothDevice.ERROR);
+
+            // Skips pairing dialog if the device was associated with Companion Device Manager
+            // or if the pairing request was explicitly initiated by a system application.
+            if (device != null
+                    && (type == BluetoothDevice.PAIRING_VARIANT_CONSENT
+                        || type == BluetoothDevice.PAIRING_VARIANT_PASSKEY_CONFIRMATION)) {
+                boolean canBondWithoutDialog = device.canBondWithoutDialog();
+                boolean isSystemInitiated = isSystemInitiated(context, device);
+
+                if (canBondWithoutDialog || isSystemInitiated) {
+                    if (canBondWithoutDialog) {
+                        Log.i(TAG, "Auto-confirming pairing request (CDM associated device): "
+                                + device.getAddress());
+                    } else {
+                        Log.i(TAG, "Auto-confirming pairing request (initiated by system app: "
+                                + device.getPackageNameOfBondingApplication() + "): "
+                                + device.getAddress());
+                    }
+
+                    if (device.setPairingConfirmation(true)) {
+                        return;
+                    }
+                    Log.w(TAG, "Failed to set pairing confirmation, falling back to dialog.");
+                }
+            }
+
             Intent pairingIntent = new Intent();
             pairingIntent.setClass(context, BluetoothPairingDialog.class);
             pairingIntent.putExtra(BluetoothDevice.EXTRA_DEVICE, device);
@@ -68,7 +96,8 @@ public final class BluetoothPairingRequest extends BroadcastReceiver {
                 && TextUtils.equals(action,
                    BluetoothCsipSetCoordinator.ACTION_CSIS_SET_MEMBER_AVAILABLE)) {
             Log.d(TAG, "Received ACTION_CSIS_SET_MEMBER_AVAILABLE");
-            BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             LocalBluetoothManager bluetoothManager =
                 AccessoryUtils.getLocalBluetoothManager(context);
             if (device == null) {
@@ -82,6 +111,22 @@ public final class BluetoothPairingRequest extends BroadcastReceiver {
             }
 
             bluetoothManager.getCachedDeviceManager().pairDeviceByCsip(device, groupId);
+        }
+    }
+
+    private boolean isSystemInitiated(Context context, BluetoothDevice device) {
+        String bondingPackage = device.getPackageNameOfBondingApplication();
+        if (TextUtils.isEmpty(bondingPackage)) {
+            return false;
+        }
+        try {
+            ApplicationInfo appInfo =
+                    context.getPackageManager().getApplicationInfo(bondingPackage, 0);
+            return (appInfo.flags
+                    & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w(TAG, "Package not found for bonding application: " + bondingPackage, e);
+            return false;
         }
     }
 }

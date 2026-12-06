@@ -106,7 +106,8 @@ public class ConnectState implements State {
         Handler mHandler;
         private ConnectivityListener mConnectivityListener;
         private ConnectivityManager mConnectivityManager;
-        private UserChoiceInfo mUserChoiceInfo;
+        @VisibleForTesting
+        UserChoiceInfo mUserChoiceInfo;
         private boolean mStartedConnect;
         private boolean mConnectSucceeded;
         private boolean mStartedSave;
@@ -175,6 +176,7 @@ public class ConnectState implements State {
         @VisibleForTesting
         void proceedDependOnNetworkState() {
             if (mStartedConnect) {
+                checkConnectingNetworkStatus();
                 return;
             }
 
@@ -193,6 +195,84 @@ public class ConnectState implements State {
                     startConnect(wifiEntry);
                 }
             }
+        }
+
+        private void checkConnectingNetworkStatus() {
+            int easyConnectNetworkId = mUserChoiceInfo.getEasyConnectNetworkId();
+            WifiEntry wifiEntry = (easyConnectNetworkId != -1)
+                    ? getEntryForNetworkId(easyConnectNetworkId)
+                    : getEntryForConfiguration();
+            if (wifiEntry != null) {
+                if (wifiEntry.getConnectedState() == WifiEntry.CONNECTED_STATE_CONNECTED) {
+                    connectSucceeded();
+                } else {
+                    diagnoseConnectionFailure(wifiEntry);
+                }
+            }
+        }
+
+        @VisibleForTesting
+        boolean diagnoseConnectionFailure(WifiEntry wifiEntry) {
+            if (wifiEntry == null || wifiEntry.getWifiConfiguration() == null) {
+                return false;
+            }
+
+            WifiConfiguration configuration = null;
+            if (mWifiManager.getConfiguredNetworks() != null) {
+                for (WifiConfiguration config : mWifiManager.getConfiguredNetworks()) {
+                    if (config.networkId == wifiEntry.getWifiConfiguration().networkId) {
+                        configuration = config;
+                        break;
+                    }
+                }
+            }
+
+            if (configuration == null) {
+                return false;
+            }
+
+            NetworkSelectionStatus networkSelectionStatus =
+                    configuration.getNetworkSelectionStatus();
+            if (networkSelectionStatus != null) {
+                if (networkSelectionStatus.getNetworkSelectionStatus() != NETWORK_SELECTION_ENABLED
+                        || !networkSelectionStatus.hasEverConnected()) {
+                    if (networkSelectionStatus.getDisableReasonCounter(
+                            DISABLED_AUTHENTICATION_FAILURE) > 0
+                            || networkSelectionStatus.getDisableReasonCounter(
+                            DISABLED_BY_WRONG_PASSWORD) > 0
+                            || networkSelectionStatus.getDisableReasonCounter(
+                            DISABLED_AUTHENTICATION_NO_CREDENTIALS) > 0) {
+                        mUserChoiceInfo.setConnectionFailedStatus(
+                                UserChoiceInfo.ConnectionFailedStatus.AUTHENTICATION);
+                        notifyListener(StateMachine.RESULT_FAILURE);
+                        return true;
+                    }
+                }
+
+                switch (networkSelectionStatus.getNetworkSelectionDisableReason()) {
+                    case WifiConfiguration.NetworkSelectionStatus.DISABLED_ASSOCIATION_REJECTION -> {
+                        mUserChoiceInfo.setConnectionFailedStatus(
+                                UserChoiceInfo.ConnectionFailedStatus.REJECTED);
+                        notifyListener(StateMachine.RESULT_FAILURE);
+                        return true;
+                    }
+                    case WifiConfiguration.NetworkSelectionStatus.DISABLED_DHCP_FAILURE -> {
+                        notifyListener(StateMachine.RESULT_FAILURE);
+                        return true;
+                    }
+                    case WifiConfiguration.NetworkSelectionStatus.DISABLED_AUTHENTICATION_FAILURE,
+                            WifiConfiguration.NetworkSelectionStatus.DISABLED_BY_WRONG_PASSWORD,
+                            WifiConfiguration.NetworkSelectionStatus
+                                    .DISABLED_AUTHENTICATION_NO_CREDENTIALS -> {
+                        mUserChoiceInfo.setConnectionFailedStatus(
+                                UserChoiceInfo.ConnectionFailedStatus.AUTHENTICATION);
+                        notifyListener(StateMachine.RESULT_FAILURE);
+                        return true;
+                    }
+                    default -> {}
+                }
+            }
+            return false;
         }
 
         @Override
@@ -228,8 +308,6 @@ public class ConnectState implements State {
                 if (accessPoint.getConfig() != null
                         && accessPoint.getConfig().networkId == networkId) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
@@ -244,8 +322,6 @@ public class ConnectState implements State {
                         && accessPoint.getWifiEntry().getSecurityTypes()
                         .contains(WifiSecurityHelper.getSecurity(getActivity()))) {
                     result = accessPoint.getWifiEntry();
-                } else if (accessPoint.getWifiEntry().canDisconnect()) {
-                    accessPoint.getWifiEntry().disconnect(null);
                 }
             }
             return result;
@@ -266,55 +342,11 @@ public class ConnectState implements State {
                     return;
                 }
 
-                // Diagnose failure based on current WifiConfiguration.
-                if (wifiEntry.getWifiConfiguration() == null) {
+                if (!diagnoseConnectionFailure(wifiEntry)) {
+                    mUserChoiceInfo.setConnectionFailedStatus(
+                            UserChoiceInfo.ConnectionFailedStatus.UNKNOWN);
                     notifyListener(StateMachine.RESULT_FAILURE);
-                    return;
                 }
-                WifiConfiguration configuration = null;
-                for (WifiConfiguration config : mWifiManager.getConfiguredNetworks()) {
-                    if (config.networkId == wifiEntry.getWifiConfiguration().networkId) {
-                        configuration = config;
-                        break;
-                    }
-                }
-
-                if (configuration == null) {
-                    notifyListener(StateMachine.RESULT_FAILURE);
-                    return;
-                }
-
-                NetworkSelectionStatus networkSelectionStatus =
-                        configuration.getNetworkSelectionStatus();
-                if (networkSelectionStatus.getNetworkSelectionStatus() != NETWORK_SELECTION_ENABLED
-                        || !networkSelectionStatus.hasEverConnected()) {
-                    if (networkSelectionStatus.getDisableReasonCounter(
-                            DISABLED_AUTHENTICATION_FAILURE) > 0
-                            || networkSelectionStatus.getDisableReasonCounter(
-                            DISABLED_BY_WRONG_PASSWORD) > 0
-                            || networkSelectionStatus.getDisableReasonCounter(
-                            DISABLED_AUTHENTICATION_NO_CREDENTIALS) > 0) {
-                        mUserChoiceInfo.setConnectionFailedStatus(
-                                UserChoiceInfo.ConnectionFailedStatus.AUTHENTICATION);
-                        notifyListener(StateMachine.RESULT_FAILURE);
-                        return;
-                    }
-                }
-
-                switch (configuration.getNetworkSelectionStatus()
-                        .getNetworkSelectionDisableReason()) {
-                    case WifiConfiguration.NetworkSelectionStatus.DISABLED_ASSOCIATION_REJECTION:
-                        mUserChoiceInfo.setConnectionFailedStatus(
-                                UserChoiceInfo.ConnectionFailedStatus.REJECTED);
-                        break;
-                    case WifiConfiguration.NetworkSelectionStatus.DISABLED_DHCP_FAILURE:
-                        notifyListener(StateMachine.RESULT_FAILURE);
-                        break;
-                    default:
-                        mUserChoiceInfo.setConnectionFailedStatus(
-                                UserChoiceInfo.ConnectionFailedStatus.UNKNOWN);
-                }
-                notifyListener(StateMachine.RESULT_FAILURE);
             });
         }
 
@@ -345,6 +377,7 @@ public class ConnectState implements State {
         }
 
         private void notifyListener(int result) {
+            Log.d(TAG, "notifyListener, result: " + result);
             if (mStateMachine.getCurrentState() instanceof ConnectState) {
                 mStateMachine.getListener().onComplete(this, result);
             }

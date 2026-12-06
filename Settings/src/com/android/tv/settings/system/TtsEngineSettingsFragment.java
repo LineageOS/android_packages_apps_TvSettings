@@ -16,6 +16,7 @@
 
 package com.android.tv.settings.system;
 
+import static com.android.tv.settings.library.util.ThreadUtils.postOnBackgroundThread;
 import static com.android.tv.settings.util.InstrumentationUtils.logEntrySelected;
 
 import android.app.tvsettings.TvSettingsEnums;
@@ -27,6 +28,7 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.TtsEngines;
+import android.speech.tts.Voice;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Pair;
@@ -39,9 +41,14 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.twopanelsettings.KtAsyncTask;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * The text-to-speech engine settings screen in TV Settings.
@@ -65,12 +72,6 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
      */
     private static final String ARG_ENGINE_LABEL = "engineLabel";
 
-    /**
-     * Key for the voice data data passed in to the engine settings
-     * fragmetn {@link TtsEngineSettingsFragment}.
-     */
-    private static final String ARG_VOICES = "voices";
-
 
     private static final String KEY_ENGINE_LOCALE = "tts_default_lang";
     private static final String KEY_ENGINE_SETTINGS = "tts_engine_settings";
@@ -80,13 +81,10 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
     private static final String STATE_KEY_LOCALE_ENTRY_VALUES= "locale_entry_values";
     private static final String STATE_KEY_LOCALE_VALUE = "locale_value";
 
-    private static final int VOICE_DATA_INTEGRITY_CHECK = 1977;
-
     private TtsEngines mEnginesHelper;
     private ListPreference mLocalePreference;
     private Preference mEngineSettingsPreference;
     private Preference mInstallVoicesPreference;
-    private Intent mVoiceDataDetails;
 
     private TextToSpeech mTts;
 
@@ -95,13 +93,21 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
     private final TextToSpeech.OnInitListener mTtsInitListener = new TextToSpeech.OnInitListener() {
         @Override
         public void onInit(int status) {
+            final android.app.Activity activity = getActivity();
+            if (activity == null) {
+                return;
+            }
             if (status != TextToSpeech.SUCCESS) {
-                getFragmentManager().popBackStack();
+                activity.runOnUiThread(() -> {
+                    if (isAdded()) {
+                        getFragmentManager().popBackStack();
+                    }
+                });
             } else {
-                getActivity().runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
+                activity.runOnUiThread(() -> {
+                    if (isAdded()) {
                         mLocalePreference.setEnabled(true);
+                        updateVoicesAndLanguagePicker();
                     }
                 });
             }
@@ -113,18 +119,16 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
         public void onReceive(Context context, Intent intent) {
             // Installed or uninstalled some data packs
             if (TextToSpeech.Engine.ACTION_TTS_DATA_INSTALLED.equals(intent.getAction())) {
-                checkTtsData();
+                updateVoicesAndLanguagePicker();
             }
         }
     };
 
-    public static void prepareArgs(@NonNull Bundle args, String engineName, String engineLabel,
-            Intent voiceCheckData) {
+    public static void prepareArgs(@NonNull Bundle args, String engineName, String engineLabel) {
         args.clear();
 
         args.putString(ARG_ENGINE_NAME, engineName);
         args.putString(ARG_ENGINE_LABEL, engineLabel);
-        args.putParcelable(ARG_VOICES, voiceCheckData);
     }
 
     public TtsEngineSettingsFragment() {}
@@ -152,7 +156,11 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
         if (settingsIntent == null) {
             mEngineSettingsPreference.setEnabled(false);
         }
-        mInstallVoicesPreference.setEnabled(false);
+
+        Intent installIntent = new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA);
+        installIntent.setPackage(getEngineName());
+        mInstallVoicesPreference.setEnabled(
+                getActivity().getPackageManager().resolveActivity(installIntent, 0) != null);
 
         if (savedInstanceState == null) {
             mLocalePreference.setEnabled(false);
@@ -182,13 +190,8 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
 
         super.onCreate(savedInstanceState);
 
-        mVoiceDataDetails = getArguments().getParcelable(ARG_VOICES);
-
         mTts = new TextToSpeech(getActivity().getApplicationContext(), mTtsInitListener,
                 getEngineName());
-
-        // Check if data packs changed
-        checkTtsData();
 
         getActivity().registerReceiver(mLanguagesChangedReceiver,
                 new IntentFilter(TextToSpeech.Engine.ACTION_TTS_DATA_INSTALLED),
@@ -198,7 +201,17 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
     @Override
     public void onDestroy() {
         getActivity().unregisterReceiver(mLanguagesChangedReceiver);
-        mTts.shutdown();
+        if (mTts != null) {
+            final TextToSpeech ttsToShutdown = mTts;
+            mTts = null;
+            var unused = postOnBackgroundThread(() -> {
+                try {
+                    ttsToShutdown.shutdown();
+                } catch (Exception e) {
+                    Log.e(TAG, "Error shutting down TTS asynchronously", e);
+                }
+            });
+        }
         super.onDestroy();
     }
 
@@ -215,55 +228,70 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
                 mLocalePreference.getValue());
     }
 
-    private void checkTtsData() {
-        Intent intent = new Intent(TextToSpeech.Engine.ACTION_CHECK_TTS_DATA);
-        intent.setPackage(getEngineName());
-        try {
-            if (DBG) Log.d(TAG, "Updating engine: Checking voice data: " + intent.toUri(0));
-            startActivityForResult(intent, VOICE_DATA_INTEGRITY_CHECK);
-        } catch (ActivityNotFoundException ex) {
-            Log.e(TAG, "Failed to check TTS data, no activity found for " + intent + ")");
-        }
-    }
+    private void updateVoicesAndLanguagePicker() {
+        final Context context = getContext();
+        if (context == null) return;
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (requestCode == VOICE_DATA_INTEGRITY_CHECK) {
-            if (resultCode != TextToSpeech.Engine.CHECK_VOICE_DATA_FAIL) {
-                updateVoiceDetails(data);
-            } else {
-                Log.e(TAG, "CheckVoiceData activity failed");
+        final Context appContext = context.getApplicationContext();
+
+        new KtAsyncTask<VoicesLoadResult>(this) {
+            @Override
+            public VoicesLoadResult doInBackground() {
+                java.util.Set<Voice> voices = null;
+                if (mTts != null) {
+                    try {
+                        voices = mTts.getVoices();
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error getting voices", e);
+                    }
+                }
+
+                final List<Pair<String, Locale>> entryPairs =
+                        voices == null ? Collections.emptyList()
+                        : voices.stream()
+                                .map(Voice::getLocale)
+                                .filter(Objects::nonNull)
+                                .map(locale -> mEnginesHelper.parseLocaleString(locale.toString()))
+                                .filter(Objects::nonNull)
+                                .map(locale -> new Pair<>(locale.getDisplayName(), locale))
+                                .sorted((lhs, rhs) -> lhs.first.compareToIgnoreCase(rhs.first))
+                                .collect(Collectors.toList());
+
+                final Locale currentLocale =
+                        mEnginesHelper.isLocaleSetToDefaultForEngine(getEngineName())
+                        ? null
+                        : mEnginesHelper.getLocalePrefForEngine(getEngineName());
+
+                final int totalCount = entryPairs.size() + 1;
+                final CharSequence[] entries = new CharSequence[totalCount];
+                final CharSequence[] entryValues = new CharSequence[totalCount];
+
+                entries[0] = appContext.getString(R.string.tts_lang_use_system);
+                entryValues[0] = "";
+
+                int selectedLocaleIndex = 0;
+                int idx = 1;
+                for (Pair<String, Locale> entry : entryPairs) {
+                    if (entry.second.equals(currentLocale)) {
+                        selectedLocaleIndex = idx;
+                    }
+                    entries[idx] = entry.first;
+                    entryValues[idx++] = entry.second.toString();
+                }
+
+                return new VoicesLoadResult(entries, entryValues, selectedLocaleIndex);
             }
-        }
-    }
 
-    private void updateVoiceDetails(Intent data) {
-        if (data == null){
-            Log.e(TAG, "Engine failed voice data integrity check (null return)" +
-                    mTts.getCurrentEngine());
-            return;
-        }
-        mVoiceDataDetails = data;
-
-        if (DBG) Log.d(TAG, "Parsing voice data details, data: " + mVoiceDataDetails.toUri(0));
-
-        final ArrayList<String> available = mVoiceDataDetails.getStringArrayListExtra(
-                TextToSpeech.Engine.EXTRA_AVAILABLE_VOICES);
-        final ArrayList<String> unavailable = mVoiceDataDetails.getStringArrayListExtra(
-                TextToSpeech.Engine.EXTRA_UNAVAILABLE_VOICES);
-
-        if (unavailable != null && unavailable.size() > 0) {
-            mInstallVoicesPreference.setEnabled(true);
-        } else {
-            mInstallVoicesPreference.setEnabled(false);
-        }
-
-        if (available == null){
-            Log.e(TAG, "TTS data check failed (available == null).");
-            mLocalePreference.setEnabled(false);
-        } else {
-            updateDefaultLocalePref(available);
-        }
+            @Override
+            public void onPostExecute(VoicesLoadResult result) {
+                if (result != null && isAdded() && mLocalePreference != null) {
+                    mLocalePreference.setEntries(result.entries);
+                    mLocalePreference.setEntryValues(result.entryValues);
+                    mLocalePreference.setEnabled(true);
+                    setLocalePreference(result.selectedLocaleIndex);
+                }
+            }
+        }.execute();
     }
 
     private void updateDefaultLocalePref(ArrayList<String> availableLangs) {
@@ -400,5 +428,18 @@ public class TtsEngineSettingsFragment extends SettingsPreferenceFragment implem
     @Override
     protected int getPageId() {
         return TvSettingsEnums.SYSTEM_A11Y_TTS_ENGINE_CONFIG;
+    }
+
+    private static class VoicesLoadResult {
+        final CharSequence[] entries;
+        final CharSequence[] entryValues;
+        final int selectedLocaleIndex;
+
+        VoicesLoadResult(CharSequence[] entries, CharSequence[] entryValues,
+                int selectedLocaleIndex) {
+            this.entries = entries;
+            this.entryValues = entryValues;
+            this.selectedLocaleIndex = selectedLocaleIndex;
+        }
     }
 }

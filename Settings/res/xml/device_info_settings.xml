@@ -30,6 +30,14 @@
     <Preference android:key="system_update_settings"
         android:title="@string/about_system_update" />
 
+    <!-- System update settings - loads slice -->
+    <com.android.tv.twopanelsettings.slices.SlicePreference
+        android:key="system_update_settings_slice"
+        android:title="@string/about_system_update"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:isPreferenceVisible="false"
+        custom:uri="@string/menu_system_update_slice_uri" />
+
     <Preference android:key="additional_system_update_settings"
         android:title="@string/additional_system_update_settings_list_item_title">
         <intent android:action="android.intent.action.MAIN"
@@ -45,6 +53,14 @@
     <com.android.settingslib.RestrictedPreference
         android:key="reset"
         android:title="@string/device_reset"
+        settings:userRestriction="no_factory_reset" />
+
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="reset_slice"
+        android:title="@string/device_reset"
+        custom:uri="@string/device_reset_slice_uri"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:isPreferenceVisible="false"
         settings:userRestriction="no_factory_reset" />
 
     <!-- Device status - launches as activity, must run in separate process -->
@@ -135,5 +151,12 @@
     <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
         android:key="general_info"
         custom:uri="@string/general_info_slice_uri"
+        custom:isPreferenceVisible="false" />
+
+    <!-- vendor device info -->
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_more_device_info"
+        custom:uri="@string/vendor_more_device_info_slice_uri"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
         custom:isPreferenceVisible="false" />
 </PreferenceScreen>

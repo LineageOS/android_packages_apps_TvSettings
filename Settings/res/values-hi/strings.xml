@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"किसी नेटवर्क से नहीं जुड़े हैं"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"वाई-फ़ाई बंद है"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"वाई-फ़ाई इस्तेमाल करने के लिए ईथरनेट को अनप्लग करें"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"ईथरनेट चालू करें"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"ईथरनेट से कनेक्ट होने पर, वाई-फ़ाई बंद हो जाता है"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"स्कैनिंग की सुविधा हमेशा मौजूद"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Google की जगह की जानकारी सेवा और दूसरे ऐप्लिकेशन को नेटवर्क खोजने दें, भले ही वाई-फ़ाई बंद हो"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"नेटवर्क स्कैन करने की सुविधा हमेशा मौजूद, Google की जगह की जानकारी सेवा और दूसरे ऐप्लिकेशन को नेटवर्क खोजने दें, भले ही वाई-फ़ाई बंद हो"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"मैक पता उपलब्ध नहीं है"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"बिना किसी तय नियम के चुना गया मैक पता"</string>
     <string name="title_ip_address" msgid="705842159484772807">"आईपी पता"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"वीपीएन का आईपी पता"</string>
     <string name="title_ssid" msgid="255328048344188682">"वाई-फ़ाई नेटवर्क का नाम डालें"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"इंटरनेट कनेक्शन"</string>
     <string name="connected" msgid="4981532275162345997">"कनेक्ट है"</string>
@@ -481,7 +484,7 @@
     <string name="wifi_security_type_wpa" msgid="9205358644485448199">"WPA/WPA2 PSK"</string>
     <string name="wifi_security_type_eap" msgid="3948280751219829163">"802.1x EAP"</string>
     <string name="title_wifi_no_networks_available" msgid="3696700321170616981">"स्‍कैन हो रहा है…"</string>
-    <string name="title_wifi_could_not_save" msgid="7549912968719395764">"<xliff:g id="SSID">%1$s</xliff:g> का कॉन्फ़िगरेशन नहीं सहेज सका"</string>
+    <string name="title_wifi_could_not_save" msgid="7549912968719395764">"<xliff:g id="SSID">%1$s</xliff:g> का कॉन्फ़िगरेशन सेव नहीं किया जा सका"</string>
     <string name="title_wifi_could_not_connect" msgid="6654031057635481872">"<xliff:g id="SSID">%1$s</xliff:g> से कनेक्ट नहीं हो सका"</string>
     <string name="title_wifi_could_not_connect_timeout" msgid="7825788623604214601">"<xliff:g id="SSID">%1$s</xliff:g> नहीं ढूंढा जा सका"</string>
     <string name="title_wifi_could_not_connect_authentication_failure" msgid="6626386897327862432">"वाई-फ़ाई  पासवर्ड मान्य नहीं"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"हटाएं"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> को हटाना है?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"इससे सहेजे गए पासवर्ड सहित, इस नेटवर्क से कनेक्ट होने में उपयोग होने वाली जानकारी साफ़ हो जाती है"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" मोबाइल फ़ोन से क्यूआर कोड स्कैन करके, वाई-फ़ाई से जुड़ें और दिए गए निर्देशों का पालन करें.\n \n "<b>"Android फ़ोन"</b>" में, सेटिंग -&gt; नेटवर्क और इंटरनेट -&gt; वाई-फ़ाई -&gt; वाई-फ़ाई नेटवर्क चुनें -&gt; बेहतर -&gt; डिवाइस जोड़ें और \'क्यूआर कोड स्कैन करें\' पर जाएं."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" वाई-फ़ाई से कनेक्ट करने के लिए, मोबाइल फ़ोन से क्यूआर कोड स्कैन करें और दिए गए निर्देशों का पालन करें.\n \n "<b>"Android फ़ोन"</b>" में, सेटिंग -&gt; नेटवर्क और इंटरनेट -&gt; इंटरनेट -&gt; वाई-फ़ाई नेटवर्क चुनें -&gt; डिवाइस जोड़ें और \'क्यूआर कोड स्कैन करें\' पर जाएं."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"इस कार्रवाई को रद्द करने के लिए, \'वापस जाएं\' बटन दबाएं"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"वाई-फ़ाई से कनेक्ट करने के लिए क्यूआर कोड"</string>
     <string name="share_thread_title" msgid="62095604026690777">"डिवाइस के साथ Thread नेटवर्क के क्रेडेंशियल शेयर करें"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"बैकग्राउंड की ओपैसिटी"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"कैप्‍शन इस तरह दिखाई देंगे"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"टेक्स्ट की ओपैसिटी"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"विंडो दिखाएं"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"कैप्शन विंडो का बैकग्राउंड"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"विंडो का रंग"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"विंडो की ओपैसिटी"</string>
     <string name="captions_style_0" msgid="169414884289770256">"काले पर सफ़ेद"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"इंजन कॉन्फ़िगरेशन"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"पासवर्ड बोलें"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"सिस्टम ने ऐप्लिकेशन बंद कर दिए हैं"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"इन ऐप्लिकेशन को बंद कर दिया गया है, क्योंकि ये सिस्टम की इंटरनल मेमोरी पर बहुत ज़्यादा लोड डाल रहे थे. इससे आपके टीवी पर बेवजह लोड आ सकता है. यहां जाकर, इन ऐप्लिकेशन को फिर से चालू किया जा सकता है. हालांकि, इससे यह समस्या फिर से हो सकती है."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"इन ऐप्लिकेशन को बंद कर दिया गया है, क्योंकि ये सिस्टम की मेमोरी पर बहुत ज़्यादा लोड डाल रहे थे:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"फ़िलहाल, कोई ऐप्लिकेशन बंद नहीं है"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"कुछ ऐप्लिकेशन बंद किए जा सकते हैं, ताकि टीवी की इंटरनल मेमोरी का ज़्यादा इस्तेमाल न हो."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"फ़िलहाल, यह ऐप्लिकेश बंद है. इसका फिर से इस्तेमाल करने के लिए इसे चालू करें."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"सिस्टम को ऐप्लिकेशन बंद करने की अनुमति दें"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"टीवी की इंटरनल मेमोरी का ज़्यादा इस्तेमाल न हो, इसके लिए ऐप्लिकेशन अपने-आप बंद हो जाते हैं."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"पसंदीदा इंजन"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"बोली दर"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"नमूना चलाएं"</string>
@@ -999,7 +1003,7 @@
     <string name="label_done_key" msgid="8576286462300373440">"हो गया"</string>
     <string name="wifi_setup_connection_success" msgid="3301901673876973474">"सफलतापूर्वक कनेक्ट हो गया"</string>
     <string name="wifi_setup_already_connected" msgid="2135251990280273625">"पहले से कनेक्ट है"</string>
-    <string name="wifi_setup_save_success" msgid="6862510218032734919">"सफलतापूर्वक सहेज लिया गया"</string>
+    <string name="wifi_setup_save_success" msgid="6862510218032734919">"कॉन्फ़िगरेशन सेव कर लिया गया"</string>
     <string name="device_apps_app_management_version" msgid="2119174719194899740">"वर्शन <xliff:g id="APP_VERSION">%1$s</xliff:g>"</string>
     <string name="device_apps_app_management_open" msgid="4249743535677261897">"खोलें"</string>
     <string name="device_apps_app_management_force_stop" msgid="4454221309989640309">"ज़बरदस्ती रोकें"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"उपलब्ध वर्चुअल कीबोर्ड"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"कीबोर्ड प्रबंधित करें"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"फ़िज़िकल कीबोर्ड"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> का लेआउट"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"अंग्रेज़ी (अमेरिका)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"उपयोगकर्ता का चुना गया: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"अपने-आप चुना गया: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"कीबोर्ड का लेआउट चुनें"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"डिफ़ॉल्ट"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> के लिए कीबोर्ड के लेआउट की झलक"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"अनुमति है"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"अनुमति नहीं है"</string>
     <string name="usage_access" msgid="3555037254084707746">"ऐप के इस्तेमाल से जुड़ा डेटा"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"चैनल, बाहरी इनपुट"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"चैनल"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"बाहरी इनपुट"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"तस्वीर, स्क्रीन, आवाज़"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"डिसप्ले, स्क्रीन, आवाज़"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"तस्वीर"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"स्क्रीन"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"आवाज़"</string>

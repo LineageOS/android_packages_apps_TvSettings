@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"No hay ninguna red conectada"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"La conexión Wi‑Fi está desactivada"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Desconecta el cable Ethernet para usar el Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Habilitar Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Inhabilitado cuando hay conexión Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Búsqueda siempre disponible"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Permite que el servicio de ubicación de Google y otras aplicaciones busquen redes aunque la conexión Wi-Fi esté desactivada"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Búsqueda siempre disponible, Permite que el servicio de ubicación de Google y otras aplicaciones busquen redes aunque la conexión Wi-Fi esté desactivada"</string>
@@ -178,7 +180,7 @@
     <string name="preferred_dynamic_range_title" msgid="3216820729147940951">"Formato de rango dinámico preferido"</string>
     <string name="preferred_dynamic_range_selection_system_title" msgid="4505030483876080996">"Conversión preferida por el sistema"</string>
     <string name="preferred_dynamic_range_selection_system_desc" msgid="5622795479042469982">"Permitir que el sistema gestione la conversión del formato"</string>
-    <string name="preferred_dynamic_range_selection_system_summary" msgid="4509062596428781094">"Al seleccionar esta opción, el sistema determinará un rango dinámico adecuado para que se envíe a tu pantalla y convertirá el contenido en dicho rango dinámico según sea necesario."</string>
+    <string name="preferred_dynamic_range_selection_system_summary" msgid="4509062596428781094">"Cuando esta opción está seleccionada, el sistema determina un intervalo dinámico apropiado para enviar a tu pantalla y convierte el contenido a este rango dinámico según sea necesario."</string>
     <string name="preferred_dynamic_range_selection_passthrough_desc" msgid="885503418469834735">"Adaptarse siempre al formato del contenido"</string>
     <string name="preferred_dynamic_range_selection_force_title" msgid="4448836594133973103">"Forzar conversión"</string>
     <string name="preferred_dynamic_range_selection_force_desc" msgid="1965870548185816252">"Forzar la conversión al formato preferido"</string>
@@ -205,7 +207,7 @@
     <string name="match_content_frame_rate_title" msgid="153291168560947689">"Adaptarse a la velocidad de fotogramas del contenido"</string>
     <string name="match_content_frame_rate_seamless" msgid="5577846750811067585">"Solo transición fluida"</string>
     <string name="match_content_frame_rate_seamless_summary" msgid="2737466163964133210">"Si la aplicación lo solicita, tu dispositivo intentará hacer coincidir la imagen con la velocidad de fotogramas original del contenido que veas, pero SOLO si tu televisor puede mostrar una transición fluida."</string>
-    <string name="match_content_frame_rate_seamless_not_supported_summary" msgid="98559950465123792">"La pantalla que has conectado no es compatible con las transiciones de tasa de refresco fluidas. Esta opción no tendrá ningún efecto a menos que cambies a una pantalla compatible."</string>
+    <string name="match_content_frame_rate_seamless_not_supported_summary" msgid="98559950465123792">"La pantalla conectada no admite las transiciones de frecuencia de actualización fluidas. Esta opción no tendrá efecto, a menos que cambies a una pantalla que las admita."</string>
     <string name="match_content_frame_rate_non_seamless" msgid="2702658727234710031">"Siempre"</string>
     <string name="match_content_frame_rate_non_seamless_summary" msgid="6831699459487130055">"Si la aplicación lo solicita, tu dispositivo intentará mostrar el contenido que veas en su velocidad de fotogramas original. Esto puede provocar que la pantalla se ponga en blanco durante un segundo al iniciar o terminar la reproducción del vídeo."</string>
     <string name="match_content_frame_rate_never" msgid="1678354793095148423">"Nunca"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"No disponible"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Dirección MAC aleatorizada"</string>
     <string name="title_ip_address" msgid="705842159484772807">"Dirección IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"Dirección IP de VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Introduce el nombre de la red Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Conexión a Internet"</string>
     <string name="connected" msgid="4981532275162345997">"Conectado"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Olvidar"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"¿Olvidar <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Se borrará la información usada para conectarse a esta red (incluidas las contraseñas guardadas)."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Únete a una red Wi-Fi escaneando el código QR con un teléfono móvil y siguiendo las instrucciones.\n \n Desde un "<b>"teléfono Android"</b>", ve a Ajustes -&gt; Redes e internet -&gt; Wi-Fi -&gt; Selecciona una red Wi-Fi -&gt; Avanzado -&gt; Añadir dispositivo y escanea el código QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Únete a una red Wi-Fi escaneando el código QR con un teléfono móvil y siguiendo las instrucciones.\n \n Desde un "<b>"teléfono Android"</b>", ve a Ajustes -&gt; Redes e Internet -&gt; Internet -&gt; Selecciona una red Wi-Fi -&gt; Añadir dispositivo y escanea el código QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Pulsa el botón para volver si quieres cancelar"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Código QR para conectarse a la red Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Compartir credenciales Thread con el dispositivo"</string>
@@ -584,7 +587,7 @@
     <string name="storage_free_up" msgid="5719667150891467122">"Liberar espacio de almacenamiento"</string>
     <string name="storage_free_up_clear_cached_data" msgid="858596875459698634">"Borrar datos almacenados en caché"</string>
     <string name="storage_free_up_clear_cached_data_summary" msgid="3111860361699185304">"Liberar <xliff:g id="SPACE">%1$s</xliff:g>"</string>
-    <string name="storage_free_up_clear_cached_data_info" msgid="719348815620748812">"Se borrarán archivos temporales que ocupan espacio. No se eliminarán datos guardados, como las preferencias de las aplicaciones o los vídeos descargados. No tendrás que iniciar sesión de nuevo en las aplicaciones."</string>
+    <string name="storage_free_up_clear_cached_data_info" msgid="719348815620748812">"Borra los archivos temporales que ocupan espacio. Esta acción no tendrá impacto en los datos guardados, como preferencias de apps y videos sin conexión, y no tendrás que volver a acceder en las apps."</string>
     <string name="storage_free_up_clear_cached_data_confirm_title" msgid="5047418718048910850">"¿Borrar datos almacenados en caché?"</string>
     <string name="storage_free_up_clear_cached_data_confirm_description" msgid="4840728913914074729">"Se borrarán datos en caché de las aplicaciones."</string>
     <string name="storage_free_up_uninstall_apps" msgid="7755671754934975908">"Desinstalar aplicaciones"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Opacidad del fondo"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Así aparecerán los subtítulos"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Opacidad del texto"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Mostrar ventana"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Fondo de la ventana de subtítulos"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Color de la ventana"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Opacidad de la ventana"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Blanco sobre negro"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuración del motor"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Decir contraseñas"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplicaciones inhabilitadas por el sistema"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Las siguientes aplicaciones se han inhabilitado porque estaban forzando demasiado la memoria interna del sistema, lo que podría provocar un desgaste innecesario en tu televisión. Puedes volver a habilitar las aplicaciones aquí, pero el problema podría reaparecer."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Las siguientes aplicaciones se han inhabilitado porque estaban forzando demasiado la memoria interna del sistema:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"No hay aplicaciones inhabilitadas"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Algunas aplicaciones se pueden inhabilitar para proteger la memoria interna de la televisión del desgaste excesivo."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Inhabilitada actualmente. Activa esta opción para volver a usar esta aplicación."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Permitir que el sistema inhabilite aplicaciones"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Inhabilitar automáticamente las apps para proteger la memoria interna de la TV del desgaste excesivo"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Motor preferido"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Velocidad de voz"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproducir muestra"</string>
@@ -1059,7 +1063,7 @@
     <string name="backup_erase_dialog_title" msgid="6008454053276987100"></string>
     <string name="backup_erase_dialog_message" msgid="222169533402624861">"¿Quieres dejar de crear copias de seguridad de las contraseñas de redes Wi-Fi, de los marcadores y de otros ajustes y datos de aplicaciones, además de borrar todas las copias de los servidores de Google?"</string>
     <string name="privacy_backup_data" msgid="3604057980102997914">"Copia de seguridad de mis datos"</string>
-    <string name="privacy_backup_account" msgid="4527813051841860610">"Cuenta de copia de seguridad"</string>
+    <string name="privacy_backup_account" msgid="4527813051841860610">"Cuenta de la copia de seguridad"</string>
     <string name="privacy_automatic_restore" msgid="7117805818589418118">"Restauración automática"</string>
     <string name="factory_reset_device" msgid="6509900821515094361">"Restablecer dispositivo"</string>
     <string name="factory_reset_description" msgid="6697396335158766785">"Si lo haces, se restaurarán los ajustes predeterminados del dispositivo y se borrarán todos los datos y archivos, así como todas las cuentas y aplicaciones descargadas."</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teclados virtuales disponibles"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Gestionar teclados"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Teclado físico"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Diseño de <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Inglés (EE. UU.)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Seleccionado por el usuario: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automático: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Elige el diseño del teclado"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Predeterminado"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Vista previa del diseño del teclado de <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Permitidas"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"No permitido"</string>
     <string name="usage_access" msgid="3555037254084707746">"Datos de uso de aplicaciones"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Canales, entradas externas"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Canales"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Entradas externas"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Imagen, pantalla, sonido"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Pantalla y sonido"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Imagen"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Pantalla"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Sonido"</string>

@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Желі қосылмаған"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi өшірулі"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi-ды пайдалану үшін Ethernet-ті ажыратыңыз."</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ethernet желісін қосу"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Ethernet қосылған кезде өшіріледі."</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Желілерді ылғи іздеу"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Google орынды анықтау қызметіне және басқа қолданбаларға желілерді тексеру мүмкіндігін беру (Wi-Fi өшірулі тұрса да)"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Желілерді кез келген уақытта тексеруге болады, Google орынды анықтау қызметіне және басқа қолданбаларға желілерді тексеру мүмкіндігін беру (Wi-Fi өшірулі тұрса да)"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Жоқ"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Кездейсоқ MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP мекенжайы"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP мекенжайы"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi желісінің атауын енгізіңіз"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Интернет байланысы"</string>
     <string name="connected" msgid="4981532275162345997">"Қосылды"</string>
@@ -471,8 +474,8 @@
     <string name="wifi_setting_see_fewer" msgid="8585364493300703467">"Азайту"</string>
     <string name="wifi_setting_available_networks" msgid="2096957819727319750">"Қолжетімді желілер"</string>
     <string name="wifi_setting_other_options_add_network" msgid="6490215784178866978">"Жаңа желі қосу"</string>
-    <string name="wifi_setting_other_options_add_network_via_easyconnect" msgid="2869989555950644533">"Quick connect"</string>
-    <string name="wifi_setting_other_options_add_network_via_easyconnect_info_summary" msgid="4564538591168691865">"Quick connect телефоныңыздағы QR кодын сканерлеу арқылы Wi-Fi желісіне тез қосылуға көмектеседі."</string>
+    <string name="wifi_setting_other_options_add_network_via_easyconnect" msgid="2869989555950644533">"Жылдам қосылу"</string>
+    <string name="wifi_setting_other_options_add_network_via_easyconnect_info_summary" msgid="4564538591168691865">"\"Жылдам қосылу\" функциясы телефоныңыздағы QR кодын сканерлеу арқылы Wi-Fi желісіне тез қосылуға көмектеседі."</string>
     <string name="security_type" msgid="2297615092250075696">"Қауіпсіздік түрі"</string>
     <string name="other_network" msgid="5299289104661858596">"Басқа желі…"</string>
     <string name="skip_network" msgid="3095529090560000692">"Өткізіп жіберу"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Ұмыту"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ұмытылсын ба?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Бұл осы желіге қосылу үшін пайдаланылған ақпаратты, соның ішінде, сақталған құпия сөзді тазалайды."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Ұялы телефоннан QR кодын сканерлеңіз де, нұсқауларды орындап, Wi-Fi желісіне қосылыңыз.\n \n "<b>"Android телефонынан"</b>" \"Параметрлер -&gt; Желі және интернет -&gt; Wi-Fi -&gt; Wi-Fi-ды таңдау -&gt; Кеңейтілген -&gt; Құрылғы қосу және бұдан кейін QR кодын сканерлеу\" тармағын таңдаңыз."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Ұялы телефоннан QR кодын сканерлеңіз де, нұсқауларды орындап, Wi-Fi желісіне қосылыңыз.\n \n "<b>"Android телефонынан"</b>" \"Параметрлер -&gt; Желі және интернет -&gt; Интернет -&gt; Wi-Fi-ды таңдау -&gt; Құрылғы қосу және бұдан кейін QR кодын сканерлеу\" тармағын таңдаңыз."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Бас тарту үшін \"Артқа\" түймесін басыңыз."</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi желісіне қосылуға арналған QR коды"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread тіркелу деректерін құрылғымен бөлісу"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Фонның күңгірттігі"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Титрлер осындай болады"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Мәтін күңгірттігі"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Терезені көрсету"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Субтитр терезесінің фоны"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Терезе түсі"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Терезе күңгірттігі"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Қарада ақ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Қозғалтқыш конфигурациясы"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Құпия сөздерді сөйлеу"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Жүйе өшірген қолданбалар"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Келесі қолданбалар өшірілді, себебі олар жүйенің ішкі жадына тым көп жүктеме түсіріп, теледидардың күтпеген жерден тозуына әкелуі мүмкін. Қолданбаларды осы жерде қайта қосуға болады, бірақ мәселе қайта туындауы мүмкін."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Келесі қолданбалар өшірілді, себебі олар жүйенің ішкі жадына тым көп жүктеме түсірді:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Қазіргі уақытта ешқандай қолданба өшірілмеген."</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Теледидардың ішкі жадын шамадан тыс тозудан қорғау үшін кейбір қолданбаларды өшіруге болады."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Қазір өшірулі. Бұл қолданбаны қайта пайдалану үшін қосыңыз."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Жүйеге қолданбаларды өшіруге рұқсат беру"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Теледидардың ішкі жадын шамадан тыс тозудан қорғау үшін қолданбаларды автоматты түрде өшіреді."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Қалаулы механизм"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Сөйлеу жылдамдығы"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Ойнату үлгісі"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Қолжетімді виртуалдық пернетақталар"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Пернетақталарды басқару"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Физикалық пернетақта"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> форматы"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Ағылшын тілі (АҚШ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Пайдаланушы таңдаған: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Автоматты: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Пернетақтаның орналасу ретін таңдау"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Әдепкі"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> пернетақта схемасының алғы көрінісі"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Рұқсат етілген"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Рұқсат етілмеген"</string>
     <string name="usage_access" msgid="3555037254084707746">"Пайдалану туралы дерек"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Арналар, сыртқы кірістер"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Арналар"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Сыртқы кірістер"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Сурет, экран, дыбыс"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Дисплей, экран, дыбыс"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Сурет"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Экран"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Дыбыс"</string>

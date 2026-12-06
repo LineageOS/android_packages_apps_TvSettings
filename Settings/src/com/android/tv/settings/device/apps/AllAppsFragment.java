@@ -37,6 +37,8 @@ import androidx.preference.PreferenceGroup;
 import com.android.settingslib.applications.ApplicationsState;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 import com.android.tv.settings.widget.TvIconDrawableFactory;
 
 import java.util.ArrayList;
@@ -49,6 +51,7 @@ import java.util.stream.Collectors;
  * Fragment for listing and managing all apps on the device.
  */
 @Keep
+@DirectOpenable
 public class AllAppsFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceClickListener {
 
@@ -263,7 +266,9 @@ public class AllAppsFragment extends SettingsPreferenceFragment implements
                 final String packageName = entry.info.packageName;
                 Preference recycle = group.findPreference(packageName);
                 if (recycle == null) {
-                    recycle = new Preference(getPreferenceManager().getContext());
+                    recycle = FlavorUtils.isTwoPanel(getPreferenceManager().getContext())
+                            ? new AppTwoPanelPreference(getPreferenceManager().getContext())
+                            : new Preference(getPreferenceManager().getContext());
                 }
                 final Preference newPref = bindPreference(recycle, entry);
                 newPref.setOrder(i);

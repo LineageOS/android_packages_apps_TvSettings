@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"કોઈ નેટવર્ક કનેક્ટેડ નથી"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"વાઇ-ફાઇ બંધ છે"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"વાઇ-ફાઇનો ઉપયોગ કરવા માટે, ઇથરનેટ અનપ્લગ કરો"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"ઇથરનેટ ચાલુ કરો"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"ઇથરનેટ કનેક્ટેડ હોય ત્યારે બંધ કરેલું હોય છે"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"સ્કૅનિંગ હંમેશાં ઉપલબ્ધ છે"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Google ની સ્થાન સેવા અને અન્ય ઍપ્લિકેશનોને નેટવર્ક માટે સ્કૅન કરવા દો, Wi‑Fi બંધ હોય ત્યારે પણ"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"સ્કૅનિંગ હંમેશાં ઉપલબ્ધ, Googleની સ્થાન સેવા અને અન્ય ઍપને નેટવર્ક માટે સ્કૅન કરવા દો, વાઇ-ફાઇ બંધ હોય ત્યારે પણ"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"ઉપલબ્ધ નથી"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"રેન્ડમ કરેલું MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP સરનામું"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP ઍડ્રેસ"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi નેટવર્કનું નામ દાખલ કરો"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"ઇન્ટરનેટ કનેક્શન"</string>
     <string name="connected" msgid="4981532275162345997">"કનેક્ટ કર્યુ"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"ભૂલી જાઓ"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ભૂલી ગયા?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"આ સાચવેલ પાસવર્ડ સહિત આ નેટવર્કથી કનેક્ટ કરવા માટે ઉપયોગમાં લેવાયેલ માહિતીને સાફ કરી દે છે"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" મોબાઇલ ફોનથી QR કોડ સ્કૅન કરીને વાઇ-ફાઇથી જોડાઓ અને સૂચના ફૉલો કરો.\n \n "<b>"Android ફોન"</b>"માં સેટિંગ -&gt; નેટવર્ક અને ઇન્ટરનેટ -&gt; વાઇ-ફાઇ -&gt; વાઇ-ફાઇ નેટવર્ક -&gt; પસંદ કરો, વિગતવાર -&gt; ડિવાઇસ ઉમેરો અને પછી QR કોડ સ્કૅન કરો."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" મોબાઇલ ફોનથી QR કોડ સ્કૅન કરીને વાઇ-ફાઇથી જોડાઓ અને સૂચનાઓ ફૉલો કરો.\n \n "<b>"Android ફોન"</b>"માં સેટિંગ -&gt; નેટવર્ક અને ઇન્ટરનેટ -&gt; ઇન્ટરનેટ -&gt; વાઇ-ફાઇ નેટવર્ક પસંદ કરો -&gt; ડિવાઇસ ઉમેરો અને પછી QR કોડ સ્કૅન કરો."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"રદ કરવા માટે, \'પાછળ\' જવા માટેનું બટન દબાવો"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"વાઇ-ફાઇ સાથે કનેક્ટ કરવા માટેનો QR કોડ"</string>
     <string name="share_thread_title" msgid="62095604026690777">"ડિવાઇસ સાથે Threadની લૉગ ઇન વિગત શેર કરો"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"પૃષ્ઠભૂમિની અસ્પષ્ટતા"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"ઉપશીર્ષક આના જેવા દેખાશે"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"ટેક્સ્ટની અસ્પષ્ટતા"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"વિંડો બતાવો"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"કૅપ્શન વિન્ડોનું બૅકગ્રાઉન્ડ"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"વિંડોનો રંગ"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"વિંડોની અપારદર્શકતા"</string>
     <string name="captions_style_0" msgid="169414884289770256">"કાળા પર સફેદ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"એન્જિન ગોઠવણી"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"પાસવર્ડ બોલો"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"સિસ્ટમ દ્વારા બંધ કરવામાં આવેલી ઍપ"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"નીચેની ઍપ બંધ કરવામાં આવી હતી કારણ કે તે સિસ્ટમની આંતરિક મેમરી પર વધુ પડતો ભાર મૂકી રહી હતી, જેના કારણે તમારા ટીવીને બિનજરૂરી ઘસારો લાગી શકે છે. તમે અહીં ઍપ ફરી ચાલુ કરી શકો છો, પરંતુ સમસ્યા ફરીથી આવી શકે છે."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"નીચેની ઍપ બંધ કરવામાં આવી હતી કારણ કે તે સિસ્ટમની આંતરિક મેમરી પર વધુ પડતો ભાર મૂકી રહી હતી:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"હાલમાં કોઈ ઍપ બંધ કરેલી નથી"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"ટીવીની આંતરિક મેમરીને વધુ પડતા ઘસારાથી સુરક્ષિત રાખવા માટે કેટલીક ઍપ બંધ કરી શકાય છે."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"હાલમાં બંધ કરેલી છે. આ ઍપનો ફરીથી ઉપયોગ કરવા માટે ચાલુ કરો."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"સિસ્ટમને ઍપ બંધ કરવાની મંજૂરી આપો"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"ટીવીની આંતરિક મેમરીને વધુ પડતા ઘસારાથી સુરક્ષિત રાખવા માટે ઍપને ઑટોમૅટિક રીતે બંધ કરો."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"મનપસંદ એન્જિન"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"વાણી દર"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"નમૂનો ચલાવો"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"ઉપલબ્ધ વર્ચ્યુઅલ કીબોર્ડ"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"કીબોર્ડ મેનેજ કરો"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"વાસ્તવિક કીબોર્ડ"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> લેઆઉટ"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"અંગ્રેજી (યુ એસ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"વપરાશકર્તા દ્વારા પસંદ કરેલો: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"ઑટોમૅટિક રીતે: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"કીબોર્ડ લેઆઉટ પસંદ કરો"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ડિફૉલ્ટ"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> માટે કીબોર્ડ લેઆઉટનો પ્રીવ્યૂ"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"મંજૂરી છે"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"મંજૂરી નથી"</string>
     <string name="usage_access" msgid="3555037254084707746">"ઍપ વપરાશનો ડેટા"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"ચૅનલ, બાહ્ય ઇનપુટ"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"ચૅનલ"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"બાહ્ય ઇનપુટ"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"ચિત્ર, સ્ક્રીન, સાઉન્ડ"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"ડિસ્પ્લે, સ્ક્રીન, સાઉન્ડ"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"ચિત્ર"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"સ્ક્રીન"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"સાઉન્ડ"</string>

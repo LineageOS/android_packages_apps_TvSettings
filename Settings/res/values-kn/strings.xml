@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"ಯಾವುದೇ ನೆಟ್‌ವರ್ಕ್‌ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"ವೈ-ಫೈ ಆಫ್ ಮಾಡಲಾಗಿದೆ"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"ವೈ-ಫೈ ಅನ್ನು ಬಳಸಲು ಇಥರ್ನೆಟ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"ಇಥರ್ನೆಟ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"ಇಥರ್ನೆಟ್ ಕನೆಕ್ಟ್ ಆಗಿರುವಾಗ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"ಸ್ಕ್ಯಾನಿಂಗ್‌ ಯಾವಾಗಲೂ ಲಭ್ಯ"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"ವೈ-ಫೈ ಆಫ್‌‌ ಆಗಿದ್ದಾಗಲೂ ಸಹ Google ನ ಸ್ಥಳ ಸೇವೆಗಳು ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್‌‌ ಮಾಡಲು ಅನುಮತಿಸಿ"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"ಸ್ಕ್ಯಾನಿಂಗ್ ಯಾವಾಗಲೂ ಲಭ್ಯ, ವೈ-ಫೈ ಆಫ್‌‌ ಆಗಿದ್ದಾಗಲೂ ಸಹ Google ನ ಸ್ಥಳ ಸೇವೆಗಳು ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್‌‌ ಮಾಡಲು ಅನುಮತಿಸಿ"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"ಲಭ್ಯವಿಲ್ಲ"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"ಯಾದೃಚ್ಛಿಕಗೊಳಿಸಿದ MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP ವಿಳಾಸ"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP ವಿಳಾಸ"</string>
     <string name="title_ssid" msgid="255328048344188682">"ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ"</string>
     <string name="connected" msgid="4981532275162345997">"ಸಂಪರ್ಕಗೊಂಡಿದೆ"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"ಮರೆತುಬಿಡಿ"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ಅನ್ನು ಮರೆತುಬಿಡಬೇಕೇ?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"ಇದು ಉಳಿಸಲಾಗಿರುವ ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿದಂತೆ, ಈ ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕಿಸಲು ಬಳಸಲಾಗಿರುವ ಮಾಹಿತಿಯನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" ನಿಮ್ಮ ಮೊಬೈಲ್ ಫೋನ್‌ ಸಹಾಯದಿಂದ QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ವೈಫೈಗೆ ಸೇರಿ ಹಾಗೂ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.\n \n "<b>"Android ಫೋನ್‌ನಿಂದ"</b>" ಸೆಟ್ಟಿಂಗ್‌ಗಳು -&gt; ನೆಟ್‌ವರ್ಕ್ &amp; ಇಂಟರ್ನೆಟ್ -&gt; ವೈ-ಫೈ -&gt; ವೈ-ಫೈ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ -&gt; ಸುಧಾರಿತ -&gt; ಸಾಧನವನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಂತರ QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಆಯ್ಕೆಗೆ ಹೋಗಿ."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" ನಿಮ್ಮ ಮೊಬೈಲ್ ಫೋನ್‌ ಸಹಾಯದಿಂದ QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ವೈಫೈಗೆ ಸೇರಿಕೊಳ್ಳಿ ಹಾಗೂ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.\n \n "<b>"Android ಫೋನ್‌ನಿಂದ"</b>" ಸೆಟ್ಟಿಂಗ್‌ಗಳು -&gt; ನೆಟ್‌ವರ್ಕ್ &amp; ಇಂಟರ್ನೆಟ್ -&gt; ಇಂಟರ್ನೆಟ್ -&gt; ವೈ-ಫೈ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ -&gt; ಸಾಧನವನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಂತರ QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಆಯ್ಕೆಗೆ ಹೋಗಿ."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"ರದ್ದುಗೊಳಿಸಲು, ಹಿಂದಿರುಗು ಬಟನ್ ಅನ್ನು ಒತ್ತಿ"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"ವೈ-ಫೈಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು QR ಕೋಡ್"</string>
     <string name="share_thread_title" msgid="62095604026690777">"ಸಾಧನದೊಂದಿಗೆ ಥ್ರೆಡ್ ರುಜುವಾತುಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"ಹಿನ್ನೆಲೆ ಅಪಾರದರ್ಶಕತೆ"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"ಶೀರ್ಷಿಕೆಯು ಈ ರೀತಿಯಾಗಿ ಕಂಡುಬರುತ್ತದೆ"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"ಪಠ್ಯ ಅಪಾರದರ್ಶಕತೆ"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"ವಿಂಡೊ ತೋರಿಸು"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"ಕ್ಯಾಪ್ಶನ್ ವಿಂಡೊ ಹಿನ್ನೆಲೆ"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"ವಿಂಡೋ ಬಣ್ಣ"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"ವಿಂಡೋ ಅಪಾರದರ್ಶಕತೆ"</string>
     <string name="captions_style_0" msgid="169414884289770256">"ಕಪ್ಪು ಬಣ್ಣದಲ್ಲಿ ಬಿಳಿ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"ಎಂಜಿನ್ ಕಾನ್ಫಿಗರೇಶನ್‌"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಹೇಳು"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"ಸಿಸ್ಟಂನಿಂದ ಆ್ಯಪ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"ಈ ಕೆಳಗಿನ ಆ್ಯಪ್‌ಗಳು ಸಿಸ್ಟಂನ ಆಂತರಿಕ ಮೆಮೊರಿಯ ಮೇಲೆ ಅತಿಯಾದ ಒತ್ತಡವನ್ನು ಬೀರುತ್ತಿರುವುದರಿಂದ ಅವುಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ, ಇದು ನಿಮ್ಮ ಟಿವಿಯ ಮೇಲೆ ಅನಗತ್ಯ ಒತ್ತಡವನ್ನುಂಟುಮಾಡಬಹುದು. ನೀವು ಇಲ್ಲಿ ಆ್ಯಪ್‌ಗಳನ್ನು ಪುನಃ ಸಕ್ರಿಯಗೊಳಿಸಬಹುದು, ಆದರೆ ಸಮಸ್ಯೆ ಮತ್ತೆ ಕಾಣಿಸಿಕೊಳ್ಳಬಹುದು."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"ಈ ಕೆಳಗಿನ ಆ್ಯಪ್‌ಗಳು ಸಿಸ್ಟಂನ ಆಂತರಿಕ ಮೆಮೊರಿಯ ಮೇಲೆ ಅತಿಯಾದ ಒತ್ತಡವನ್ನು ಬೀರುತ್ತಿರುವುದರಿಂದ ಅವುಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"ಪ್ರಸ್ತುತ ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿಲ್ಲ"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"ಅತಿಯಾದ ಬಳಕೆಯಿಂದ ಟಿವಿಯ ಆಂತರಿಕ ಮೆಮೊರಿಗೆ ಉಂಟಾಗುವ ಹಾನಿಯಿಂದ ರಕ್ಷಿಸಲು ಕೆಲವು ಆ್ಯಪ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬಹುದು."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"ಪ್ರಸ್ತುತ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ. ಈ ಆ್ಯಪ್‌ ಅನ್ನು ಮತ್ತೆ ಬಳಸಲು ಆನ್‌ ಮಾಡಿ."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"ಆ್ಯಪ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಸಿಸ್ಟಂಗೆ ಅನುಮತಿಸಿ"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"ಟಿವಿಯ ಆಂತರಿಕ ಮೆಮೊರಿಯನ್ನು ಅತಿಯಾದ ಬಳಕೆಯಿಂದ ರಕ್ಷಿಸಲು ಆ್ಯಪ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"ಪ್ರಾಶಸ್ತ್ಯದ ಎಂಜಿನ್"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"ಮಾತಿನ ದರ"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"ಮಾದರಿ ಪ್ಲೇ ಮಾಡಿ"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"ಲಭ್ಯವಿರುವ ವರ್ಚುಯಲ್ ಕೀಬೋರ್ಡ್‌ಗಳು"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"ಕೀಬೋರ್ಡ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"ಭೌತಿಕ ಕೀಬೋರ್ಡ್‌"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> ಲೇಔಟ್"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"ಇಂಗ್ಲಿಷ್ (US)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"ಬಳಕೆದಾರರು ಆಯ್ಕೆಮಾಡಿರುವುದು: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"ಆಟೋಮೆಟಿಕ್: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"ಕೀಬೋರ್ಡ್ ಲೇಔಟ್ ಆರಿಸಿ"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"ಡೀಫಾಲ್ಟ್"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> ಗಾಗಿ ಕೀಬೋರ್ಡ್ ಲೇಔಟ್ ಪೂರ್ವವೀಕ್ಷಣೆ"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"ಅನುಮತಿಸಲಾಗಿದೆ"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
     <string name="usage_access" msgid="3555037254084707746">"ಆ್ಯಪ್ ಬಳಕೆಯ ಡೇಟಾ"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"ಚಾನಲ್‌ಗಳು, ಬಾಹ್ಯ ಇನ್‌ಪುಟ್‌ಗಳು"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"ಚಾನಲ್‌ಗಳು"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"ಬಾಹ್ಯ ಇನ್‌ಪುಟ್‌ಗಳು"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"ಚಿತ್ರ, ಸ್ಕ್ರೀನ್, ಧ್ವನಿ"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"ಡಿಸ್‌ಪ್ಲೇ, ಸ್ಕ್ರೀನ್, ಸೌಂಡ್"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"ಚಿತ್ರ"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"ಸ್ಕ್ರೀನ್"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"ಧ್ವನಿ"</string>

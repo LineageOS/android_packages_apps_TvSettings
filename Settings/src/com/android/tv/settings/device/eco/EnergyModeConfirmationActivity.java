@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device.eco;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.annotation.Nullable;
 import android.content.Context;
 import android.graphics.drawable.Icon;
@@ -48,6 +50,7 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         if (savedInstanceState == null) {
             String energyModeId = getIntent().getStringExtra(EXTRA_ENERGY_MODE_ID);
@@ -83,6 +86,7 @@ public class EnergyModeConfirmationActivity extends FragmentActivity {
                     .setHintText(context.getString(energyMode.ecoHintRes))
                     .setPositiveButton(context.getString(R.string.settings_confirm))
                     .setNegativeButton(context.getString(R.string.settings_cancel))
+                    .setInitialFocusOnNegativeButton(true)
                     .build();
 
             args.putString(EXTRA_ENERGY_MODE_ID, context.getString(energyMode.identifierRes));

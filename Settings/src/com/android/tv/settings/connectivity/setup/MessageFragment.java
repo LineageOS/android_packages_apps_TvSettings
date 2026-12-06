@@ -79,7 +79,6 @@ public class MessageFragment extends Fragment {
             titleView.setVisibility(View.VISIBLE);
             if (AccessibilityHelper.forceFocusableViews(getActivity())) {
                 titleView.setFocusable(true);
-                titleView.setFocusableInTouchMode(true);
             }
         } else {
             titleView.setVisibility(View.GONE);

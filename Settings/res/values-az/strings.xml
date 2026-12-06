@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Qoşulu şəbəkə yoxdur"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi söndürüldü"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi istifadə etmək üçün Ethernet-i ayırın"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ethernet-i aktivləşdirin"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Ethernet qoşulduqda deaktiv edilir"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Skan hər zaman əlçatımlıdır"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Wi-Fi qapalı olsa da belə, Google\'un yerləşmə xidməti və digər tətbiqlərə şəbəkə skanı etməyə icazə ve"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Skanlama həmişə əlçatandır: Wi-Fi qapalı olsa da belə, Google\'un yerləşmə xidməti və digər tətbiqlərə şəbəkələri skan etməyə icazə verin"</string>
@@ -286,7 +288,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Aksesuarlar"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Pult"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"Pult ayarları"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Məsafədən idarə düymələrini ayarlayın"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"İdarə düymələrinin ayarlanması"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"TV\'lər, qəbuledicilər və səs panellərində səsi, yandırıb-söndürməni və girişi idarə edin"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"Qoşun"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"%1$s cihazına qoşulun"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Əlçatan deyil"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Təsadüfi MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP ünvanı"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP ünvanı"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi şəbəkəsinin adını yazın"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"İnternet bağlantısı"</string>
     <string name="connected" msgid="4981532275162345997">"Qoşulu"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Unudun"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> unudulsun?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Bu, saxlanılmış parol daxil olmaqla bu şəbəkəyə qoşulmaq üçün istifadə olunan məlumatı silir"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Mobil telefonunuzdan QR kodunu skan edərək Wi-Fi\'a qoşulun və təlimatları izləyin.\n \n "<b>"Android Telefonunda"</b>" Ayarlar -&gt; Şəbəkə və internet -&gt; Wi-Fi -&gt; Wi-Fi seç -&gt; Qabaqcıl -&gt; Cihaz əlavə et bölməsinə keçin və QR kodunu skan edin."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Mobil telefonunuzdan QR kodunu skan edərək Wi-Fi-a qoşulun və təlimatlara əməl edin.\n \n "<b>"Android smartfonunda"</b>" Ayarlar -&gt; Şəbəkə və internet -&gt; İnternet -&gt; Wi-Fi seçin -&gt; Cihaz əlavə edin bölməsinə keçin və QR kodunu skan edin."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Ləğv etmək üçün Geri düyməsinə basın"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi-a qoşulmaq üçün QR kodu"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread üzrə giriş məlumatlarını cihazla paylaşın"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Arxa fon tutqunluğu"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Başlıqlar belə görünəcək"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Mətnin qeyri-şəffaflığı"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Pəncərəni göstərin"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Altyazı pəncərəsinin arxa fonu"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Pəncərə rəngi"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Pəncərənin qeyri-şəffaflığı"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Qara üstündə ağ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Mühərrikin konfiqurasiyası"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Parolları səsləndirin"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Sistem tərəfindən deaktiv edilən tətbiqlər"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Aşağıdakı tətbiqlər sistemin daxili yaddaşına həddindən artıq təzyiq etdiyi üçün deaktiv edildi. Bu, TV-nizin lazımsız şəkildə köhnəlməsinə səbəb ola bilər. Tətbiqləri burada yenidən aktiv edə bilərsiniz, lakin problem yenidən yarana bilər."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Aşağıdakı tətbiqlər sistemin daxili yaddaşına həddindən artıq təzyiq göstərdiyi üçün deaktiv edildi:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Hazırda deaktiv edilmiş tətbiq yoxdur"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"TV-nin daxili yaddaşını həddindən artıq aşınmadan qorumaq üçün bəzi tətbiqlər deaktiv edilə bilər."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Hazırda deaktivdir. Bu tətbiqdən yenidən istifadə etmək üçün aktiv edin."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Sistemin tətbiqləri deaktiv etməsinə icazə verin"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"TV-nin daxili yaddaşını həddindən artıq aşınmadan qorumaq üçün tətbiqləri avtomatik deaktiv edin."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Defolt nitq sintezatoru"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Nitq diapazonu"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Play nümunəsi"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Əlçatan virtual klaviaturalar"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Klaviaturaları idarə edin"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fiziki klaviatura"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> düzəni"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"İngilis (ABŞ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"İstifadəçi seçib: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Avtomatik: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Klaviatura düzənini seçin"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Defolt"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> üçün klaviatura düzümü önizləməsi"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"İcazəli"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"İcazə verilmir"</string>
     <string name="usage_access" msgid="3555037254084707746">"Tətbiq istifadəsi datası"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanallar, xarici girişlər"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanallar"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Xarici girişlər"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Şəkil, ekran, səs"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Displey, ekran, səs"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Şəkil"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Ekran"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Səs"</string>

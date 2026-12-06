@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Nav izveidots savienojums ne ar vienu tīklu"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi ir izslēgts."</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Atvienojiet tīklu Ethernet, lai izmantotu Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Iespējot tīklu Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Atspējots, kad ir izveidots tīkla Ethernet savienojums"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Meklēšana vienmēr pieejama"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Atļaut Google atrašanās vietas pakalpojumam un citām lietotnēm meklēt tīklus, pat ja Wi-Fi savienojums ir izslēgts"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Meklēšana vienmēr pieejama: atļaujiet Google atrašanās vietas pakalpojumam un citām lietotnēm meklēt tīklus, pat ja Wi-Fi savienojums ir izslēgts."</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Nav pieejama"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Nejauši atlasīta MAC adrese"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP adrese"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP adrese"</string>
     <string name="title_ssid" msgid="255328048344188682">"Ievadiet Wi-Fi tīkla nosaukumu"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Interneta savienojums"</string>
     <string name="connected" msgid="4981532275162345997">"Savienots"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Aizmirst"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Vai aizmirst tīklu <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Tiks dzēsta informācija, kas izmantota savienojuma izveidei ar šo tīklu, tostarp saglabātā parole."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Pievienojieties Wi-Fi tīklam, skenējot kvadrātkodu mobilajā tālrunī, un izpildiet sniegtos norādījumus.\n \n "<b>"Android tālrunī"</b>" atveriet sadaļu Iestatījumi -&gt; Tīkls un internets -&gt; Wi-Fi -&gt; Atlasīt Wi-Fi -&gt; Papildu -&gt; Pievienot ierīci. Pēc tam skenējiet kvadrātkodu."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Pievienojieties Wi-Fi tīklam, skenējot ātrās atbildes kodu mobilajā tālrunī, un izpildiet sniegtos norādījumus.\n \n "<b>"Android tālrunī"</b>" atveriet sadaļu Iestatījumi -&gt; Tīkls un internets -&gt; Internets -&gt; Atlasīt Wi-Fi -&gt; Pievienot ierīci. Pēc tam skenējiet kvadrātkodu."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Nospiediet pogu Atpakaļ, lai atceltu darbību."</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Kvadrātkods savienojuma izveidei ar Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread akreditācijas datu kopīgošana ar ierīci"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Fona necaurredzamība"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Subtitri izskatīsies šādi:"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Teksta necaurredzamība"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Rādīt logā"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Subtitru loga fons"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Loga krāsa"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Loga necaurredzamība"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Balts uz melna"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Programmas konfigurācija"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Izrunāt paroles"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Sistēmas atspējotas lietotnes"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Tālāk norādītās lietotnes tika atspējotas, jo tās pārmērīgi noslogoja sistēmas iekšējo atmiņu, kas var izraisīt nevajadzīgu televizora nolietojumu. Šeit varat atkārtoti iespējot lietotnes, taču problēma var rasties atkārtoti."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Tālāk norādītās lietotnes tika atspējotas, jo tās pārmērīgi noslogoja sistēmas iekšējo atmiņu."</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Pašlaik nav atspējota neviena lietotne"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Dažas lietotnes var atspējot, lai aizsargātu televizora iekšējo atmiņu no pārmērīga nolietojuma."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Pašlaik ir atspējota Ieslēdziet to, lai atkal varētu izmantot šo lietotni."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Atļaut sistēmai atspējot lietotnes"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automātiski atspējot lietotnes, lai aizsargātu televizora iekšējo atmiņu no pārmērīgas noslodzes."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Vēlamā programma"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Runas ātrums"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Atskaņot paraugu"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Pieejamās virtuālās tastatūras"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Pārvaldīt tastatūras"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fiziskā tastatūra"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> izkārtojums"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Angļu (ASV)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Lietotāja atlasītais izkārtojums: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automātiski: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Tastatūras izkārtojuma izvēle"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Noklusējums"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> tastatūras izkārtojuma priekšskatījums"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Atļauta"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nav atļauta"</string>
     <string name="usage_access" msgid="3555037254084707746">"Lietotņu lietojuma dati"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanāli, ārējās ieejas"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanāli"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Ārējās ieejas"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Attēls, ekrāns, skaņa"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Displejs, ekrāns, skaņa"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Attēls"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Ekrāns"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Skaņa"</string>

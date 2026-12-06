@@ -125,6 +125,7 @@ public class ClearDefaultsPreference extends AppActionPreference {
           .setTitle(getString(R.string.device_apps_app_management_clear_default))
           .setPositiveButton(getString(R.string.settings_confirm))
           .setNegativeButton(getString(R.string.settings_cancel))
+          .setInitialFocusOnNegativeButton(true)
           .build();
     }
 

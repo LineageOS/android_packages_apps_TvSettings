@@ -16,6 +16,7 @@
 package com.android.tv.settings.connectivity;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,6 +44,9 @@ public class WifiUtils {
 
   /** Truncates IP address to 32 characters with ellipse or first whitespace if it is too long */
   public static CharSequence truncateIpAddress(CharSequence input) {
+    if (input == null) {
+      return null;
+    }
     final int MAX_LENGTH = 28;
     final String ELLIPSIS = " ...";
 
@@ -68,6 +72,7 @@ public class WifiUtils {
 
   public static class IpAddressInfoFragment extends InfoFragment {
     public static String ARG_IP_ADDRESS_EXTRA = "IP_ADDRESS_EXTRA";
+    public static String ARG_TITLE_EXTRA = "TITLE_EXTRA";
 
     public IpAddressInfoFragment() {}
 
@@ -76,8 +81,12 @@ public class WifiUtils {
         LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
       View view = super.onCreateView(inflater, container, savedInstanceState);
       CharSequence ipAddress = getArguments().getCharSequence(ARG_IP_ADDRESS_EXTRA);
+      CharSequence title = getArguments().getCharSequence(ARG_TITLE_EXTRA);
+      if (TextUtils.isEmpty(title)) {
+        title = getActivity().getString(R.string.title_ip_address);
+      }
       ((TextView) view.findViewById(com.android.tv.twopanelsettings.R.id.info_title))
-          .setText(getActivity().getString(R.string.title_ip_address));
+          .setText(title);
       view.findViewById(com.android.tv.twopanelsettings.R.id.info_title)
           .setVisibility(View.VISIBLE);
       ((TextView) view.findViewById(com.android.tv.twopanelsettings.R.id.info_summary))

@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.device;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
@@ -30,6 +32,7 @@ public class LimitNetworkInStandbyConfirmationDialogActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.limit_network_in_standby_confirm_title)

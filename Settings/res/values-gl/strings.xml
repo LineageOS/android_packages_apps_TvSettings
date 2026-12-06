@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Sen conexión de rede"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"A wifi está desactivada"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Desconecta o cable Ethernet para usar a wifi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Activar Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Desactívase ao conectar o cable Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Buscar redes sempre"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Permite ao servizo de localización de Google e a outras aplicacións buscar redes, aínda que a wifi estea desactivada"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Buscar redes sempre. Permite ao servizo de situación de Google e a outras aplicacións buscar redes, aínda que a wifi estea desactivada"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Non dispoñible"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Enderezo MAC aleatorio"</string>
     <string name="title_ip_address" msgid="705842159484772807">"Enderezo IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"Enderezo IP da VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Introduce o nome da rede wifi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Conexión a Internet"</string>
     <string name="connected" msgid="4981532275162345997">"Conectado"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Borrar"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Queres borrar a rede <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Borrarase a información usada para conectarse a esta rede, incluídos os contrasinais gardados"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Para conectarte a unha rede wifi, escanea o código QR cun teléfono móbil e sigue as instrucións.\n \n Se tes un "<b>"teléfono Android"</b>", vai a Configuración -&gt; Rede e Internet -&gt; Wifi -&gt; Seleccionar wifi -&gt; Configuración avanzada -&gt; Engadir dispositivo e, a continuación, escanea o código QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Para conectarte a unha rede wifi, escanea o código QR cun teléfono móbil e sigue as instrucións.\n \n Se tes un "<b>"teléfono Android"</b>", vai a Configuración -&gt; Rede e Internet -&gt; Internet -&gt; Seleccionar wifi -&gt; Engadir dispositivo e, a continuación, escanea o código QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Para cancelar a acción, preme o botón Atrás"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Código QR para conectarse á wifi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Compartir as credenciais de Thread co dispositivo"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Opacidade do fondo"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Os subtítulos veranse así"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Opacidade do texto"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Mostrar ventá"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Fondo da ventá dos subtítulos"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Cor da ventá"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Opacidade da ventá"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Branco sobre negro"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuración do motor"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Pronunciar contrasinais"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplicacións desactivadas polo sistema"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Desactiváronse as seguintes aplicacións porque estaban sometendo a memoria interna do sistema a un esforzo excesivo, o que pode provocar un desgaste innecesario na televisión. Podes volver activar as aplicacións aquí, pero é posible que o problema se produza de novo."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Desactiváronse as seguintes aplicacións porque estaban sometendo a memoria interna do sistema a un esforzo excesivo:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Neste momento non hai ningunha aplicación desactivada"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Algunhas aplicacións poden desactivarse para protexer a memoria interna da televisión dun desgaste excesivo."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Actualmente desactivada. Actívaa para volver usar esta aplicación."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Permitir que o sistema desactive aplicacións"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Desactiva automaticamente as aplicacións para evitar o desgaste da memoria interna da televisión."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Motor preferido"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Velocidade da fala"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproducir mostra"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teclados virtuais dispoñibles"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Xestionar teclados"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Teclado físico"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Deseño: <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Inglés (EUA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Selección do usuario: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Selección automática: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Seleccionar deseño do teclado"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Predeterminado"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Vista previa do deseño do teclado para <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Con permiso"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Sen permiso"</string>
     <string name="usage_access" msgid="3555037254084707746">"Datos de uso das aplicacións"</string>
@@ -1115,8 +1124,8 @@
     <string name="directory_access" msgid="7338555825237012006">"Acceso ao directorio"</string>
     <string name="directory_access_description" msgid="3630855858552422012">"Estas aplicacións teñen permiso para acceder a determinados directorios."</string>
     <string name="directory_on_volume" msgid="5628089584970521703">"<xliff:g id="VOLUME">%1$s</xliff:g> (<xliff:g id="DIRECTORY">%2$s</xliff:g>)"</string>
-    <string name="system_alert_window_settings" msgid="5790572489650085051">"Mostrar sobre outras aplicacións"</string>
-    <string name="permit_draw_overlay" msgid="5312730681030266735">"Mostrar sobre outras apps"</string>
+    <string name="system_alert_window_settings" msgid="5790572489650085051">"Superpor a outras aplicacións"</string>
+    <string name="permit_draw_overlay" msgid="5312730681030266735">"Permitir superpor a outras aplicacións"</string>
     <string name="allow_overlay_description" msgid="5152329837278240259">"Permite que unha aplicación se mostre enriba doutras aplicacións que estás utilizando. Pode interferir no uso desas aplicacións ou cambiar a forma na que aparecen ou se comportan."</string>
     <string name="media_management_apps_title" msgid="4896585493944143777">"Aplicacións de xestión multimedia"</string>
     <string name="media_management_apps_toggle_label" msgid="5400248012560984356">"Permitir á aplicación a xestión multimedia"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Canles e entradas externas"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Canles"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Entradas externas"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Imaxe, pantalla e son"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Pantalla, son"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Imaxe"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Pantalla"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Son"</string>

@@ -18,7 +18,6 @@ package com.android.tv.settings.connectivity;
 
 import android.content.Context;
 import android.content.Intent;
-import android.net.wifi.WifiConfiguration;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
@@ -35,6 +34,7 @@ import com.android.tv.settings.connectivity.setup.AddStartState;
 import com.android.tv.settings.connectivity.setup.AdvancedWifiOptionsFlow;
 import com.android.tv.settings.connectivity.setup.ConnectFailedState;
 import com.android.tv.settings.connectivity.setup.ConnectState;
+import com.android.tv.settings.connectivity.setup.EnterIdentityState;
 import com.android.tv.settings.connectivity.setup.EnterPasswordState;
 import com.android.tv.settings.connectivity.setup.KnownNetworkState;
 import com.android.tv.settings.connectivity.setup.OptionsOrConnectState;
@@ -66,6 +66,7 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
     private StateMachine mStateMachine;
     private State mConnectFailureState;
     private State mConnectState;
+    private State mEnterIdentityState;
     private State mEnterPasswordState;
     private State mKnownNetworkState;
     private State mSuccessState;
@@ -100,6 +101,7 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
         mStateMachine = ViewModelProviders.of(this).get(StateMachine.class);
         mStateMachine.setCallback(mStateMachineCallback);
         mKnownNetworkState = new KnownNetworkState(this);
+        mEnterIdentityState = new EnterIdentityState(this);
         mEnterPasswordState = new EnterPasswordState(this);
         mConnectState = new ConnectState(this);
         mConnectFailureState = new ConnectFailedState(this);
@@ -123,16 +125,21 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
                 mAddStartState,
                 StateMachine.PASSWORD,
                 mEnterPasswordState);
+        mStateMachine.addState(mAddStartState, StateMachine.IDENTITY, mEnterIdentityState);
         mStateMachine.addState(
                 mAddStartState,
                 StateMachine.CONNECT,
                 mConnectState);
+
+        /* Enter Identity */
+        mStateMachine.addState(mEnterIdentityState, StateMachine.CONTINUE, mEnterPasswordState);
 
         /* Enter Password */
         mStateMachine.addState(
                 mEnterPasswordState,
                 StateMachine.OPTIONS_OR_CONNECT,
                 mOptionsOrConnectState);
+
 
         /* Option or Connect */
         mStateMachine.addState(
@@ -143,6 +150,11 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
                 mOptionsOrConnectState,
                 StateMachine.RESTART,
                 mEnterPasswordState);
+
+        mStateMachine.addState(
+                mOptionsOrConnectState,
+                StateMachine.IDENTITY,
+                mEnterIdentityState);
 
         /* Connect */
         mStateMachine.addState(
@@ -183,7 +195,14 @@ public class WifiConnectionActivity extends InstrumentedActivity implements
         userChoiceInfo.setWifiSecurity(AccessPoint.getSecurity(wifiEntry));
 
         if (wifiEntry.shouldEditBeforeConnect()) {
-            mStateMachine.setStartState(mEnterPasswordState);
+            // For EAP (enterprise) WiFi, we need to start from identity input,
+            // not password. Route to AddStartState which will determine the
+            // correct starting step based on the security type.
+            if (AccessPoint.SECURITY_EAP == userChoiceInfo.getWifiSecurity()) {
+                mStateMachine.setStartState(mAddStartState);
+            } else {
+                mStateMachine.setStartState(mEnterPasswordState);
+            }
         } else if (wifiEntry.isSaved()) {
             mStateMachine.setStartState(mKnownNetworkState);
         } else {

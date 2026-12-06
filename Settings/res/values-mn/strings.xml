@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Холбогдсон сүлжээ алга"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi унтраалттай байна"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi-г ашиглахын тулд Этернэтийг салгана уу"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Этернэтийг идэвхжүүлэх"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Этернэт холбогдсон үед идэвхгүй болно"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Сүлжээ хайхад үргэлж бэлэн"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Google-н байршлын үйлчилгээ болон бусад апп-д Wi-Fi унтраалттай эсэхээс үл хамааран сүлжээ хайх"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Үргэлж скан хийх боломжтой, Google-н байршлын үйлчилгээ болон бусад аппад Wi-Fi унтраалттай үед ч сүлжээг скан хийх боломж олгоорой"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Боломжгүй"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Санамсаргүй байдлаар эмхэлсэн MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP хаяг"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN-н IP хаяг"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi сүлжээний нэрийг оруулна уу"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Интернэт холболт"</string>
     <string name="connected" msgid="4981532275162345997">"Холбогдсон"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Мартах"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g>-г мартах уу?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Ингэснээр тус сүлжээнд холбогдоход шаардагддаг хадгалагдсан нууц үг гэх мэт мэдээллийг арилгах болно"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Мобайл утаснаас QR кодыг скан хийснээр Wi-Fi-д нэгдэж, зааварчилгааг дагана уу.\n \n "<b>"Android утаснаасаа"</b>" Тохиргоо -&gt; Сүлжээ &amp; Интернэт -&gt; Wi-Fi -&gt; Wi-Fi сонгох -&gt; Дэвшилтэт -&gt; Төхөөрөмж нэмэх рүү очоод, дараа нь QR кодыг скан хийнэ үү."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Гар утаснаас QR кодыг скан хийснээр Wi-Fi-д нэгдэж, зааварчилгааг дагана уу.\n \n "<b>"Android утаснаасаа"</b>" Тохиргоо -&gt; Сүлжээ, интернэт -&gt; Интернэт -&gt; Wi-Fi сонгох -&gt; Төхөөрөмж нэмэх рүү очоод, QR кодыг скан хийнэ үү."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Цуцлахын тулд буцах товчлуурыг дарна уу"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi-д холбогдоход зориулсан QR код"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Дэд процессын нэвтрэх мэдээллийг төхөөрөмжтэй хуваалцах"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Арын дэвсгэрийн тод байдал"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Хадмал тескт дараахтай адил харагдана"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Текстийн тод байдал"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Цонх харуулах"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Тайлбарын цонхны дэвсгэр"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Цонхны өнгө"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Цонхны бүүдэгрэл"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Хар дээр цагаан"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Хөдөлгүүрийн оновчилол"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Нууц үгийг хэлэх"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Системээс идэвхгүй болгосон аппууд"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Дараах аппууд системийн дотоод санах ойд хэт их ачаалал өгч байсан тул идэвхгүй болгосон. Энэ нь таны ТВ-д шаардлагагүй элэгдэл үүсгэж болзошгүй. Та аппуудыг эндээс дахин идэвхжүүлэх боломжтой ч энэ асуудал дахин тохиолдож болзошгүй."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Дараах аппууд системийн дотоод санах ойд хэт их ачаалал өгч байсан тул идэвхгүй болгосон:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Одоогоор ямар ч аппыг идэвхгүй болгоогүй"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"ТВ-ийн дотоод санах ойг хэт элэгдэхээс хамгаалахын тулд зарим аппыг идэвхгүй болгох боломжтой."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Одоогоор идэвхгүй болгосон. Энэ аппыг дахин ашиглахын тулд асаана уу."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Системд аппуудыг идэвхгүй болгохыг зөвшөөрөх"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"ТВ-ийн дотоод санах ойг хэт элэгдэхээс хамгаалахын тулд аппуудыг автоматаар идэвхгүй болгоно."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Сонгосон систем"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Ярианы түвшин"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Жишээг тоглуулах"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Боломжтой виртуал гар"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Гарыг удирдах"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Биет гар"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g>-н бүдүүвч"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Англи (АНУ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Хэрэглэгчийн сонгосон: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Автомат: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Гарын бүдүүвчийг сонгох"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Өгөгдмөл"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g>-н гарын бүдүүвчийн урьдчилан харагдах байдал"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Зөвшөөрсөн"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Зөвшөөрөөгүй"</string>
     <string name="usage_access" msgid="3555037254084707746">"Аппын ашиглалтын өгөгдөл"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Суваг, гадаад оролт"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Суваг"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Гадаад оролт"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Зураг, дэлгэц, дуу"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Дэлгэц, дуу чимээ"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Зураг"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Дэлгэц"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Дуу"</string>

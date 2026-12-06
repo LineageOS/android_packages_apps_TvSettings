@@ -32,6 +32,7 @@ import androidx.preference.TwoStatePreference;
 
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -42,6 +43,7 @@ import java.util.Set;
  * Fragment to control TV input settings.
  */
 @Keep
+@DirectOpenable
 public class InputsFragment extends SettingsPreferenceFragment {
 
     private static final String KEY_CONNECTED_INPUTS = "connected_inputs";

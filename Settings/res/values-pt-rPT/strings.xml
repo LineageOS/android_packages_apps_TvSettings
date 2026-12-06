@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Sem redes ligadas."</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"O Wi-Fi está desativado."</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Desligue a Ethernet para usar o Wi-Fi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ativar Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Desativado quando a Ethernet está ligada"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Procura sempre disponível"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Permitir que o serviço de localização da Google e outras aplicações procurem redes, mesmo quando a ligação Wi-Fi está desativada"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Procura sempre disponível, Permita que o serviço de localização da Google e outras apps procurem redes, mesmo quando a ligação Wi-Fi está desativada."</string>
@@ -116,7 +118,7 @@
     <string name="apps_permissions_category_title" msgid="8099660060701465267">"Autorizações"</string>
     <string name="add_apps_title" msgid="5644022756289850710">"Adicionar mais apps"</string>
     <string name="all_apps_title" msgid="3717294436135280133">"Todas as apps"</string>
-    <string name="all_apps_show_system_apps" msgid="1260688031005374302">"Mostrar aplicações do sistema"</string>
+    <string name="all_apps_show_system_apps" msgid="1260688031005374302">"Mostrar apps do sistema"</string>
     <string name="all_apps_installed" msgid="8217778476185598971">"Apps instaladas"</string>
     <string name="all_apps_other" msgid="4420174882983813158">"Apps do sistema"</string>
     <string name="all_apps_disabled" msgid="2776041242863791053">"Apps desativadas"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Não disponível"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"MAC aleatório"</string>
     <string name="title_ip_address" msgid="705842159484772807">"Endereço IP"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"Endereço IP da VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Introduza o nome da rede Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Ligação à Internet"</string>
     <string name="connected" msgid="4981532275162345997">"Ligado"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Esquecer"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Esquecer <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Esta ação limpa as info. utilizadas para se ligar a esta rede, incluindo palavras-passe guardadas"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Adira a uma rede Wi-Fi ao ler o código QR com um telemóvel e seguir as instruções.\n \n Num "<b>"telemóvel Android"</b>", aceda a Definições -&gt; Rede e Internet -&gt; Wi-Fi -&gt; selecione uma rede Wi-Fi -&gt; Avançadas -&gt; Adicionar dispositivo e, em seguida, leia o código QR."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Leia o código QR com um telemóvel e siga as instruções para aderir a uma rede Wi-Fi.\n \n Num "<b>"telemóvel Android"</b>", aceda a Definições -&gt; Rede e Internet -&gt; Internet -&gt; Selecione uma rede Wi-Fi -&gt; Adicionar dispositivo e, em seguida, leia o código QR."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Prima o botão anterior para cancelar."</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Código QR para estabelecer ligação ao Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Partilhe as credenciais da rede Thread com o dispositivo"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Opacidade do fundo"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"As legendas terão este aspeto"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Opacidade do texto"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Mostrar janela"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Fundo da janela de legendas"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Cor da janela"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Opacidade da janela"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Branco em preto"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Configuração do motor"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Dizer palavras-passe"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apps desativadas pelo sistema"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"As seguintes apps foram desativadas porque estavam a exercer uma pressão excessiva sobre a memória interna do sistema, o que pode causar um desgaste desnecessário na sua TV. Pode reativar as apps aqui, mas o problema pode ocorrer novamente."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"As seguintes apps foram desativadas porque estavam a exercer uma pressão excessiva sobre a memória interna do sistema:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Nenhuma app desativada atualmente"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"É possível desativar algumas apps para proteger a memória interna da TV contra o desgaste excessivo."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Atualmente desativada. Ative para usar esta app novamente."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Permitir que o sistema desative apps"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Desative automaticamente as apps para proteger a memória interna da TV contra o desgaste excessivo."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Motor preferido"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Velocidade de voz"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Reproduzir a amostra"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Teclados virtuais disponíveis"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Gerir teclados"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Teclado físico"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Esquema do <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Inglês (EUA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Utilizador selecionado: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automático: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Escolha um esquema de teclado"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Predefinição"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Pré-visualização do esquema de teclado para <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Permitida"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Não permitida"</string>
     <string name="usage_access" msgid="3555037254084707746">"Dados de utilização da app"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Canais, entradas externas"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Canais"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Entradas externas"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Imagem, ecrã, som"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Visualização, ecrã e som"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Imagem"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Ecrã"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Som"</string>

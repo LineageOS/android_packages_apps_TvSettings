@@ -16,6 +16,8 @@
 
 package com.android.tv.settings.about;
 
+import com.android.tv.settings.TvSettingsActivityUtils;
+
 import android.app.LoaderManager;
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
@@ -51,6 +53,7 @@ public class LicenseActivity extends FragmentActivity implements
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TvSettingsActivityUtils.onCreate(this);
 
         if (isFilePathValid(LICENSE_PATH)) {
             showSelectedFile(LICENSE_PATH);

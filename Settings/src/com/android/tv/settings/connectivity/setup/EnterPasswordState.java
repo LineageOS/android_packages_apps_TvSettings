@@ -147,6 +147,7 @@ public class EnterPasswordState implements State {
                         mCheckable = checkableVH.mCheckable;
                         checkableVH.itemView.setOnClickListener(view -> {
                             mCheckable.setChecked(!mCheckable.isChecked());
+                            updatePasswordInputObfuscation();
                             if (mPasswordAction != null) {
                                 setSelectedActionPosition(0);
                             }

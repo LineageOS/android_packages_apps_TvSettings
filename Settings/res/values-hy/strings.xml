@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Ցանցային կապ չկա"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi-ն անջատված է"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Անջատեք Ethernet-ը հոսանքից՝ օգտվելու Wi-Fi-ից"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Միացնել Ethernet-ը"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Անջատված է, երբ Ethernet-ը միացած է"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Միշտ որոնել ցանցեր"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Թույլատրել Google-ի տեղորոշման ծառայությանը և այլ հավելվածներին որոնել ցանցեր` նույնիսկ երբ WiFi-ն անջատված է"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Սկանավորումը միշտ հասանելի․ թույլատրել Google-ի տեղորոշման ծառայությանը և այլ հավելվածներին որոնել ցանցեր` նույնիսկ երբ Wi-Fi-ն անջատված է"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Հասանելի չէ"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Պատահական ընտրված MAC հասցե"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP հասցե"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN-ի IP հասցե"</string>
     <string name="title_ssid" msgid="255328048344188682">"Մուտքագրեք Wi-Fi ցանցի անունը"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Ինտերնետ կապ"</string>
     <string name="connected" msgid="4981532275162345997">"Միացված է"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Հեռացնել"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Հեռացնե՞լ <xliff:g id="SSID">%1$s</xliff:g> ցանցը"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Այս ցանցին միանալու համար օգտագործվող տվյալները, ներառյալ պահված գաղտնաբառը, կջնջվեն:"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Wi-Fi-ին միանալու համար հեռախոսով սկանավորեք QR կոդը և հետևեք հրահանգներին։\n \n "<b>"Android հեռախոսում"</b>" անցեք Կարգավորումներ -&gt; Ցանց և ինտերնետ -&gt; Wi-Fi -&gt; Ընտրել Wi-Fi ցանց -&gt; Լրացուցիչ -&gt; Ավելացնել սարք, այնուհետև սկանավորեք QR կոդը։"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Wi-Fi-ին միանալու համար հեռախոսով սկանավորեք QR կոդը և հետևեք ցուցումներին։\n \n "<b>"Android հեռախոսում"</b>" անցեք Կարգավորումներ -&gt; Ցանց և ինտերնետ -&gt; Ինտերնետ -&gt; Ընտրել Wi-Fi ցանց -&gt; Ավելացնել սարք և սկանավորեք QR կոդը։"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Չեղարկելու համար սեղմեք «Հետ» կոճակը"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi-ին միանալու QR կոդ"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Փոխանցեք Thread ցանցի մուտքի տվյալները սարքին"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Հետնաշերտի թափանցիկությունը"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Ենթագրերն այսպիսին կլինեն"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Տեքստի թափանցիկությունը"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Ցույց տալ պատուհանը"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Ենթագրերի վանդակի ֆոնը"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Պատուհանի գույնը"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Պատուհանի թափանցիկությունը"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Սպիտակ՝ սևի վրա"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Համակարգի կազմաձևում"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Հնչեցնել գաղտնաբառերը"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Համակարգի կողմից անջատված հավելվածներ"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Հետևյալ հավելվածներն անջատվել են, քանի որ դրանք չափազանց մեծ ծանրաբեռնվածություն էին ստեղծում համակարգի ներքին հիշողության վրա, ինչը կարող է հանգեցնել ձեր հեռուստացույցի անհարկի մաշվածության։ Դուք կարող եք նորից միացնել հավելվածներն այստեղ, սակայն խնդիրը կարող է նորից առաջանալ։"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Հետևյալ հավելվածներն անջատվել են, քանի որ չափազանց մեծ ծանրաբեռնվածություն էին ստեղծում համակարգի ներքին հիշողության վրա՝"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ներկայումս անջատված հավելվածներ չկան"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Որոշ հավելվածներ կարող են անջատվել՝ հեռուստացույցի ներքին հիշողությունը չափազանց շատ օգտագործումից պաշտպանելու համար։"</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Ներկայումս անջատված է։ Միացրեք՝ այս հավելվածը նորից օգտագործելու համար։"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Թույլատրել համակարգին անջատել հավելվածները"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Ավտոմատ անջատեք հավելվածները՝ հեռուստացույցի ներքին հիշողությունը գերմաշումից պաշտպանելու համար։"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Կանխադրված համակարգ"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Խոսքի արագությունը"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Նվագարկել նմուշը"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Հասանելի վիրտուալ ստեղնաշարեր"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Կառավարել ստեղնաշարերը"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Ֆիզիկական ստեղնաշար"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> դասավորություն"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"անգլերեն (ԱՄՆ)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Օգտատիրոջ ընտրած՝ <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Ավտոմատ՝ <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Ընտրեք ստեղնաշարի դասավորությունը"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Կանխադրված"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Ստեղնաշարի <xliff:g id="LAYOUT_NAME">%1$s</xliff:g> շարվածքի նախադիտում"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Թույլատրված է"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Արգելված է"</string>
     <string name="usage_access" msgid="3555037254084707746">"Հավելվածի օգտագործման տվյալներ"</string>
@@ -1137,7 +1146,7 @@
     <string name="turn_screen_on_title" msgid="5293798529284629011">"Էկրանի միացում"</string>
     <string name="allow_turn_screen_on" msgid="9071257620628205016">"Էկրանի միացում"</string>
     <string name="allow_turn_screen_on_description" msgid="7521761625343889415">"Եթե թույլ տաք, հավելվածը ցանկացած ժամանակ կկարողանա միացնել էկրանը՝ առանց ձեր բացահայտ համաձայնության։"</string>
-    <string name="special_access" msgid="21806055758289916">"Հատուկ հասանելիություն"</string>
+    <string name="special_access" msgid="21806055758289916">"Հատուկ հասանելիություն հավելվածների համար"</string>
     <string name="string_concat" msgid="5213870180216051497">"<xliff:g id="PART1">%1$s</xliff:g>, <xliff:g id="PART2">%2$s</xliff:g>"</string>
     <string name="audio_category" msgid="6143623109624947993">"Աուդիո"</string>
     <string name="record_audio" msgid="5035689290259575229">"Ձայնագրել"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Ալիքներ, արտաքին մուտքեր"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Ալիքներ"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Արտաքին մուտքեր"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Պատկեր, էկրան, ձայն"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Էկրան, ձայն"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Պատկեր"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Էկրան"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Ձայն"</string>

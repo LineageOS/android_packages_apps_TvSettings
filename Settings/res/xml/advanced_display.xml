@@ -42,4 +42,9 @@
         android:key="advanced_dolby_vision_mode"
         custom:uri="@string/advanced_dolby_vision_mode_slice_uri"
         custom:isPreferenceVisible="false" />
+    <com.android.tv.twopanelsettings.slices.EmbeddedSlicePreference
+        android:key="vendor_ext_display_settings"
+        android:fragment="com.android.tv.twopanelsettings.slices.SliceFragment"
+        custom:uri="@string/vendor_ext_display_setting_slice_uri"
+        custom:isPreferenceVisible="false" />
 </PreferenceScreen>

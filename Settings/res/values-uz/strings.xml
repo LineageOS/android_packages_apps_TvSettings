@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Hech qanday tarmoqqa ulanmagan"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi yoqilmagan"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi ishlatish uchun Ethernet kabelni chiqaring"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Ethernetni yoqish"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Ethernet ulanganda faolsizlantiriladi"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Tarmoqlarni doim qidirish"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Google va boshqa geolokatsiya xizmatlariga Wi-Fi yoniq emasligida ham tarmoqlarni qidirish uchun ruxsat"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Doim tarmoqlarni qidirish, Wi-Fi oʻchiq boʻlsa ham Google va boshqa geolokatsiya xizmatlariga tarmoqlarni qidirish uchun ruxsat berish"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Mavjud emas"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Tasodifiy MAC manzil"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP manzil"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP manzili"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi tarmoq nomini kiriting"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetga ulanish"</string>
     <string name="connected" msgid="4981532275162345997">"Ulangan"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Olib tashlash"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> qurilmasi olib tashlansinmi?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Bu ushbu tarmoqqa ulanish uchun foydalanilgan ma\'lumotlarni, jumladan saqlangan parolni o\'chiradi"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Mobil telefonda Wi-Fi tarmoqqa ulanish uchun QR kodni skanerlang va koʻrsatmalarni bajaring.\n \n "<b>"Android telefoni"</b>" orqali Sozlamalar -&gt; Tarmoq va internet -&gt; Wi-Fi -&gt; Wi-Fi tarmoqni tanlash -&gt; Kengaytirilgan -&gt; Qurilma kiritish sozlamasini oching va QR kodni skanerlang."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Mobil telefonda Wi-Fi tarmoqqa ulanish uchun QR kodni skanerlang va koʻrsatmalarni bajaring.\n \n "<b>"Android telefonda"</b>" Sozlamalar -&gt; Tarmoq va internet -&gt; Internet -&gt; Wi-Fi tarmogʻini tanlash -&gt; Qurilma qoʻshish rukniga kiring va QR kodni skanerlang."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Bekor qilish uchun Orqaga tugmasini bosing"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-FI tarmoqqa ulanish QR kodi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread hisob maʼlumotlarini qurilmaga ulashish"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Fon yarim tiniqligi"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Taglavhalar shunday chiqadi"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Matn yarim tiniqligi"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Oynani ko‘rsatish"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Tagyozuv oynasi foni"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Oyna rangi"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Oyna shaffofligi"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Qora ustida oq"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Nutq tizimi konfiguratsiyasi"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Parollarni og‘zaki aytish"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Tizim faolsizlantirgan ilovalar"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Quyidagi ilovalar tizim ichki xotirasiga ortiqcha yuklama tushirgani uchun faolsizlantirildi, bu televizoringiz ortiqcha eskirishiga olib kelishi mumkin. Ilovalarni shu yerda qayta yoqish mumkin, lekin yana muammo chiqishi mumkin."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Quyidagi ilovalar tizim ichki xotirasiga ortiqcha yuklama tushirgani uchun faolsizlantirildi."</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Hozirda hech qanday ilova faolsizlantirilmagan"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Televizor ichki xotirasini ortiqcha eskirishdan himoyalash uchun ayrim ilovalar faolsizlantirilishi mumkin."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Hozirda faolsizlantirilgan. Bu ilovani qayta ishlatish uchun yoqing."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Tizim ilovalarni faolsizlantirishiga ruxsat berish"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Televizor ichki xotirasi tezda ishdan chiqmasligi uchun ilovalarni avtomatik faolsizlantirish."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Asosiy vosita"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Nutq tezligi"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Namunani o‘ynatish"</string>
@@ -1057,7 +1061,7 @@
     <string name="limit_network_in_standby_confirm_message" msgid="7176699480768019689">"Kutish rejimida tarmoqqa ulanishga ruxsat berish kutish rejimida energiya sarfini oshiradi."</string>
     <string name="backup_configure_account_default_summary" msgid="2170733614341544296">"Hozir hech qaysi hisobda zahiralangan ma’lumotlar mavjud emas"</string>
     <string name="backup_erase_dialog_title" msgid="6008454053276987100"></string>
-    <string name="backup_erase_dialog_message" msgid="222169533402624861">"Wi-Fi parollaringiz, xatcho\'plar, boshqa sozlanmalar va ilova ma\'lumotlarini zahiraviy nuxsalash to\'xtatilsin va Google serverlarining barcha nusxalari o\'chirilsinmi?"</string>
+    <string name="backup_erase_dialog_message" msgid="222169533402624861">"Wi-Fi parollari, bukmarklar, boshqa sozlamalar va ilova maʼlumotlarini zaxiralash toʻxtatilib, Google serverlaridagi barcha nusxalar oʻchirib tashlansinmi?"</string>
     <string name="privacy_backup_data" msgid="3604057980102997914">"Mening ma’lumotlarimni zahiralash"</string>
     <string name="privacy_backup_account" msgid="4527813051841860610">"Zaxiraviy hisob"</string>
     <string name="privacy_automatic_restore" msgid="7117805818589418118">"Avtomatik qayta tiklash"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Mavjud virtual klaviaturalar"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Klaviaturalar boshqaruvi"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Tashqi klaviatura"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> terilmasi"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Ingliz (AQSH)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Foydalanuvchi tanlagan: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Avtomatik: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Klaviatura sxemasini tanlang"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Asosiy"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> klaviatura terilmasiga razm solish"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Ruxsat berilgan"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ruxsat berilmagan"</string>
     <string name="usage_access" msgid="3555037254084707746">"Ilovadan foydalanish maʼlumotlari"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanallar, tashqi manbalar"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanallar"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Tashqi kirishlar"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Rasm, ekran, tovush"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Displey, ekran, tovush"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Rasm"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Ekran"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Tovush"</string>

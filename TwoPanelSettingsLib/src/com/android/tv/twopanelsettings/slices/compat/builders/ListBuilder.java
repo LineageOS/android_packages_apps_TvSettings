@@ -45,7 +45,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-// TODO: include image examples in the example section when we can (b/111412886)
 /**
  * Builder for constructing slices composed of rows of content.
  *

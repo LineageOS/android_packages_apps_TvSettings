@@ -60,6 +60,7 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
 
   private static final String KEY_CONNECTION_STATUS = "connection_status";
   private static final String KEY_IP_ADDRESS = "ip_address";
+  private static final String KEY_VPN_IP_ADDRESS = "vpn_ip_address";
   private static final String KEY_MAC_ADDRESS = "mac_address";
   private static final String KEY_SIGNAL_STRENGTH = "signal_strength";
   private static final String KEY_RANDOM_MAC = "random_mac";
@@ -75,6 +76,7 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
 
   private Preference mConnectionStatusPref;
   private Preference mIpAddressPref;
+  private Preference mVpnIpAddressPref;
   private Preference mMacAddressPref;
   private Preference mSignalStrengthPref;
   private ListPreference mRandomMacPref;
@@ -124,6 +126,7 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
 
     mConnectionStatusPref = findPreference(KEY_CONNECTION_STATUS);
     mIpAddressPref = findPreference(KEY_IP_ADDRESS);
+    mVpnIpAddressPref = findPreference(KEY_VPN_IP_ADDRESS);
     mMacAddressPref = findPreference(KEY_MAC_ADDRESS);
     mSignalStrengthPref = findPreference(KEY_SIGNAL_STRENGTH);
     mRandomMacPref = findPreference(KEY_RANDOM_MAC);
@@ -173,6 +176,23 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
         mIpAddressPref.getExtras().putString(IpAddressInfoFragment.ARG_IP_ADDRESS_EXTRA, ipAddress);
       } else {
         mIpAddressPref.setSummary(ipAddress);
+      }
+    }
+
+    String vpnIpAddress = mConnectivityListener.getVpnIpAddress();
+    boolean showVpn = active && !TextUtils.isEmpty(vpnIpAddress);
+    mVpnIpAddressPref.setVisible(showVpn);
+    if (showVpn) {
+      if (FlavorUtils.isTwoPanel(getContext())) {
+        mVpnIpAddressPref.setSummary(truncateIpAddress(vpnIpAddress));
+        mVpnIpAddressPref.setFragment(IpAddressInfoFragment.class.getName());
+        mVpnIpAddressPref.getExtras().putString(
+            IpAddressInfoFragment.ARG_IP_ADDRESS_EXTRA, vpnIpAddress);
+        mVpnIpAddressPref.getExtras().putString(
+            WifiUtils.IpAddressInfoFragment.ARG_TITLE_EXTRA,
+            getContext().getString(R.string.title_vpn_ip_address));
+      } else {
+        mVpnIpAddressPref.setSummary(vpnIpAddress);
       }
     }
 
@@ -346,7 +366,9 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
     public void onGuidedActionClicked(GuidedAction action) {
       if (action.getId() == GuidedAction.ACTION_ID_OK) {
         WifiManager wifiManager = (WifiManager) getContext().getSystemService(Context.WIFI_SERVICE);
-        wifiManager.forget(mAccessPoint.getConfig().networkId, null);
+        if (mAccessPoint != null && mAccessPoint.getConfig() != null) {
+          wifiManager.forget(mAccessPoint.getConfig().networkId, null);
+        }
       }
       getFragmentManager().popBackStack();
     }
@@ -362,6 +384,7 @@ public class WifiDetailsFragment extends SettingsPreferenceFragment
           .setMessage(getString(R.string.wifi_forget_network_description))
           .setPositiveButton(getString(R.string.settings_confirm))
           .setNegativeButton(getString(R.string.settings_cancel))
+          .setInitialFocusOnNegativeButton(true)
           .build();
     }
 

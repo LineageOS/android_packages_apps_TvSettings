@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"네트워크에 연결되지 않음"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi가 사용 중지됨"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi를 사용하려면 이더넷을 분리하세요"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"이더넷 사용 설정"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"이더넷이 연결되어 있을 때 사용 중지됨"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"항상 검색"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Wi-Fi가 꺼져 있을 때에도 Google의 위치 서비스 및 기타 앱이 네트워크를 검색하도록 합니다."</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"네트워크 항상 검색, Wi-Fi가 꺼져 있을 때도 Google의 위치 서비스 및 기타 앱이 네트워크를 검색하도록 허용합니다."</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"해당 없음"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"무작위 MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP 주소"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP 주소"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi 네트워크 이름 입력"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"인터넷 연결"</string>
     <string name="connected" msgid="4981532275162345997">"연결됨"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"삭제"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g>을(를) 삭제하시겠습니까?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"저장된 비밀번호를 비롯하여 이 네트워크에 연결하는 데 사용된 정보가 삭제됩니다."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" 휴대전화에서 QR 코드를 스캔하여 Wi-Fi에 연결하고 안내에 따르세요.\n \n "<b>"Android 휴대전화"</b>"에서 설정 -&gt; 네트워크 및 인터넷 -&gt; Wi-Fi -&gt; Wi-Fi 선택 -&gt; 고급 -&gt; 기기 추가로 이동한 다음 QR 코드를 스캔하세요."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" 휴대전화에서 QR 코드를 스캔하여 Wi-Fi에 연결하고 안내에 따르세요.\n \n "<b>"Android 휴대전화"</b>"에서 설정 -&gt; 네트워크 및 인터넷 -&gt; 인터넷 -&gt; Wi-Fi 선택 -&gt; 기기 추가로 이동한 다음 QR 코드를 스캔하세요."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"취소하려면 뒤로 버튼을 누르세요."</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi 연결을 위한 QR 코드"</string>
     <string name="share_thread_title" msgid="62095604026690777">"기기와 스레드 사용자 인증 정보 공유"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"배경 불투명도"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"자막이 다음과 같이 표시됩니다."</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"텍스트 불투명도"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"창 표시"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"자막 창 배경"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"창 색상"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"창 불투명도"</string>
     <string name="captions_style_0" msgid="169414884289770256">"검은색 바탕에 흰색"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"엔진 구성"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"비밀번호 말하기"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"시스템에서 앱을 사용 중지함"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"다음 앱은 시스템의 내부 메모리에 과도한 부담을 주어 TV에 불필요한 손상을 유발할 수 있으므로 사용 중지되었습니다. 여기에서 앱을 다시 사용 설정할 수는 있지만 문제가 다시 발생할 수도 있습니다."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"다음 앱은 시스템의 내부 메모리에 과도한 부담을 유발하기 때문에 사용 중지되었습니다."</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"현재 사용 중지된 앱 없음"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"과도한 손상으로부터 TV의 내부 메모리를 보호하기 위해 일부 앱이 사용 중지될 수 있습니다."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"현재 사용 중지되어 있습니다. 이 앱을 다시 이용하려면 사용 설정하세요."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"시스템이 앱을 사용 중지하도록 허용"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"TV의 내부 메모리를 과도한 부담으로부터 보호하기 위해 앱을 자동으로 사용 중지합니다."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"기본 엔진"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"말하는 속도"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"샘플 재생"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"사용 가능한 가상 키보드"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"키보드 관리"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"물리적 키보드"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> 레이아웃"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"영어(미국)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"사용자 선택: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"자동: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"키보드 레이아웃 선택"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"기본"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g>의 키보드 레이아웃 미리보기"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"허용됨"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"허용되지 않음"</string>
     <string name="usage_access" msgid="3555037254084707746">"앱 사용 데이터"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"채널, 외부 입력"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"채널"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"외부 입력"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"사진, 화면, 소리"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"디스플레이, 화면, 사운드"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"사진"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"화면"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"소리"</string>

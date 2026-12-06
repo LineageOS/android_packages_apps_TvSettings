@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Žádné připojení k síti"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi je vypnuta"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Pokud chcete použít Wi-Fi, odpojte Ethernet"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Aktivovat Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Při připojení k síti Ethernet deaktivováno"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Vyhledávání je vždy k dispozici"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Povolit službě určování polohy Google a ostatním aplikacím hledat sítě, i když je síť Wi-Fi vypnutá"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Vždy aktivní vyhledávání: Povolit službě určování polohy Google a ostatním aplikacím hledat sítě, i když je síť Wi-Fi vypnutá"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Nedostupné"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Náhodná adresa MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP adresa"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP adresa pro VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Zadejte název sítě Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internetové připojení"</string>
     <string name="connected" msgid="4981532275162345997">"Připojeno"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Zapomenout"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Zapomenout konfiguraci <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Tato akce vymaže údaje používané k připojení k této síti, včetně uloženého hesla."</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Připojte se k Wi-Fi: naskenujte QR kód pomocí mobilního telefonu a postupujte podle pokynů.\n \n V "<b>"telefonu Android"</b>" přejděte do Nastavení -&gt; Síť a internet -&gt; Wi-Fi -&gt; Vyberte síť Wi-Fi -&gt; Rozšířená nastavení -&gt; Přidat zařízení a potom naskenujte QR kód."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Připojte se k Wi-Fi: naskenujte QR kód pomocí mobilního telefonu a postupujte podle pokynů.\n \n V "<b>"telefonu Android"</b>" přejděte do Nastavení -&gt; Síť a internet -&gt; Internet -&gt; Vyberte síť Wi-Fi -&gt; Přidat zařízení a potom naskenujte QR kód."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Akci zrušíte stisknutím tlačítka Zpět"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR kód pro připojení k Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Sdílení přihlašovacích údajů sítě Thread se zařízením"</string>
@@ -752,7 +755,7 @@
     <string name="keyboard_accessibility" msgid="7849649126112178029">"Usnadnění přístupu na klávesnici"</string>
     <string name="accessibility_shortcut_off" msgid="8942290125694882338">"Zkratka přístupnosti: Vyp"</string>
     <string name="accessibility_shortcut_description" msgid="2050424178481510046">"Když je tato zkratka zapnutá, můžete funkci přístupnosti spustit tím, že na tři sekundy podržíte tlačítko zpět a dolů."</string>
-    <string name="accessibility_timeout" msgid="6238669374985731114">"Čas na provedení akce (vypršení platnosti)"</string>
+    <string name="accessibility_timeout" msgid="6238669374985731114">"Čas na provedení akce (časový limit přístupnosti)"</string>
     <string name="accessibility_timeout_summary" msgid="5365359228570110804">"Upravit dobu zobrazení zpráv vyžadujících akcí"</string>
     <string name="accessibility_timeout_detailed" msgid="8456883531647489988">"Vyberte, jak dlouho se mají zobrazovat dočasné zprávy s výzvami k akci"</string>
     <string name="accessibility_timeout_info_title" msgid="4940515076094949892">"Čas: 2–3 s"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Neprůhlednost pozadí"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Titulky budou vypadat takto"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Neprůhlednost textu"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Zobrazit okno"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Pozadí okna titulků"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Barva okna"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Neprůhlednost okna"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Bílé na černém"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Konfigurace modulu"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Vyslovovat hesla"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Aplikace deaktivované systémem"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Následující aplikace byly deaktivovány, protože nadměrně zatěžovaly vnitřní paměť systému, což může způsobit zbytečné opotřebení televize. Aplikace můžete znovu povolit tady, ale problém se může znovu objevit."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Následující aplikace byly deaktivovány, protože nadměrně zatěžovaly vnitřní paměť systému:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Momentálně nejsou deaktivovány žádné aplikace"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Některé aplikace lze deaktivovat, aby se interní paměť televize nadměrně neopotřebovávala."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Aktuálně zakázáno. Pokud chcete aplikaci znovu používat, zapněte ji."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Povolit systému deaktivovat aplikace"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Automaticky deaktivovat aplikace, aby se interní paměť televize nadměrně neopotřebovávala."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Preferovaný modul"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Rychlost řeči"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Přehrát ukázku"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Dostupné virtuální klávesnice"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Spravovat klávesnice"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fyzická klávesnice"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Rozvržení <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Angličtina (USA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Vybrané uživatelem: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automatické: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Zvolte rozložení klávesnice"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Výchozí"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Náhled rozložení klávesnice <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Povoleno"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Nepovoleno"</string>
     <string name="usage_access" msgid="3555037254084707746">"Údaje o využití aplikace"</string>
@@ -1115,7 +1124,7 @@
     <string name="directory_access" msgid="7338555825237012006">"Přístup k adresářům"</string>
     <string name="directory_access_description" msgid="3630855858552422012">"Tyto aplikace mají oprávnění k přístupu k určitým adresářům."</string>
     <string name="directory_on_volume" msgid="5628089584970521703">"<xliff:g id="VOLUME">%1$s</xliff:g> (<xliff:g id="DIRECTORY">%2$s</xliff:g>)"</string>
-    <string name="system_alert_window_settings" msgid="5790572489650085051">"Zobrazení přes ostatní aplikace"</string>
+    <string name="system_alert_window_settings" msgid="5790572489650085051">"Zobrazení přes jiné aplikace"</string>
     <string name="permit_draw_overlay" msgid="5312730681030266735">"Povolit zobrazení přes jiné aplikace"</string>
     <string name="allow_overlay_description" msgid="5152329837278240259">"Umožní aplikaci zobrazovat se přes ostatní aplikace, které používáte. Může tak narušit vaši práci s těmito aplikacemi a změnit způsob jejich zobrazování nebo chování."</string>
     <string name="media_management_apps_title" msgid="4896585493944143777">"Aplikace pro správu médií"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanály, externí vstupy"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanály"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Externí vstupy"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Obraz, obrazovka, zvuk"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Displej, obrazovka, zvuk"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Obraz"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Obrazovka"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Zvuk"</string>

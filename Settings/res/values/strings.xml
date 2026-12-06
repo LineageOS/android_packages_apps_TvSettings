@@ -185,6 +185,10 @@
     <string name="connectivity_summary_wifi_disabled">Wi-Fi is turned off</string>
     <!-- Alerts user to unplug ethernet in order to use Wi-Fi [CHAR LIMIT=50] -->
     <string name="unplug_ethernet_to_use_wifi">Unplug Ethernet to use Wi-Fi</string>
+    <!-- Preference which enables or disables ethernet connection. [CHAR LIMIT=50] -->
+    <string name="ethernet_setting_enable_ethernet">Enable Ethernet</string>
+    <!-- Warning message shown when both Ethernet and Wi-Fi have valid internet connections. [CHAR LIMIT=100] -->
+    <string name="wifi_warning_both_connected">Disabled when Ethernet is connected</string>
     <!-- Title for always scan wifi. [CHAR LIMIT=50] -->
     <string name="wifi_setting_always_scan">Scanning always available</string>
     <!-- Context help for always scan wifi. [CHAR LIMIT=200] -->
@@ -1193,6 +1197,8 @@
     <string name="mac_address_ephemeral_summary">Randomized MAC</string>
     <!-- label IP address [CHAR LIMIT=50] -->
     <string name="title_ip_address">IP address</string>
+    <!-- label VPN IP address [CHAR LIMIT=50] -->
+    <string name="title_vpn_ip_address">VPN IP address</string>
     <!-- label SSID [CHAR LIMIT=50] -->
     <string name="title_ssid">Enter name of Wi-Fi network</string>
     <!-- label internet connection [CHAR LIMIT=50] -->
@@ -1308,7 +1314,7 @@
     <string name="wifi_scan_qr_code_description">
         Join a Wi-Fi by scanning the QR code from a mobile phone and follow the instructions.\n
         \n
-        From an <b>Android Phone</b> go to Settings -> Network &amp; internet -> Wi-Fi -> Select a Wi-Fi -> Advanced -> Add device and then scan the QR code.
+        From an <b>Android Phone</b> go to Settings -> Network &amp; internet -> Internet -> Select a Wi-Fi -> Add device and then scan the QR code.
     </string>
     <!-- Description for action to scan a QR code [CHAR LIMIT=300] -->
     <string name="wifi_scan_qr_code_back_description">Press the back button to cancel</string>
@@ -1950,7 +1956,7 @@
     <!-- Title for captions text opacity setting [CHAR LIMIT=50] -->
     <string name="captions_textopacity">Text opacity</string>
     <!-- Title for captions window display setting [CHAR LIMIT=50] -->
-    <string name="captions_windowshow">Show window</string>
+    <string name="captions_windowshow">Caption window background</string>
     <!-- Title for captions window color setting [CHAR LIMIT=50] -->
     <string name="captions_windowcolor">Window color</string>
     <!-- Title for captions window opacity setting [CHAR LIMIT=50] -->
@@ -2010,10 +2016,13 @@
 
     <!-- TvWatchdog Disabled Apps Screen -->
     <string name="tv_watchdog_disabled_apps_title">Apps disabled by system</string>
-    <string name="tv_watchdog_disabled_apps_description">The following apps were disabled because they were putting excessive strain on the system\'s internal memory, which may cause unnecessary wear on your TV. You can re-enable apps here, but the issue may occur again.</string>
+    <string name="tv_watchdog_disabled_apps_description">The following apps were disabled because they were putting excessive strain on the system\'s internal memory:</string>
     <string name="tv_watchdog_no_disabled_apps_title">No apps currently disabled</string>
-    <string name="tv_watchdog_no_disabled_apps_summary">Some apps can be disabled to protect the TV\'s internal memory from excessive wear.</string>
     <string name="tv_watchdog_disabled_app_summary">"Currently disabled. Turn on to use this app again.</string>
+    <!-- Title for the TvWatchdog master toggle switch. [CHAR LIMIT=50] -->
+    <string name="tv_watchdog_master_toggle_title">Allow system to disable apps</string>
+    <!-- Summary for the TvWatchdog master toggle switch. [CHAR LIMIT=100] -->
+    <string name="tv_watchdog_master_toggle_summary">Automatically disable apps to protect the TV\'s internal memory from excessive wear.</string>
     <!-- Title for Set Preferred engine in System Settings Accessibility [CHAR LIMIT=50] -->
     <string name="system_preferred_engine">Preferred engine</string>
     <!-- Title for Set Speech rate in System Settings Accessibility [CHAR LIMIT=50] -->
@@ -2656,10 +2665,20 @@
 
     <!-- Title for the 'physical keyboard' settings screen. [CHAR LIMIT=35] -->
     <string name="physical_keyboard_title">Physical keyboard</string>
+    <!-- Title for the category grouping of layouts for a specific IME [CHAR LIMIT=50] -->
+    <string name="keyboard_ime_category_title"><xliff:g id="ime_name" example="Gboard">%1$s</xliff:g> layout</string>
+    <!-- The default keyboard layout name to display when the system cannot find a specific physical keyboard layout for the user's selected language. [CHAR LIMIT=35] -->
+    <string name="default_keyboard_layout">English (US)</string>
+    <!-- Label indicating a user specifically chose this physical keyboard layout overriding the default selection [CHAR LIMIT=100] -->
+    <string name="keyboard_layout_user_selected">User selected: <xliff:g id="layout_name" example="English (US)">%1$s</xliff:g></string>
+    <!-- Label indicating the system automatically chose this physical keyboard layout by default [CHAR LIMIT=100] -->
+    <string name="keyboard_layout_automatic">Automatic: <xliff:g id="layout_name" example="English (US)">%1$s</xliff:g></string>
     <!-- Title for the keyboard layout preference dialog. [CHAR LIMIT=35] -->
     <string name="keyboard_layout_dialog_title">Choose keyboard layout</string>
     <!-- Label of the default keyboard layout.  [CHAR LIMIT=35] -->
     <string name="keyboard_layout_default_label">Default</string>
+    <!-- Content description for the keyboard layout preview image. [CHAR LIMIT=NONE] -->
+    <string name="keyboard_layout_preview_content_description">Keyboard layout preview for <xliff:g id="layout_name" example="English (US)">%1$s</xliff:g></string>
 
     <!-- Preference summary text for an app when it is allowed for a permission. [CHAR LIMIT=45] -->
     <string name="app_permission_summary_allowed">Allowed</string>
@@ -2921,7 +2940,7 @@
     <!-- Title for "External inputs" settings [CHAR LIMIT=60] -->
     <string name="external_inputs_settings_title">External inputs</string>
     <!-- Summary for vendor sample "Display & Sound" settings [CHAR LIMIT=60] -->
-    <string name="display_and_sound_vendor_summary">Picture, screen, sound</string>
+    <string name="display_and_sound_vendor_summary">Display, screen, sound</string>
     <!-- Title for "Picture" settings [CHAR LIMIT=60] -->
     <string name="picture_settings_title">Picture</string>
     <!-- Title for "Screen" settings [CHAR LIMIT=60] -->

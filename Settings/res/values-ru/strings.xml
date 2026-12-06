@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Нет подключения к сети"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Отсутствует подключение к Wi-Fi."</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Для использования Wi-Fi отключите кабель Ethernet"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Установить Ethernet-подключение"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Отключено при наличии Ethernet-подключения"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Всегда искать сети"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Разрешить службе геопозиционирования и другим приложениям Google искать сети, даже если модуль Wi-Fi выключен"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Всегда искать сети, разрешить службе геопозиционирования и другим приложениям Google искать сети, даже если модуль Wi-Fi выключен"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Недоступно"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Случайный MAC-адрес"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-адрес"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP-адрес VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Введите название сети Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Подключение к Интернету"</string>
     <string name="connected" msgid="4981532275162345997">"Подключено"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Удалить"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Удалить конфигурацию сети \"<xliff:g id="SSID">%1$s</xliff:g>\"?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Данные, которые использовались для подключения к этой сети (включая пароль), будут удалены"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Чтобы подключиться к сети Wi-Fi, отсканируйте QR-код с помощью мобильного телефона и следуйте инструкциям на экране.\n \n На "<b>"телефоне Android"</b>" нажмите \"Настройки -&gt; Сеть и Интернет -&gt; Wi-Fi\" -&gt; выберите сеть Wi-Fi -&gt; \"Дополнительные функции -&gt; Добавить устройство\" и отсканируйте QR-код."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Чтобы подключиться к сети Wi-Fi, отсканируйте QR-код с помощью мобильного телефона и следуйте инструкциям на экране.\n \n На "<b>"телефоне Android"</b>" нажмите \"Настройки -&gt; Сеть и интернет -&gt; Интернет\" -&gt; укажите сеть Wi-Fi -&gt; выберите \"Добавить устройство\" и отсканируйте QR-код."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Чтобы отменить действие, нажмите кнопку \"Назад\"."</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-код для подключения к сети Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Отправьте на устройство учетные данные Thread"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Прозрачность фона"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Субтитры будут выглядеть так"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Прозрачность текста"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Показывать окно"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Фон окна с субтитрами"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Цвет окна"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Прозрачность окна"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Белый на черном"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Настройки синтеза"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Озвучивать пароли"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Приложения, отключенные системой"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Указанные далее приложения были отключены из-за их чрезмерной нагрузки на систему телевизора, способной привести к необязательному износу его внутренней памяти. Здесь вы можете снова включить приложения, однако есть вероятность, что проблема повторится."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Указанные далее приложения были отключены из-за их чрезмерной нагрузки на внутреннюю память системы:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Нет отключенных приложений"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Некоторые приложения могут быть отключены с целью защитить внутреннюю память телевизора от чрезмерного износа."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Сейчас отключено. Чтобы снова использовать это приложение, включите его."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Разрешить системе отключать приложения"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Автоматически отключать приложения, чтобы защитить память телевизора от чрезмерного износа"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Синтезатор речи по умолчанию"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Скорость речи"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Воспроизвести фрагмент"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Виртуальные клавиатуры"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Управление клавиатурами"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Физическая клавиатура"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Раскладка <xliff:g id="IME_NAME">%1$s</xliff:g>"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Английский (США)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Выбрано пользователем: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Автоматически: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Выберите раскладку клавиатуры"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"По умолчанию"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Предварительный просмотр раскладки \"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g>\""</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Разрешено"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Запрещено"</string>
     <string name="usage_access" msgid="3555037254084707746">"Данные об использовании"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Каналы, внешние входы"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Каналы"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Внешние входы"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Изображение, экран, звук"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Экран, изображение, звук"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Изображение"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Экран"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Звук"</string>

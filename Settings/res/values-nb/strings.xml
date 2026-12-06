@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Ingen nettverk er tilkoblet"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wifi er slått av"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Du må koble fra ethernet for å bruke wifi"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Slå på Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Slått av når Ethernet er koblet til"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Skanning er alltid tilgjengelig"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Tillat at Googles posisjonstjeneste og andre apper skanner etter nettverk, selv når Wifi er slått av"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Skanning er alltid tilgjengelig, Tillater at Googles posisjonstjeneste og andre apper skanner etter nettverk, selv når Wifi er slått av"</string>
@@ -384,7 +386,7 @@
     <string name="about_system_update" msgid="7421264399111367755">"Systemoppdatering"</string>
     <string name="system_update_description" msgid="998883510488461766">"Dette oppdaterer systemprogramvaren til den nyeste versjonen. Enheten starter på nytt."</string>
     <string name="system_update_content_description" msgid="5702888187682876466">"Systemoppdatering, Dette oppdaterer systemprogramvaren til den nyeste versjonen. Enheten starter på nytt."</string>
-    <string name="about_preference" msgid="9112690446998150670">"Info"</string>
+    <string name="about_preference" msgid="9112690446998150670">"Om"</string>
     <string name="device_name" msgid="566626587332817733">"Enhetsnavn"</string>
     <string name="restart_button_label" msgid="911750765086382990">"Start på nytt"</string>
     <string name="about_legal_info" msgid="2148797328415559733">"Juridisk informasjon"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Ikke tilgjengelig"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Tilfeldig valgt MAC-adresse"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-adresse"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP-adresse for VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Skriv inn navnet på wifi-nettverket"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Internett-forbindelse"</string>
     <string name="connected" msgid="4981532275162345997">"Tilkoblet"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Glem"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Vil du at enheten skal glemme <xliff:g id="SSID">%1$s</xliff:g>?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Dette sletter informasjonen som brukes til å koble til dette nettverket, inkludert lagrede passord"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Koble til et wifi-nettverk ved å skanne QR-koden fra en mobiltelefon og følge veiledningen.\n \n Fra en "<b>"Android-telefon"</b>" går du til Innstillinger -&gt; Nettverk og internett -&gt; Wifi -&gt; Velg et wifi-nettverk -&gt; Avansert -&gt; Legg til en enhet og skanner QR-koden."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Koble til et wifi-nettverk ved å skanne QR-koden fra en mobiltelefon og følge veiledningen.\n \n Fra en "<b>"Android-telefon"</b>" går du til Innstillinger -&gt; Nettverk og internett -&gt; Internett -&gt; Velg et wifi-nettverk -&gt; Legg til en enhet og skann QR-koden."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Trykk på tilbakeknappen for å avbryte"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-kode for å koble til wifi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Del Thread-legitimasjon med enheten"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Bakgrunnsopasitet"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Tekstingen kommer til å se slik ut"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Tekstopasitet"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Vis vindu"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Bakgrunn for tekstvinduet"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Vindusfarge"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Vindusopasitet"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Hvit på svart"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Motorkonfigurering"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Les inn passord"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Apper som er deaktivert av systemet"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Følgende apper ble deaktivert fordi de belastet systemets interne minne for mye, noe som kan føre til unødvendig slitasje på TV-en. Du kan aktivere apper på nytt her, men problemet kan oppstå igjen."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Følgende apper ble deaktivert fordi de belastet systemets interne minne for mye:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"Ingen apper er deaktivert for øyeblikket"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Noen apper kan deaktiveres for å beskytte TV-ens interne minne mot stor slitasje."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"Deaktivert. Slå på for å bruke denne appen igjen."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"La systemet deaktivere apper"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Deaktiver apper automatisk for å beskytte TV-ens interne minne mot stor slitasje."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Foretrukket motor"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Talehastighet"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Spill av utdrag"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Virtuelle tastaturer"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Administrer tastaturer"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Fysisk tastatur"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g>-oppsett"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Engelsk (USA)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Brukervalgt: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Automatisk: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Velg et tastaturoppsett"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Standard"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Forhåndsvisning av tastaturoppsett for <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Tillatt"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Ikke tillatt"</string>
     <string name="usage_access" msgid="3555037254084707746">"Data om appbruk"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Kanaler, eksterne innganger"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Kanaler"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Eksterne innganger"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Bilde, skjerm, lyd"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Skjerm, lyd"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Bilde"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Skjerm"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Lyd"</string>

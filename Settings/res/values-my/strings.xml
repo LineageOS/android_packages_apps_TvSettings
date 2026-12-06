@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"မည်သည့် ကွန်ရက်မျှ ချိတ်ဆက်မထားပါ"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi ကို ပိတ်ထားသည်"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Wi-Fi သုံးရန် အီသာနက်ကို ပလတ်ဖြုတ်ပါ"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"အီသာနက် ဖွင့်ရန်"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"အီသာနက် ချိတ်ဆက်ထားချိန်တွင် ပိတ်ထားသည်"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"စကင် အမြဲတန်းလုပ်နိုင်ခြင်း"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Wi-Fi ပိတ်ထားစေကာမူ Google ၏ တည်နေရာဝန်ဆောင်မှုနှင့် အခြားအက်ပ်များအား ကွန်ရက်များ ရှာဖွေခွင့်ပေးပါ"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"ရှာဖွေခြင်းကို အမြဲရရှိနိုင်သည်၊ Wi-Fi ပိတ်ထားသော်လည်း Google ၏ တည်နေရာဝန်ဆောင်မှုနှင့် အခြားအက်ပ်များကို ကွန်ရက်များ ရှာဖွေခွင့်ပြုသည်"</string>
@@ -265,7 +267,7 @@
     <string name="accessories_add_accessibility_title" msgid="1300294413423909579">"ဘလူးတုသ် တွဲချိတ်ခြင်း"</string>
     <string name="accessories_add_title" msgid="7704824893011194433">"အသုံးအဆောင်များကို ရှာဖွေနေ…"</string>
     <string name="accessories_add_bluetooth_inst" msgid="2508151218328384366">"သင်၏ဘလူးတုသ် ကိရိယာများကို မတွဲချိတ်မီ၊ ၎င်းတို့သည် တွဲချိတ်ခြင်းမုဒ်တွင် ရှိနေခြင်းရှိ/မရှိ စစ်ကြည့်ပါ။"</string>
-    <string name="accessories_autopair_msg" msgid="2501824457418285019">"ကိရိယာ တစ်ခုကို တွေ့ရှိခဲ့ရာ <xliff:g id="COUNTDOWN">%1$s</xliff:g> စက္ကန့် အတွင်းမှာ အလိုအလျောက် ချိတ်တွဲလိမ့်မည်"</string>
+    <string name="accessories_autopair_msg" msgid="2501824457418285019">"ကိရိယာ တစ်ခုကို တွေ့ရှိခဲ့ရာ <xliff:g id="COUNTDOWN">%1$s</xliff:g> စက္ကန့် အတွင်း အလိုအလျောက် ချိတ်တွဲလိမ့်မည်"</string>
     <string name="error_action_not_supported" msgid="5377532621386080296">"ဒီလုပ်ဆော်င်ချက်ကို မပံ့ပိုးပါ"</string>
     <string name="bluetooth_pairing_request" msgid="6120176967230348092">"ဘလူးတုသ် တွဲချိတ်ရန် တောင်းခံချက်"</string>
     <string name="bluetooth_confirm_passkey_msg" msgid="7397401633869153520">"&lt;b&gt;<xliff:g id="DEVICE_NAME">%1$s</xliff:g>&lt;/b&gt; နှင့် ချိတ်တွဲရန်၊ ၎င်းက သော့တံ: &lt;b&gt;<xliff:g id="PASSKEY">%2$s</xliff:g>&lt;/b&gt; ကို ပြသနေတာ သေချာပါစေ"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"မရနိုင်ပါ"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"ကျပန်းပြုလုပ်ထားသည့် MAC"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP လိပ်စာ"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"VPN IP လိပ်စာ"</string>
     <string name="title_ssid" msgid="255328048344188682">"Wi-Fi ကွန်ရက် ထည့်သွင်းရန်"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"အင်တာနက် ချိတ်ဆက်မှု"</string>
     <string name="connected" msgid="4981532275162345997">"ချိတ်ဆက်ထား"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"မေ့ပစ်ရန်"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"<xliff:g id="SSID">%1$s</xliff:g> ကို မေ့ပစ်မလား။"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"၎င်းက ဒီကွန်ရက်ကို ချိတ်ဆက်စဉ် အသုံးပြုခဲ့သည့် အချက်အလက်များကို၊ သိမ်းဆည်းခဲ့သည့် စကားဝှက် တစ်ခုခု အပါအဝင်ကို၊ ရှင်းပစ်သည်။"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" မိုဘိုင်းဖုန်းမှ QR ကုဒ်ကို စကင်ဖတ်၍ ညွှန်ကြားချက်များအတိုင်း လုပ်ဆောင်ခြင်းဖြင့် Wi-Fi နှင့်ချိတ်ဆက်ပါ။\n \n "<b>"Android ဖုန်း"</b>" မှ ‘ဆက်တင်များ -&gt; ကွန်ရက်နှင့် အင်တာနက် -&gt; Wi-Fi -&gt; Wi-Fi ရွေးခြင်း -&gt; အဆင့်မြင့် -&gt; စက်ထည့်ခြင်း’ သို့ သွားပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ။"</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" မိုဘိုင်းဖုန်းမှ QR ကုဒ်ကို စကင်ဖတ်၍ ညွှန်ကြားချက်များအတိုင်း လုပ်ဆောင်ခြင်းဖြင့် Wi-Fi နှင့် ချိတ်ဆက်ပါ။\n \n "<b>"Android ဖုန်း"</b>" မှ ဆက်တင်များ -&gt; ကွန်ရက်နှင့် အင်တာနက် -&gt; အင်တာနက် -&gt; Wi-Fi ရွေးရန် -&gt; စက်ထည့်ရန် သို့သွားပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ။"</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"ပယ်ဖျက်ရန် နောက်သို့ခလုတ်ကို နှိပ်ပါ"</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"Wi-Fi ချိတ်ဆက်ရန် QR ကုဒ်"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Thread အထောက်အထားများကို စက်ပစ္စည်းနှင့် မျှဝေခြင်း"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"နောက်ခံ အလင်းပိတ်မှု"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"စာတန်းများကို ဤသို့ မြင်ရမည်"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"စာသား အလင်းပိတ်မှု"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"ဝင်းဒိုးပြပါ"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"စာတန်းအကွက် နောက်ခံ"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"ဝင်ဒိုး အရောင်"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"ဝင်ဒိုး အလင်းပိတ်မှု"</string>
     <string name="captions_style_0" msgid="169414884289770256">"အမည်းပေါ်အဖြူ"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"အင်ဂျင် စီဖွဲ့မှု"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"စကားဝှက်ကို ပြောပေးရန်"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"စနစ်က ပိတ်ထားသော အက်ပ်များ"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"အောက်ပါအက်ပ်များသည် စနစ်၏ အတွင်းမှတ်ဉာဏ်ကို အလွန်အကျွံ ဖိအားပေးနေသဖြင့် ၎င်းတို့ကို ပိတ်ထားသည်။ ၎င်းသည် သင့် TV တွင် မလိုအပ်သော ပျက်စီးမှုဖြစ်စေနိုင်သည်။ ဤနေရာတွင် အက်ပ်များကို ပြန်ဖွင့်နိုင်သော်လည်း ပြဿနာ ထပ်ဖြစ်နိုင်သည်။"</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"အောက်ပါအက်ပ်များသည် စနစ်၏ အတွင်းပိုင်းမှတ်ဉာဏ်ကို အလွန်အကျွံ ဝန်ပိစေသဖြင့် ၎င်းတို့ကို ပိတ်ထားသည်-"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"လောလောဆယ် ပိတ်ထားသောအက်ပ် မရှိပါ"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"TV ၏ အတွင်းမှတ်ဉာဏ်ကို အလွန်အကျွံ အသုံးပြုမှုမှ ကာကွယ်ရန် အက်ပ်အချို့ကို ပိတ်ထားနိုင်သည်။"</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"လောလောဆယ် ပိတ်ထားသည်။ ဤအက်ပ်ကို ထပ်သုံးရန် ဖွင့်ပါ။"</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"စနစ်အား အက်ပ်များ ပိတ်ခွင့်ပြုပါ"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"TV ၏ အတွင်းပိုင်းမှတ်ဉာဏ် အလွန်အကျွံ ပျက်စီးမှုမှ ကာကွယ်ရန် အက်ပ်များကို အလိုအလျောက် ပိတ်နိုင်သည်။"</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"ပိုနှစ်သက်သော အင်ဂျင်"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"စကားပြောနှုန်း"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"နမူနာကို ဖွင့်ရန်"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"ရရှိနိုင်သော ပကတိအသွင် ကီးဘုတ်များ"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"ကီးဘုတ်များကို စီမံခန့်ခွဲရန်"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"စက်၏ ကီးဘုတ်"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"<xliff:g id="IME_NAME">%1$s</xliff:g> အပြင်အဆင်"</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"အင်္ဂလိပ် (ယူအက်စ်)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"အသုံးပြုသူ၏ ရွေးချယ်မှု- <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"အလိုအလျောက်- <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"လက်ကွက်အပြင်အဆင်ရွေးချယ်ခြင်း"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"မူရင်း"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g> အတွက် ကီးဘုတ်အပြင်အဆင် အစမ်းပြကွက်"</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"ခွင့်ပြုသည်"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"ခွင့်မပြုပါ"</string>
     <string name="usage_access" msgid="3555037254084707746">"အက်ပ်အသုံးပြုမှုဒေတာ"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"ချန်နယ်များ၊ ပြင်ပထည့်သွင်းမှုများ"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"ချန်နယ်များ"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"ပြင်ပထည့်သွင်းမှုများ"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"ရုပ်ပုံ၊ ဖန်သားပြင်၊ အသံ"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"ဖန်သားပြင်၊ စခရင်၊ အသံ"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"ရုပ်ပုံ"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"ဖန်သားပြင်"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"အသံ"</string>

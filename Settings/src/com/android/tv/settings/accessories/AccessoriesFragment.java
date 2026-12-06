@@ -42,6 +42,7 @@ import com.android.settingslib.bluetooth.LocalBluetoothAdapter;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.tv.settings.R;
 import com.android.tv.settings.SettingsPreferenceFragment;
+import com.android.tv.settings.util.DirectOpenable;
 
 import java.util.Set;
 
@@ -49,6 +50,7 @@ import java.util.Set;
  * The "Remotes and Accessories" screen in TV settings.
  */
 @Keep
+@DirectOpenable
 public class AccessoriesFragment extends SettingsPreferenceFragment {
     private static final String TAG = "AccessoriesFragment";
     private static final String KEY_ADD_ACCESSORY = "add_accessory";

@@ -32,8 +32,10 @@ import com.android.tv.settings.R;
 import com.android.tv.settings.RadioPreference;
 import com.android.tv.settings.SettingsPreferenceFragment;
 import com.android.tv.settings.overlay.FlavorUtils;
+import com.android.tv.settings.util.DirectOpenable;
 
 @Keep
+@DirectOpenable
 public class AccessibilityTimeoutFragment extends SettingsPreferenceFragment
         implements Preference.OnPreferenceChangeListener {
     private int mCurrentA11yTimeout;
@@ -58,7 +60,7 @@ public class AccessibilityTimeoutFragment extends SettingsPreferenceFragment
             radioPreference.setOnPreferenceChangeListener(this);
             radioPreference.setPersistent(false);
             if (mCurrentA11yTimeout == Integer.parseInt(
-                    entryValues[i].replaceAll("\\D", ""))) {
+                    entryValues[i].replaceAll("[^0-9]", ""))) {
                 radioPreference.setChecked(true);
             }
             if (isTwoPanel){
@@ -81,14 +83,14 @@ public class AccessibilityTimeoutFragment extends SettingsPreferenceFragment
         }
         PreferenceScreen a11yTimeoutScreen = getPreferenceManager().getPreferenceScreen();
         radioPreference.clearOtherRadioPreferences(a11yTimeoutScreen);
-        mCurrentA11yTimeout = Integer.parseInt(radioPreference.getKey().replaceAll("\\D", ""));
+        mCurrentA11yTimeout = Integer.parseInt(radioPreference.getKey().replaceAll("[^0-9]", ""));
         final String[] entryValues =
                 getContext().getResources().getStringArray(R.array.a11y_timeout_values);
         commit();
         radioPreference.setChecked(true);
         if(isTwoPanel){
             if (mCurrentA11yTimeout == Integer.parseInt(
-                    entryValues[0].replaceAll("\\D", ""))) {
+                    entryValues[0].replaceAll("[^0-9]", ""))) {
                 // Setting information fragment only for default value
                 radioPreference.setFragment(AccessibilityTimeoutInfoFragment.class.getName());
             }else{

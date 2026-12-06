@@ -89,6 +89,8 @@
     <string name="connectivity_summary_no_network_connected" msgid="6111160695454212460">"Няма падключэння да сеткі"</string>
     <string name="connectivity_summary_wifi_disabled" msgid="7819225159680467324">"Wi-Fi адключаны"</string>
     <string name="unplug_ethernet_to_use_wifi" msgid="5078499991407069670">"Для выкарыстання Wi-Fi адключыце кабель Ethernet"</string>
+    <string name="ethernet_setting_enable_ethernet" msgid="8690223209097030144">"Уключыць Ethernet"</string>
+    <string name="wifi_warning_both_connected" msgid="2878701653742088170">"Адключаецца, калі падключаны Ethernet"</string>
     <string name="wifi_setting_always_scan" msgid="431846292711998602">"Пошук заўсёды даступны"</string>
     <string name="wifi_setting_always_scan_context" msgid="1092998659666221222">"Дазволіць сэрвісу вызначэння месцазнаходжання Google і іншым праграмам шукаць сеткі, нават калі Wi-Fi выключаны"</string>
     <string name="wifi_setting_always_scan_content_description" msgid="484630053450137332">"Пошук сетак заўсёды ўключаны. Гэта дзеянне дазволіць службе геалакацыі Google і іншым праграмам шукаць сеткі, нават калі Wi-Fi выключаны"</string>
@@ -286,7 +288,7 @@
     <string name="bluetooth_known_devices_category" msgid="6895470515631452961">"Аксесуары"</string>
     <string name="bluetooth_official_remote_category" msgid="5817814488268307170">"Дыстанцыйнае кіраванне"</string>
     <string name="bluetooth_official_remote_entry_title" msgid="6699700335229570038">"Налады пульта дыстанцыйнага кіравання"</string>
-    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Наладзіць кнопкі пульта ДК"</string>
+    <string name="bluetooth_ir_entry_title" msgid="6927284710576530479">"Наладжванне кнопак пульта ДК"</string>
     <string name="bluetooth_ir_entry_subtitle" msgid="4606207128353416151">"Кіраванне гучнасцю, сілкаваннем, уваходнымі сігналамі на тэлевізарах, рэсіверах і гукавых панэлях"</string>
     <string name="bluetooth_connect_action_title" msgid="7715342395313781643">"Падключыць"</string>
     <string name="bluetooth_connect_confirm" msgid="4769958536295137386">"Падключыцца да %1$s"</string>
@@ -457,6 +459,7 @@
     <string name="mac_address_not_available" msgid="2992935344891853369">"Недаступна"</string>
     <string name="mac_address_ephemeral_summary" msgid="3284374877361772531">"Выпадковы MAC-адрас"</string>
     <string name="title_ip_address" msgid="705842159484772807">"IP-адрас"</string>
+    <string name="title_vpn_ip_address" msgid="6681541821831098044">"IP-адрас у сетцы VPN"</string>
     <string name="title_ssid" msgid="255328048344188682">"Увядзіце імя сеткі Wi-Fi"</string>
     <string name="title_internet_connection" msgid="7502414094881828069">"Падключэнне да інтэрнэту"</string>
     <string name="connected" msgid="4981532275162345997">"Падключана"</string>
@@ -509,7 +512,7 @@
     <string name="wifi_forget_network" msgid="1347484611969041359">"Забыць"</string>
     <string name="wifi_forget_network_dialog_title" msgid="849302112447210343">"Ігнараваць сетку \"<xliff:g id="SSID">%1$s</xliff:g>\"?"</string>
     <string name="wifi_forget_network_description" msgid="4146715475962713899">"Гэта ачышчае інфармацыю, якая выкарыстоўваецца для падключэння да гэтай сеткі, у тым ліку пароль"</string>
-    <string name="wifi_scan_qr_code_description" msgid="6620444691131671132">" Каб далучыцца да сеткі Wi-Fi, адсканіруйце QR-код з мабільнага тэлефона і выканайце інструкцыі.\n \n На "<b>"тэлефоне Android"</b>" адкрыйце Налады -&gt; Сетка &amp; інтэрнэт -&gt; Wi-Fi -&gt; выберыце Wi-Fi -&gt; Пашыраныя налады -&gt; Дадаць прыладу, а потым адсканіруйце QR-код."</string>
+    <string name="wifi_scan_qr_code_description" msgid="8413201356275985151">" Каб далучыцца да сеткі Wi-Fi, адсканіруйце QR-код з мабільнага тэлефона і выканайце інструкцыі.\n \n На "<b>"тэлефоне Android"</b>" адкрыйце Налады -&gt; Сетка і інтэрнэт -&gt; Інтэрнэт -&gt; Выберыце Wi-Fi -&gt; Дадаць прыладу, а потым адсканіруйце QR-код."</string>
     <string name="wifi_scan_qr_code_back_description" msgid="8830716278283379280">"Каб скасаваць, націсніце кнопку \"Назад\""</string>
     <string name="wifi_scan_qr_code_accessibility_label" msgid="4725144595082912418">"QR-код для падключэння да Wi-Fi"</string>
     <string name="share_thread_title" msgid="62095604026690777">"Абагульванне ўліковых даных Thread з прыладай"</string>
@@ -791,7 +794,7 @@
     <string name="captions_backgroundopacity" msgid="1850126438162000027">"Празрыстасць фону"</string>
     <string name="captioning_preview_text" msgid="3034147586392743237">"Субцітры будуць выглядаць наступным чынам"</string>
     <string name="captions_textopacity" msgid="6055602491649526307">"Празрыстасць тэксту"</string>
-    <string name="captions_windowshow" msgid="6002072054703167886">"Паказаць акно"</string>
+    <string name="captions_windowshow" msgid="3118181442677681365">"Фон акна подпісаў"</string>
     <string name="captions_windowcolor" msgid="7460430328878876648">"Колер акна"</string>
     <string name="captions_windowopacity" msgid="8645082670322789314">"Празрыстасць акна"</string>
     <string name="captions_style_0" msgid="169414884289770256">"Белы на чорным"</string>
@@ -819,10 +822,11 @@
     <string name="system_accessibility_tts_engine_config" msgid="4757760652785865532">"Канфігурацыя рухавіка"</string>
     <string name="system_speak_passwords" msgid="8556036524146404052">"Прамовіць паролі"</string>
     <string name="tv_watchdog_disabled_apps_title" msgid="1014928469590933264">"Праграмы, адключаныя сістэмай"</string>
-    <string name="tv_watchdog_disabled_apps_description" msgid="4040531833486957489">"Каб пазбегнуць дачаснага зносу тэлевізара, наступныя праграмы былі адключаны, бо яны празмерна нагружалі ўнутраную памяць сістэмы. Зноў уключыць праграмы можна тут, але праблема можа паўтарыцца."</string>
+    <string name="tv_watchdog_disabled_apps_description" msgid="7922376461270797177">"Наступныя праграмы былі адключаны, бо яны празмерна нагружалі ўнутраную памяць сістэмы:"</string>
     <string name="tv_watchdog_no_disabled_apps_title" msgid="3208334991455581516">"У цяперашні час няма адключаных праграм"</string>
-    <string name="tv_watchdog_no_disabled_apps_summary" msgid="1270915059677860169">"Некаторыя праграмы могуць быць адключаны, каб абараніць унутраную памяць тэлевізара ад празмернага зносу."</string>
     <string name="tv_watchdog_disabled_app_summary" msgid="4208203041423742722">"У цяперашні час адключана. Уключыце, каб зноў выкарыстоўваць гэту праграму."</string>
+    <string name="tv_watchdog_master_toggle_title" msgid="9007411250266968155">"Дазволіць сістэме адключаць праграмы"</string>
+    <string name="tv_watchdog_master_toggle_summary" msgid="2300503278540920536">"Аўтаматычна адключаць праграмы, каб абараніць унутраную памяць тэлевізара ад празмернага зносу."</string>
     <string name="system_preferred_engine" msgid="3545505072652708443">"Выбраны модуль"</string>
     <string name="system_speech_rate" msgid="6553204071403872669">"Хуткасць гаворкі"</string>
     <string name="system_play_sample" msgid="3934369914309865584">"Прайграць узор"</string>
@@ -1096,8 +1100,13 @@
     <string name="available_virtual_keyboard_category" msgid="7445262027711560629">"Віртуальныя клавіятуры"</string>
     <string name="manage_keyboards" msgid="7983890675377321912">"Кіраванне клавіятурамі"</string>
     <string name="physical_keyboard_title" msgid="6020503701629411371">"Фізічная клавіятура"</string>
+    <string name="keyboard_ime_category_title" msgid="2543296359069093448">"Раскладка \"<xliff:g id="IME_NAME">%1$s</xliff:g>\""</string>
+    <string name="default_keyboard_layout" msgid="6027362682373782628">"Англійская (ЗША)"</string>
+    <string name="keyboard_layout_user_selected" msgid="2285505763500057393">"Выбрана карыстальнікам: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
+    <string name="keyboard_layout_automatic" msgid="6935381933419772761">"Аўтаматычна: <xliff:g id="LAYOUT_NAME">%1$s</xliff:g>"</string>
     <string name="keyboard_layout_dialog_title" msgid="5428482815363954898">"Выбар раскладкі клавіятуры"</string>
     <string name="keyboard_layout_default_label" msgid="8093410943521829422">"Стандартна"</string>
+    <string name="keyboard_layout_preview_content_description" msgid="3135744606186310740">"Перадпрагляд раскладкі клавіятуры \"<xliff:g id="LAYOUT_NAME">%1$s</xliff:g>\""</string>
     <string name="app_permission_summary_allowed" msgid="5359622119044147500">"Ёсць дазвол"</string>
     <string name="app_permission_summary_not_allowed" msgid="5131611341738385303">"Няма дазволу"</string>
     <string name="usage_access" msgid="3555037254084707746">"Даныя пра выкарыстанне праграм"</string>
@@ -1198,7 +1207,7 @@
     <string name="channels_and_inputs_summary" msgid="3168386051698084007">"Каналы, знешнія ўваходы"</string>
     <string name="channels_settings_title" msgid="8048956665383762510">"Каналы"</string>
     <string name="external_inputs_settings_title" msgid="8937038060355986380">"Знешнія ўваходы"</string>
-    <string name="display_and_sound_vendor_summary" msgid="7661072343315403110">"Выява, экран, гук"</string>
+    <string name="display_and_sound_vendor_summary" msgid="2877930938669956493">"Дысплэй, экран, гук"</string>
     <string name="picture_settings_title" msgid="7643193630924322697">"Выява"</string>
     <string name="screen_settings_title" msgid="7806908869190824434">"Экран"</string>
     <string name="sound_settings_title" msgid="9149367966117889465">"Гук"</string>
