@@ -31,7 +31,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Icon;
 import android.net.ConnectivityManager;
-import android.net.ConnectivitySettingsManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -515,16 +514,13 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
         final boolean wifiEnabled = mIsWifiHardwarePresent
                 && mConnectivityListener.isWifiEnabledOrEnabling();
         final boolean ethernetConnected = mConnectivityListener.isEthernetConnected();
-        final boolean wifiAlwaysRequested =
-                ConnectivitySettingsManager.getWifiAlwaysRequested(getContext(), false);
-        final boolean shouldAllowWifi = !ethernetConnected || wifiAlwaysRequested;
         mEnableWifiPref.setChecked(wifiEnabled);
 
-        mWifiNetworksCategory.setVisible(wifiEnabled && shouldAllowWifi);
+        mWifiNetworksCategory.setVisible(wifiEnabled && !ethernetConnected);
         mCollapsePref.setVisible(wifiEnabled && mWifiNetworksCategory.shouldShowCollapsePref());
-        mAddPref.setVisible(wifiEnabled && shouldAllowWifi);
+        mAddPref.setVisible(wifiEnabled && !ethernetConnected);
         if (mAddEasyConnectPref != null) {
-            mAddEasyConnectPref.setVisible(isEasyConnectEnabled() && shouldAllowWifi);
+            mAddEasyConnectPref.setVisible(isEasyConnectEnabled() && !ethernetConnected);
         }
 
         if (!wifiEnabled) {
@@ -580,8 +576,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             mEthernetStatusPref.setSummary(mConnectivityListener.getEthernetIpAddress());
         }
 
-        mEnableWifiPref.setSummary(shouldAllowWifi ? null
-                : getString(R.string.unplug_ethernet_to_use_wifi));
+        mEnableWifiPref.setSummary(ethernetConnected ?
+                getString(R.string.unplug_ethernet_to_use_wifi) : null);
     }
 
     private void updateWifiList() {
@@ -589,10 +585,8 @@ public class NetworkFragment extends SettingsPreferenceFragment implements
             return;
         }
 
-        final boolean wifiAlwaysRequested =
-                ConnectivitySettingsManager.getWifiAlwaysRequested(getContext(), false);
         if (!mIsWifiHardwarePresent || !mConnectivityListener.isWifiEnabledOrEnabling()
-            || (mConnectivityListener.isEthernetConnected() && !wifiAlwaysRequested)) {
+            || mConnectivityListener.isEthernetConnected()) {
             mWifiNetworksCategory.removeAll();
             mNoWifiUpdateBeforeMillis = 0;
             return;
