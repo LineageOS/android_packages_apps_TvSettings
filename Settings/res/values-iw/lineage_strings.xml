@@ -14,8 +14,11 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="advanced_restart_confirm_title">להפעיל מחדש?</string>
+    <string name="advanced_restart_confirm_summary">בחירת יעד</string>
     <string name="global_action_restart_system">מערכת</string>
     <string name="global_action_restart_recovery">Recovery</string>
+    <string name="global_action_restart_fastboot">Fastbootd</string>
     <string name="global_action_restart_bootloader">Bootloader</string>
     <plurals name="show_dev_countdown_cm">
         <item quantity="one">רק עוד צעד אחד מהפעלת אפשרויות מפתח.</item>
@@ -37,7 +40,29 @@
     <string name="power_button_long_press_for_assistant_action">פתיחת מסייע</string>
     <string name="press_volume_up_and_down_to_mute_title">השתקה בשני לחצנים</string>
     <string name="press_volume_up_and_down_to_mute_summary">לחיצה על לחצני הגברת והנמכת עוצמת הקול מפעילה או מבטלת את ההשתקה</string>
+    <string name="shortcut_buttons_title">לחצני קיצור דרך</string>
+    <string name="shortcut_buttons_summary">בחירת פעולה ללחצני קיצור הדרך בשלט</string>
+    <string name="shortcut_button_title">לחצן <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default">ברירת מחדל: פתיחת <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
+    <string name="shortcut_button_default_missing">ברירת מחדל: פתיחת <xliff:g id="name" example="Netflix">%1$s</xliff:g> (לא מותקן)</string>
+    <string name="shortcut_button_none">ללא פעולה</string>
+    <string name="shortcut_button_send_key">שליחת מקש</string>
+    <string name="shortcut_button_open_app">פתיחת אפליקציה</string>
+    <string name="shortcut_button_key_play_pause">הפעלה/השהיה</string>
+    <string name="shortcut_button_key_stop">עצירה</string>
+    <string name="shortcut_button_key_next">הבא</string>
+    <string name="shortcut_button_key_previous">הקודם</string>
+    <string name="shortcut_button_key_rewind">הרצה אחורה</string>
+    <string name="shortcut_button_key_fast_forward">הרצה קדימה</string>
+    <string name="shortcut_button_key_mute">השתקה</string>
+    <string name="shortcut_button_key_assist">עוזר דיגיטלי</string>
+    <string name="shortcut_button_key_home">בית</string>
+    <string name="shortcut_button_key_back">אחורה</string>
+    <string name="shortcut_button_key_menu">תפריט</string>
+    <string name="shortcut_button_key_guide">מדריך</string>
+    <string name="shortcut_button_key_captions">כתוביות</string>
     <string name="inputs_volume_control_enabled">שליטת עוצמת קול CEC</string>
     <string name="inputs_volume_control_enabled_desc">שליטת עוצמת קול TV/AVR במקום עוצמת קול פנימית</string>
     <string name="unsupported">לא נתמך</string>
+    <string name="bluetooth_firmware_version_label">גרסת קושחה</string>
 </resources>
