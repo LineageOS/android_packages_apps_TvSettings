@@ -95,6 +95,11 @@
     <!-- Description of CEC volume control [CHAR LIMIT=50] -->
     <string name="inputs_volume_control_enabled_desc">Control TV/AVR volume instead of internal volume</string>
 
+    <!-- Option to put this device to sleep when it is no longer the TV's active source [CHAR LIMIT=30] -->
+    <string name="inputs_active_source_lost_sleep">Sleep when TV switches away</string>
+    <!-- Description of the option to sleep when no longer the TV's active source [CHAR LIMIT=60] -->
+    <string name="inputs_active_source_lost_sleep_desc">Put this device to sleep when the TV switches to another input</string>
+
     <string name="unsupported">Unsupported</string>
 
     <!-- Label of a Bluetooth device's firmware version, as reported by the device. [CHAR LIMIT=40] -->

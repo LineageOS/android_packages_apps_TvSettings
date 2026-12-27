@@ -48,6 +48,12 @@
             android:title="@string/inputs_tv_auto_on"
             android:summary="@string/inputs_tv_auto_on_desc" />
         <com.android.tv.settings.widget.SwitchWithSoundPreference
+            android:key="active_source_lost_sleep"
+            android:persistent="true"
+            android:dependency="hdmi_control"
+            android:title="@string/inputs_active_source_lost_sleep"
+            android:summary="@string/inputs_active_source_lost_sleep_desc" />
+        <com.android.tv.settings.widget.SwitchWithSoundPreference
             android:key="volume_control_enabled"
             android:persistent="true"
             android:title="@string/inputs_volume_control_enabled"

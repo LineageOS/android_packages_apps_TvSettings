@@ -50,6 +50,7 @@ public class InputsFragment extends SettingsPreferenceFragment {
     private static final String KEY_HDMI_CONTROL = "hdmi_control";
     private static final String KEY_DEVICE_AUTO_OFF = "device_auto_off";
     private static final String KEY_TV_AUTO_ON = "tv_auto_on";
+    private static final String KEY_ACTIVE_SOURCE_LOST_SLEEP = "active_source_lost_sleep";
     private static final String KEY_CEC_VOLUME = "volume_control_enabled";
     private static final String KEY_CEC_UNSUPPORTED = "cec_unsupported";
     private static final String ICU_PLURAL_COUNT = "count";
@@ -61,6 +62,7 @@ public class InputsFragment extends SettingsPreferenceFragment {
     private TwoStatePreference mHdmiControlPref;
     private TwoStatePreference mDeviceAutoOffPref;
     private TwoStatePreference mTvAutoOnPref;
+    private TwoStatePreference mActiveSourceLostSleepPref;
     private TwoStatePreference mCecVolumePref;
     private Preference mCecUnsupportedPref;
 
@@ -102,6 +104,8 @@ public class InputsFragment extends SettingsPreferenceFragment {
         mHdmiControlPref = (TwoStatePreference) findPreference(KEY_HDMI_CONTROL);
         mDeviceAutoOffPref = (TwoStatePreference) findPreference(KEY_DEVICE_AUTO_OFF);
         mTvAutoOnPref = (TwoStatePreference) findPreference(KEY_TV_AUTO_ON);
+        mActiveSourceLostSleepPref =
+                (TwoStatePreference) findPreference(KEY_ACTIVE_SOURCE_LOST_SLEEP);
         mCecVolumePref = (TwoStatePreference) findPreference(KEY_CEC_VOLUME);
         mCecUnsupportedPref = (Preference) findPreference(KEY_CEC_UNSUPPORTED);
     }
@@ -111,6 +115,7 @@ public class InputsFragment extends SettingsPreferenceFragment {
             mHdmiControlPref.setVisible(false);
             mDeviceAutoOffPref.setVisible(false);
             mTvAutoOnPref.setVisible(false);
+            mActiveSourceLostSleepPref.setVisible(false);
             mCecVolumePref.setVisible(false);
             mCecUnsupportedPref.setVisible(true);
         } else {
@@ -120,6 +125,14 @@ public class InputsFragment extends SettingsPreferenceFragment {
                     == HdmiControlManager.TV_SEND_STANDBY_ON_SLEEP_ENABLED);
             mTvAutoOnPref.setChecked(mHdmiControlManager.getTvWakeOnOneTouchPlay()
                     == HdmiControlManager.TV_WAKE_ON_ONE_TOUCH_PLAY_ENABLED);
+            final boolean showActiveSourceLostSleep = isActiveSourceLostSleepConfigurable();
+            mActiveSourceLostSleepPref.setVisible(showActiveSourceLostSleep);
+            if (showActiveSourceLostSleep) {
+                mActiveSourceLostSleepPref.setChecked(
+                        HdmiControlManager.POWER_STATE_CHANGE_ON_ACTIVE_SOURCE_LOST_STANDBY_NOW
+                                .equals(mHdmiControlManager
+                                        .getPowerStateChangeOnActiveSourceLost()));
+            }
             mCecVolumePref.setChecked(mHdmiControlManager.getHdmiCecVolumeControlEnabled()
                     == HdmiControlManager.VOLUME_CONTROL_ENABLED);
             mCecUnsupportedPref.setVisible(false);
@@ -193,6 +206,12 @@ public class InputsFragment extends SettingsPreferenceFragment {
         mDisconnectedGroup.setVisible(disconnectedCount > 0);
     }
 
+    private boolean isActiveSourceLostSleepConfigurable() {
+        return mHdmiControlManager.getPlaybackClient() != null
+                && mHdmiControlManager.getUserCecSettings().contains(HdmiControlManager
+                        .CEC_SETTING_NAME_POWER_STATE_CHANGE_ON_ACTIVE_SOURCE_LOST);
+    }
+
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
         final String key = preference.getKey();
@@ -214,6 +233,14 @@ public class InputsFragment extends SettingsPreferenceFragment {
                 mHdmiControlManager.setTvWakeOnOneTouchPlay(mTvAutoOnPref.isChecked()
                         ? HdmiControlManager.TV_WAKE_ON_ONE_TOUCH_PLAY_ENABLED
                         : HdmiControlManager.TV_WAKE_ON_ONE_TOUCH_PLAY_DISABLED);
+                return true;
+            case KEY_ACTIVE_SOURCE_LOST_SLEEP:
+                mHdmiControlManager.setPowerStateChangeOnActiveSourceLost(
+                        mActiveSourceLostSleepPref.isChecked()
+                                ? HdmiControlManager
+                                        .POWER_STATE_CHANGE_ON_ACTIVE_SOURCE_LOST_STANDBY_NOW
+                                : HdmiControlManager
+                                        .POWER_STATE_CHANGE_ON_ACTIVE_SOURCE_LOST_NONE);
                 return true;
             case KEY_CEC_VOLUME:
                 mHdmiControlManager.setHdmiCecVolumeControlEnabled(mCecVolumePref.isChecked()
