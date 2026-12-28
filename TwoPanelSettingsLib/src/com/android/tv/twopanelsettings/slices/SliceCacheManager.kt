@@ -60,7 +60,7 @@ class SliceCacheManager internal constructor(val context : Context) {
             parcel.recycle()
 
             if (bundle.getInt(SLICE_FORMAT_VERSION) != FORMAT_VERSION ||
-                bundle.getString(SYSTEM_BUILD_FINGERPRINT) != Build.FINGERPRINT) {
+                bundle.getString(SYSTEM_BUILD_FINGERPRINT) != Build.VERSION.INCREMENTAL) {
                 return@withContext null
             }
 
@@ -101,7 +101,7 @@ class SliceCacheManager internal constructor(val context : Context) {
 
             val bundle = slice.toBundle()
             bundle.putInt(SLICE_FORMAT_VERSION, FORMAT_VERSION)
-            bundle.putString(SYSTEM_BUILD_FINGERPRINT, Build.FINGERPRINT)
+            bundle.putString(SYSTEM_BUILD_FINGERPRINT, Build.VERSION.INCREMENTAL)
 
             val packageNames = mutableSetOf(context.packageName, providerInfo.packageName)
             val authorities = mutableSetOf(uri.authority)
