@@ -60,7 +60,8 @@ class SliceCacheManager internal constructor(val context : Context) {
             parcel.recycle()
 
             if (bundle.getInt(SLICE_FORMAT_VERSION) != FORMAT_VERSION ||
-                bundle.getString(SYSTEM_BUILD_FINGERPRINT) != Build.FINGERPRINT) {
+                bundle.getString(SYSTEM_BUILD_FINGERPRINT) != Build.FINGERPRINT ||
+                bundle.getLong(SYSTEM_BUILD_TIME) != Build.TIME) {
                 return@withContext null
             }
 
@@ -102,6 +103,7 @@ class SliceCacheManager internal constructor(val context : Context) {
             val bundle = slice.toBundle()
             bundle.putInt(SLICE_FORMAT_VERSION, FORMAT_VERSION)
             bundle.putString(SYSTEM_BUILD_FINGERPRINT, Build.FINGERPRINT)
+            bundle.putLong(SYSTEM_BUILD_TIME, Build.TIME)
 
             val packageNames = mutableSetOf(context.packageName, providerInfo.packageName)
             val authorities = mutableSetOf(uri.authority)
@@ -178,6 +180,7 @@ class SliceCacheManager internal constructor(val context : Context) {
         const val SLICE_PACKAGE_VERSIONS = "SLICE_PACKAGE_VERSIONS"
         const val SLICE_PACKAGE_UPDATE_TIMES = "SLICE_PACKAGE_UPDATE_TIMES"
         const val SYSTEM_BUILD_FINGERPRINT = "SLICE_SYSTEM_BUILD_FINGERPRINT"
+        const val SYSTEM_BUILD_TIME = "SLICE_SYSTEM_BUILD_TIME"
 
         const val FORMAT_VERSION = 1
 
