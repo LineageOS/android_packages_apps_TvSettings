@@ -72,6 +72,18 @@
     <!-- Default action of a shortcut button, %1$s is the name of what it opens [CHAR LIMIT=60] -->
     <string name="shortcut_button_default">Default: open <xliff:g id="name" example="Netflix">%1$s</xliff:g></string>
     <string name="shortcut_button_default_missing">Default: open <xliff:g id="name" example="Netflix">%1$s</xliff:g> (not installed)</string>
+    <!-- Default long press action of a shortcut button that has no separate one [CHAR LIMIT=60] -->
+    <string name="shortcut_button_default_long_press">Default: same as short press</string>
+    <!-- Long press action of a shortcut button that has no separate one [CHAR LIMIT=60] -->
+    <string name="shortcut_button_same_as_short_press">Same as short press</string>
+    <!-- Names of what shortcut buttons open, used in shortcut_button_default [CHAR LIMIT=60] -->
+    <string name="shortcut_button_target_quick_settings">Quick settings</string>
+    <string name="shortcut_button_target_settings">Settings</string>
+    <!-- Title of the list of long press actions of the shortcut buttons [CHAR LIMIT=60] -->
+    <string name="shortcut_button_long_press">Long press</string>
+    <!-- Title of the screen to choose the long press action of a shortcut button, %1$s is its name [CHAR LIMIT=60] -->
+    <string name="shortcut_button_long_press_title"><xliff:g id="name" example="Netflix">%1$s</xliff:g> button (long press)</string>
+    <!-- Shortcut button action that does nothing [CHAR LIMIT=60] -->
     <string name="shortcut_button_none">Do nothing</string>
     <string name="shortcut_button_send_key">Send a key</string>
     <string name="shortcut_button_open_app">Open an app</string>

@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.os.UserHandle;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 
@@ -25,13 +26,16 @@ import java.util.Map;
 
 /**
  * The Android TV remote shortcut keys, and the actions the user set for them in
- * {@link LineageSettings.System#ATV_SHORTCUT_KEY_ACTIONS}, which the LineageParts key handler
- * applies.
+ * {@link LineageSettings.System#ATV_SHORTCUT_KEY_ACTIONS} and
+ * {@link LineageSettings.System#ATV_SHORTCUT_KEY_LONG_PRESS_ACTIONS}, which the LineageParts key
+ * handler applies.
  */
 final class ShortcutButtons {
     static final String ACTION_NONE = "none";
     static final String ACTION_KEY = "key:";
     static final String ACTION_APP = "app:";
+
+    private static final String TARGET_QUICK_SETTINGS = "org.lineageos.tv.launcher.SYSTEM_OPTIONS";
 
     /** Keys that can be sent instead of a shortcut key, with their names. */
     static final int[] KEYS = {
@@ -65,16 +69,19 @@ final class ShortcutButtons {
         R.string.shortcut_button_key_captions,
     };
 
-    /** A shortcut key with its name and default target, from the lineage-sdk resources. */
+    /** A shortcut key with its name and default targets, from the lineage-sdk resources. */
     static final class Key {
         final int keyCode;
         final String name;
         final String target;
+        /** Empty if the key has no default long press action. */
+        final String longPressTarget;
 
-        Key(int keyCode, String name, String target) {
+        Key(int keyCode, String name, String target, String longPressTarget) {
             this.keyCode = keyCode;
             this.name = name;
             this.target = target;
+            this.longPressTarget = longPressTarget;
         }
     }
 
@@ -86,12 +93,15 @@ final class ShortcutButtons {
                 org.lineageos.platform.internal.R.array.keyhandler_keycodes);
         String[] targets = res.getStringArray(
                 org.lineageos.platform.internal.R.array.keyhandler_packages);
+        String[] longPressTargets = res.getStringArray(
+                org.lineageos.platform.internal.R.array.keyhandler_long_press_packages);
         String[] names = res.getStringArray(
                 org.lineageos.platform.internal.R.array.keyhandler_names);
         List<Key> keys = new ArrayList<>();
         for (int i = 0; i < keyCodes.length; i++) {
             String name = i < names.length ? names[i] : KeyEvent.keyCodeToString(keyCodes[i]);
-            keys.add(new Key(keyCodes[i], name, targets[i]));
+            String longPressTarget = i < longPressTargets.length ? longPressTargets[i] : "";
+            keys.add(new Key(keyCodes[i], name, targets[i], longPressTarget));
         }
         return keys;
     }
@@ -105,11 +115,16 @@ final class ShortcutButtons {
         return null;
     }
 
-    /** Returns the user action of each key that has one. */
-    static Map<Integer, String> getActions(Context context) {
+    private static String getSetting(boolean longPress) {
+        return longPress ? LineageSettings.System.ATV_SHORTCUT_KEY_LONG_PRESS_ACTIONS
+                : LineageSettings.System.ATV_SHORTCUT_KEY_ACTIONS;
+    }
+
+    /** Returns the user action, or long press action, of each key that has one. */
+    static Map<Integer, String> getActions(Context context, boolean longPress) {
         Map<Integer, String> actions = new LinkedHashMap<>();
         String value = LineageSettings.System.getStringForUser(context.getContentResolver(),
-                LineageSettings.System.ATV_SHORTCUT_KEY_ACTIONS, UserHandle.USER_CURRENT);
+                getSetting(longPress), UserHandle.USER_CURRENT);
         if (!TextUtils.isEmpty(value)) {
             for (String entry : value.split(",")) {
                 String[] parts = entry.split(":", 2);
@@ -121,9 +136,9 @@ final class ShortcutButtons {
         return actions;
     }
 
-    /** Sets the user action of keyCode, null restoring its default. */
-    static void setAction(Context context, int keyCode, String action) {
-        Map<Integer, String> actions = getActions(context);
+    /** Sets the user action, or long press action, of keyCode, null restoring its default. */
+    static void setAction(Context context, int keyCode, boolean longPress, String action) {
+        Map<Integer, String> actions = getActions(context, longPress);
         if (action == null) {
             actions.remove(keyCode);
         } else {
@@ -132,19 +147,24 @@ final class ShortcutButtons {
         List<String> entries = new ArrayList<>();
         actions.forEach((key, value) -> entries.add(key + ":" + value));
         LineageSettings.System.putStringForUser(context.getContentResolver(),
-                LineageSettings.System.ATV_SHORTCUT_KEY_ACTIONS,
+                getSetting(longPress),
                 entries.isEmpty() ? null : TextUtils.join(",", entries),
                 UserHandle.USER_CURRENT);
     }
 
-    /** Describes action, null being the default action of key. */
-    static CharSequence describe(Context context, Key key, String action) {
+    /** Describes action, null being the default action, or long press action, of key. */
+    static CharSequence describe(Context context, Key key, boolean longPress, String action) {
         if (action == null) {
-            return context.getString(isTargetAvailable(context, key.target)
+            if (longPress && TextUtils.isEmpty(key.longPressTarget)) {
+                return context.getString(R.string.shortcut_button_default_long_press);
+            }
+            String target = longPress ? key.longPressTarget : key.target;
+            return context.getString(isTargetAvailable(context, target)
                     ? R.string.shortcut_button_default : R.string.shortcut_button_default_missing,
-                    key.name);
+                    getTargetName(context, key, target));
         } else if (action.equals(ACTION_NONE)) {
-            return context.getString(R.string.shortcut_button_none);
+            return context.getString(longPress ? R.string.shortcut_button_same_as_short_press
+                    : R.string.shortcut_button_none);
         } else if (action.startsWith(ACTION_KEY)) {
             int keyCode = Integer.parseInt(action.substring(ACTION_KEY.length()));
             for (int i = 0; i < KEYS.length; i++) {
@@ -154,17 +174,30 @@ final class ShortcutButtons {
             }
             return KeyEvent.keyCodeToString(keyCode);
         } else if (action.startsWith(ACTION_APP)) {
-            String target = action.substring(ACTION_APP.length());
-            ComponentName component = ComponentName.unflattenFromString(target);
-            String packageName = component != null ? component.getPackageName() : target;
-            try {
-                PackageManager pm = context.getPackageManager();
-                return pm.getApplicationInfo(packageName, 0).loadLabel(pm);
-            } catch (PackageManager.NameNotFoundException e) {
-                return packageName;
-            }
+            return getAppName(context, action.substring(ACTION_APP.length()));
         }
         return action;
+    }
+
+    private static CharSequence getTargetName(Context context, Key key, String target) {
+        if (target.equals(TARGET_QUICK_SETTINGS)) {
+            return context.getString(R.string.shortcut_button_target_quick_settings);
+        } else if (target.equals(Settings.ACTION_SETTINGS)) {
+            return context.getString(R.string.shortcut_button_target_settings);
+        }
+        // Keys are named after what they open by default
+        return target.equals(key.target) ? key.name : getAppName(context, target);
+    }
+
+    private static CharSequence getAppName(Context context, String target) {
+        ComponentName component = ComponentName.unflattenFromString(target);
+        String packageName = component != null ? component.getPackageName() : target;
+        try {
+            PackageManager pm = context.getPackageManager();
+            return pm.getApplicationInfo(packageName, 0).loadLabel(pm);
+        } catch (PackageManager.NameNotFoundException e) {
+            return packageName;
+        }
     }
 
     /** Whether the key handler can launch target: a package, component or intent action. */

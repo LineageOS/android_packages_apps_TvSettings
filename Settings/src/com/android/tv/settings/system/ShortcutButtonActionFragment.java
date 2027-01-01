@@ -27,32 +27,38 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Picks the action of a remote shortcut key: its default, nothing, another key or an app.
+ * Picks the action, or long press action, of a remote shortcut key: its default, nothing,
+ * another key or an app.
  */
 @Keep
 public class ShortcutButtonActionFragment extends SettingsPreferenceFragment {
     static final String ARG_KEY_CODE = "key_code";
+    static final String ARG_LONG_PRESS = "long_press";
 
     private static final String RADIO_GROUP = "shortcut_button_action";
     private static final String KEY_DEFAULT = "default";
 
     private ShortcutButtons.Key mKey;
+    private boolean mLongPress;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         Context context = getPreferenceManager().getContext();
         mKey = ShortcutButtons.getKey(context, getArguments().getInt(ARG_KEY_CODE));
+        mLongPress = getArguments().getBoolean(ARG_LONG_PRESS);
         PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(context);
         if (mKey == null) {
             setPreferenceScreen(screen);
             return;
         }
-        screen.setTitle(getString(R.string.shortcut_button_title, mKey.name));
+        screen.setTitle(getString(mLongPress ? R.string.shortcut_button_long_press_title
+                : R.string.shortcut_button_title, mKey.name));
 
-        String current = ShortcutButtons.getActions(context).get(mKey.keyCode);
-        addRadio(screen, KEY_DEFAULT, ShortcutButtons.describe(context, mKey, null), current);
-        addRadio(screen, ShortcutButtons.ACTION_NONE,
-                getString(R.string.shortcut_button_none), current);
+        String current = ShortcutButtons.getActions(context, mLongPress).get(mKey.keyCode);
+        addRadio(screen, KEY_DEFAULT,
+                ShortcutButtons.describe(context, mKey, mLongPress, null), current);
+        addRadio(screen, ShortcutButtons.ACTION_NONE, ShortcutButtons.describe(
+                context, mKey, mLongPress, ShortcutButtons.ACTION_NONE), current);
 
         PreferenceCategory keys = addCategory(screen, R.string.shortcut_button_send_key);
         for (int i = 0; i < ShortcutButtons.KEYS.length; i++) {
@@ -104,7 +110,7 @@ public class ShortcutButtonActionFragment extends SettingsPreferenceFragment {
     public boolean onPreferenceTreeClick(Preference preference) {
         if (preference instanceof RadioPreference radio && mKey != null) {
             String key = radio.getKey();
-            ShortcutButtons.setAction(getContext(), mKey.keyCode,
+            ShortcutButtons.setAction(getContext(), mKey.keyCode, mLongPress,
                     KEY_DEFAULT.equals(key) ? null : key);
             radio.setChecked(true);
             uncheckOthers(getPreferenceScreen(), radio);
